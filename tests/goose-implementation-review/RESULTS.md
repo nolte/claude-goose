@@ -709,6 +709,23 @@ recipe the host loads is unchanged. **Measured**: `goose run --recipe recipes/ba
 --explain` exits 0 with no `Error:` line. **Not run**: `recipe-plan` or `recipe-implement` at 0.3.0 on this
 artifact, and an audit of the migrated recipe.
 
+### `recipe-migrate` transforms and the migration to 0.4.0 (2026-11-05)
+
+Lifecycle 0.4.0 adds `recipe-migrate` (#16) and the `origin_lifecycle_version` field (#12). The installed
+plugin in the session was a cached snapshot older than the skill, so **the skill was not invoked**; its
+transforms were applied by a script written from `skills/recipe-migrate/references/transforms.md`, and by
+hand following that file.
+
+- **Fixture, 0.1.0 → 0.3.0**: the pre-#15 artifacts (`git show 7c72960:<path>`) chained through both steps,
+  Teach-back answered `2026-09-24, confirmed by the author`. **Measured**: `diff` against `49b02ca` differs
+  only in the migration-note lines (requirements.md 4, plan.md 2, recipe.yaml 1); id set `R-1` … `R-5`;
+  `goose run --recipe … --explain` exits 0.
+- **`baseline-drift-check`, 0.3.0 → 0.4.0**, by hand following the transform: version fields moved, the
+  origin field derived from requirements.md (0.4.0). **Measured**: `goose run --recipe
+  recipes/baseline-drift-check/recipe.yaml --explain` exits 0 with no `Error:` line.
+- **Not run**: `recipe-migrate` as an installed skill, including its confirmation and restore paths;
+  `recipe-requirements-elicit` `validate` on the migrated artifact.
+
 ### Not run, and why
 
 | Scenario | Skill | Blocked by |

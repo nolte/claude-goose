@@ -88,7 +88,8 @@ Respond in the user's language. Every text written into an artifact is English.
    recorded version, write nothing, and go to the next slug. A slug with a plan but no recipe yet is
    migrated without one, and the report says the parser had nothing to check.
 2. **Chain the transforms.** Read `references/transforms.md`. For each artifact, apply in order
-   every step from the one whose range contains its version up to the target. Compose the migrated
+   every step from the one whose range contains its version up to the target. Fill each field a step
+   marks *derived* from the source it names; it is not asked. Compose the migrated
    content of every file in full, in memory; touch nothing on disk. Before composing, run the parser
    once on the recipe as it is: if Goose rejects it already, stop that slug and report the output —
    a migration cannot be shown not to have broken a recipe that was broken before.

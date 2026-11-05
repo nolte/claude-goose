@@ -2,7 +2,8 @@
 
 **Slug**: baseline-drift-check
 **Baseline revision**: 2026-08-02
-**Lifecycle version**: 0.3.0
+**Lifecycle version**: 0.4.0
+**Origin lifecycle version**: 0.4.0
 **Review process version**: 1.0.0
 **Recipe path**: recipes/baseline-drift-check/recipe.yaml
 **State**: ready
@@ -18,7 +19,11 @@ Second plan for this slug. The first plan followed the artifact's original resul
 artifact was revised on 2026-09-24 to `unchanged` / `drifted` / `unreachable` and to state that
 R-007 is not triggered by a `builtin` extension. This plan replaces the first one entirely.
 
-Migrated by hand from lifecycle 0.1.0 to 0.3.0 on 2026-11-05 (#10); content unchanged.
+Migrated by hand from lifecycle 0.1.0 to 0.3.0 on 2026-11-05 (#10): recipe requirement ids
+renamed R-<n> to RR-<n>; no decided value changed.
+
+Migrated by hand following recipe-migrate's transforms from lifecycle 0.3.0 to 0.4.0 on 2026-11-05 (#12): origin lifecycle
+version derived from requirements.md.
 
 Requirement ids: `RR-1` … `RR-5` are the input and capability ids of requirements.md; `R1` … `R8`
 are the functional requirements of the generic artifact it names

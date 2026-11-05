@@ -98,10 +98,15 @@ Columns are what this repository ships: skills (plugin), lifecycle specs (`specs
 | #16 | generalist, following `references/transforms.md` by a script written from it (not a skill invocation — installed plugin is a cached snapshot) | 0.1.0 fixture from `7c72960` chained to 0.3.0, `diff` against `49b02ca` | differences only in the three provenance/migration-note lines (requirements.md 4 lines, plan.md 2 lines, recipe.yaml 1 line); id set `['R-1','R-2','R-3','R-4','R-5']` |
 | #16 | same | `goose run --recipe <fixture>/recipes/baseline-drift-check/recipe.yaml --explain` | exit 0 |
 
+| #12 | nolte-claude-dev:claude-plugin-developer (12-1); generalist (12-2, 12-3) | `python3 …/validate_skills.py skills/` | `validate_skills: 5 artifacts; 0C / 5W / 1S / 1I` |
+| #12 | same | `grep -rn 'origin_lifecycle_version\|Origin lifecycle version' skills/ specs/005-recipe-lifecycle-skills/` | hits in recipe-plan SKILL.md and template, recipe-implement SKILL.md, traceability-comments.md, transforms.md, VERSION.md, recipe-artifacts.md, data-model.md |
+| #12 | generalist, by hand following transforms.md | `goose run --recipe recipes/baseline-drift-check/recipe.yaml --explain` after the 0.3.0→0.4.0 migration | exit 0, 0 `Error:` lines |
+
 ## Deviations
 
 | Member | Kind | What changed |
 |---|---|---|
+| #12 | local adaptation | The origin value is the slug's requirements.md version after the run, not the artifact's pre-step version (which would break the data model's invariant immediately after migration); the transform's all-step rules gained a *derived* field kind |
 | #16 | local adaptation | Migration target is the last transform step's `to`, not the installed version, so a compatible MINOR (0.4.0's skill addition) does not rewrite current artifacts; contract wording aligned. The skill writes no run log (a consumer repository has no `RESULTS.md`); the group records its runs here. `recipe-requirements-elicit` `validate` added as the post-migration check |
 | #16 | local adaptation | `49b02ca` plan.md says "content unchanged" although ids were renamed — false; corrected in #12's migration of that file |
 

@@ -7,7 +7,8 @@ artifact shapes are those of the artifact contract of the lifecycle at the step'
 
 ## Rules for every step
 
-- **Steps chain in order.** An artifact at 0.1.0 runs 0.1.0 → 0.2.0, then 0.2.0 → 0.3.0. The step
+- **Steps chain in order.** An artifact at 0.1.0 runs 0.1.0 → 0.2.0, then 0.2.0 → 0.3.0, then
+  0.3.0 → 0.4.0. The step
   that applies first is the one whose range contains the artifact's version: `from` ≤ version <
   `to`. No step is skipped, and the steps are never merged into one rename.
 - **Each artifact chains from its own version.** A slug whose files record different versions has
@@ -17,12 +18,14 @@ artifact shapes are those of the artifact contract of the lifecycle at the step'
   - `requirements.md` and `plan.md`: the `**Lifecycle version**:` header value;
   - the recipe and each extension configuration in its own file: the `lifecycle_version:` value on
     the second provenance line. The rest of that line, `review_process_version` included, is
-    unchanged.
+    unchanged unless the step's section inserts a field into it.
 - **The target is the last step's `to`.** A version step that changed no artifact format — a
   compatible MINOR or a PATCH in `VERSION.md`'s semantics — gets no section here. Artifacts written
   under it are current and keep the version they record.
 - **Fields marked *asked*** are filled only with the author's answer, in the shape the step permits.
   Never derive them from another field.
+- **Fields marked *derived*** are filled from the source the step names, and only from it. They are
+  not asked. When that source is missing or unreadable, stop the slug and name the file.
 
 ## 0.1.0 → 0.2.0
 
@@ -91,6 +94,46 @@ the set) and `R-001` are not.
   Criteria table of `plan.md` and the Criterion or gap column of the Baseline check.
 - Generic requirements `R<n>` without a hyphen.
 - Plan element ids `P-<n>` and gap ids `GAP-…`.
+
+## 0.3.0 → 0.4.0
+
+The plan and the recipe record two lifecycle versions: `lifecycle_version`, the version of the skill
+that wrote the artifact, and `origin_lifecycle_version`, the requirement artifact's version the
+chain started from. The new field is *derived*, never asked.
+
+**The source.** `origin_lifecycle_version` is the `**Lifecycle version**:` value the slug's
+`requirements.md` records **after this run** — 0.4.0 when the slug's requirements are migrated in
+the same run, or the version it already records when it is current. It is not the plan's or the
+recipe's own version before the step. The recipe's value equals the plan's. Reason: the artifact
+contract holds `requirements.md` `lifecycle_version` = plan `origin_lifecycle_version` = recipe
+`origin_lifecycle_version`; this step moves `requirements.md` to 0.4.0 too, so a pre-step value would
+break that equality as soon as the migration is written. Without a `requirements.md` for the slug
+the source does not exist: stop the slug and name the missing file.
+
+**Why the value is derivable.** Under 0.3.0 and earlier, `recipe-plan` and `recipe-implement`
+carried the requirement artifact's `lifecycle_version` unchanged, so every plan and recipe of a slug
+already descends from that slug's `requirements.md`, and the only origin the chain has is that file.
+Nothing the author knows is needed to name it.
+
+### `requirements.md`
+
+No content change; only the lifecycle version. It is the origin and records no origin field.
+
+### `plan.md`
+
+- Insert `**Origin lifecycle version**: <requirements.md version after the run>` directly after the
+  `**Lifecycle version**:` line. *Derived*, as above.
+
+### Recipe and extension configurations
+
+- On the second provenance line, insert `origin_lifecycle_version: <the plan's origin value>`
+  between the `lifecycle_version:` and the `review_process_version:` fields, separated by two
+  spaces as the other fields are. *Derived*, as above. For a slug whose `requirements.md` is
+  migrated in the same run, the line then reads:
+
+  ```yaml
+  # lifecycle_version: 0.4.0  origin_lifecycle_version: 0.4.0  review_process_version: <semver>
+  ```
 
 ## Provenance
 

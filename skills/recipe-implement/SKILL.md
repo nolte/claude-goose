@@ -53,10 +53,12 @@ written in the language the plan's decided values use.
    a pass. Run `goose --version`; when it is not 1.45.0, say so in the report, since the parser's
    verdict is verified against that version only.
 2. The plan exists and its `State` is `ready`. If it is `blocked`, stop and list the conflicts.
-3. `${CLAUDE_PLUGIN_ROOT}/skills/VERSION.md` is readable. The recipe carries the plan's
-   `lifecycle_version` unchanged; when the installed version differs, say so in the report. A
-   plan whose `lifecycle_version` is below 0.3.0, missing or unreadable traces to `R-<n>` ids; stop and say it needs
-   migrating to `RR-<n>` first.
+3. `${CLAUDE_PLUGIN_ROOT}/skills/VERSION.md` is readable. The recipe records two versions: its
+   `lifecycle_version` is the installed version, the one of the skill writing it; its
+   `origin_lifecycle_version` is carried from the plan's `**Origin lifecycle version**:` header. A
+   plan whose `lifecycle_version` is below 0.4.0, missing or unreadable lacks that header, and below
+   0.3.0 it traces to `R-<n>` ids as well; stop and say it needs migrating with `recipe-migrate`
+   first.
 4. The plan is chosen unambiguously: the slug the user named, or the only
    `project/recipes/*/plan.md` there is. With several plans and no slug — whatever their states —
    list each with its state and ask; do not pick one. A `blocked` plan is never skipped silently,
@@ -68,8 +70,9 @@ written in the language the plan's decided values use.
    `references/traceability-comments.md` for the provenance-block format and the rules for each
    element's `# P-<n> ← RR-<m>` comment.
 2. **Compose the recipe** from the plan, in full, before touching the target path:
-   - the provenance block first, with `slug`, `baseline_revision`, `lifecycle_version` and
-     `review_process_version` carried from the plan header unchanged;
+   - the provenance block first, with `slug`, `baseline_revision`, `origin_lifecycle_version` and
+     `review_process_version` carried from the plan header, and `lifecycle_version` the installed
+     version, as precondition 3 states;
    - one recipe element per `P-<n>` row, with its decided value or shape, and nothing the plan does
      not list;
    - a `# P-<n> ← RR-<m>` comment on the line before each top-level element, each `parameters[]`

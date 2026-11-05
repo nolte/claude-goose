@@ -3,6 +3,7 @@
 **Slug**: {{slug}}
 **Baseline revision**: {{baseline_revision}}
 **Lifecycle version**: {{lifecycle_version}}
+**Origin lifecycle version**: {{origin_lifecycle_version}}
 **Review process version**: {{review_process_version}}
 **Recipe path**: {{where recipe-implement writes, e.g. recipes/<slug>/recipe.yaml}}
 **State**: {{ready | blocked}}
@@ -10,9 +11,11 @@
 
 <!--
 Produced via the nolte-goose `recipe-plan` skill from
-project/recipes/{{slug}}/requirements.md. Slug, title, baseline revision,
-lifecycle version and review process version are carried from that artifact
-unchanged. The recipe path, the state and the date are decided by this skill.
+project/recipes/{{slug}}/requirements.md. Slug, title, baseline revision and
+review process version are carried from that artifact unchanged; the origin
+lifecycle version is that artifact's lifecycle version. The lifecycle version
+is the version of recipe-plan that wrote this plan. The recipe path, the state
+and the date are decided by this skill.
 -->
 
 ## Elements
