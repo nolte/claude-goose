@@ -720,8 +720,11 @@ hand following that file.
   Teach-back answered `2026-09-24, confirmed by the author`. **Measured**: `diff` against `49b02ca` differs
   only in the migration-note lines (requirements.md 4, plan.md 2, recipe.yaml 1); id set `R-1` … `R-5`;
   `goose run --recipe … --explain` exits 0.
+- **Fixture, 0.1.0 → 0.4.0** (the full chain the skill performs), same input. **Measured**: `diff` against
+  the migrated `baseline-drift-check` on this branch differs only in the migration-note lines
+  (requirements.md 6, plan.md 8, recipe.yaml 2); derived origin `0.1.0`; `--explain` exits 0.
 - **`baseline-drift-check`, 0.3.0 → 0.4.0**, by hand following the transform: version fields moved, the
-  origin field derived from requirements.md (0.4.0). **Measured**: `goose run --recipe
+  origin field derived from the plan's earliest migration record (0.1.0). **Measured**: `goose run --recipe
   recipes/baseline-drift-check/recipe.yaml --explain` exits 0 with no `Error:` line.
 - **Not run**: `recipe-migrate` as an installed skill, including its confirmation and restore paths;
   `recipe-requirements-elicit` `validate` on the migrated artifact.

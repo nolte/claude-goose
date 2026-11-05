@@ -54,7 +54,8 @@ written in the language the plan's decided values use.
    verdict is verified against that version only.
 2. The plan exists and its `State` is `ready`. If it is `blocked`, stop and list the conflicts.
 3. `${CLAUDE_PLUGIN_ROOT}/skills/VERSION.md` is readable. The recipe records two versions: its
-   `lifecycle_version` is the installed version, the one of the skill writing it; its
+   `lifecycle_version` is the installed version, the one of the skill writing it (`recipe-migrate`
+   moves it on a migration; it names the format the file conforms to); its
    `origin_lifecycle_version` is carried from the plan's `**Origin lifecycle version**:` header. A
    plan whose `lifecycle_version` is below 0.4.0, missing or unreadable lacks that header, and below
    0.3.0 it traces to `R-<n>` ids as well; stop and say it needs migrating with `recipe-migrate`

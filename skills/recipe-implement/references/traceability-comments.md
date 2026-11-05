@@ -16,7 +16,9 @@ The first lines of the recipe file:
 `slug`, `baseline_revision`, `origin_lifecycle_version` and `review_process_version` are carried
 from the plan header. `lifecycle_version` is the version of `recipe-implement` that wrote the
 recipe, read from `${CLAUDE_PLUGIN_ROOT}/skills/VERSION.md`; it can differ from the plan's own
-`lifecycle_version`. `baseline_revision` is a concrete id.
+`lifecycle_version`, and `recipe-migrate` moves it when it migrates the file — it names the format
+the file conforms to. `origin_lifecycle_version` is never moved. `baseline_revision` is a concrete
+id. Every extension configuration kept in its own file starts with the same block.
 
 ## Element comments
 

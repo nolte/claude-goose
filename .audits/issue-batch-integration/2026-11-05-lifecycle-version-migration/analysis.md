@@ -106,7 +106,7 @@ Columns are what this repository ships: skills (plugin), lifecycle specs (`specs
 
 | Member | Kind | What changed |
 |---|---|---|
-| #12 | local adaptation | The origin value is the slug's requirements.md version after the run, not the artifact's pre-step version (which would break the data model's invariant immediately after migration); the transform's all-step rules gained a *derived* field kind |
+| #12 | local adaptation | The origin value was first set to the requirements' version after the run; the bundle review showed that ties the origin to later migrations. Final rule: no migration moves the origin; it is derived from the earliest migration record, else the plan's version at run start. `lifecycle_version` names the format a file conforms to |
 | #16 | local adaptation | Migration target is the last transform step's `to`, not the installed version, so a compatible MINOR (0.4.0's skill addition) does not rewrite current artifacts; contract wording aligned. The skill writes no run log (a consumer repository has no `RESULTS.md`); the group records its runs here. `recipe-requirements-elicit` `validate` added as the post-migration check |
 | #16 | local adaptation | `49b02ca` plan.md says "content unchanged" although ids were renamed — false; corrected in #12's migration of that file |
 
@@ -114,3 +114,12 @@ Columns are what this repository ships: skills (plugin), lifecycle specs (`specs
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| transforms.md 0.3→0.4: origin tied to current requirements.md breaks on later migration, and is not the chain's origin | pre-merge review of the bundle | fixed directly — origin is never moved; derived from the earliest migration record or the version at run start | fixture 0.1.0→0.4.0 derives `0.1.0` | — |
+| plan.md: #10 migration record rewritten | same | fixed — record kept verbatim, correction added in the new record | `git diff 49b02ca -- project/recipes/baseline-drift-check/plan.md` shows the #10 line unchanged | — |
+| traceability-comments.md: extension configs without provenance | same | fixed — the reference says each extension config in its own file starts with the same block (recipe-implement step 2 already required it) | read | — |
+| `lifecycle_version` "of the skill that wrote it" vs migration | same | fixed — "or the recipe-migrate that last migrated it" in both skills, the reference and the data model | grep | — |
+| stale "carried unchanged" sentence in migrated plan | same | fixed — the 0.3→0.4 step replaces it; applied to baseline-drift-check | diff | — |
+| skill-interfaces.md recipe-migrate row vs SKILL.md (validate delegation, restore, refusal, boundary sentence) | same | fixed — aligned; boundary sentence copied from the description | read | — |
+| SKILL.md step 6 names a non-existent validate item | same | fixed — names "Both version fields are present" | read | — |
+| fixture stopped at 0.3.0 | same | fixed — 0.1.0→0.4.0 chain run and recorded | see Member results | — |
+| data-model equality invariant | same | fixed — origin equals the requirement version when the plan was written | read | — |

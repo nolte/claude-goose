@@ -105,7 +105,7 @@ input to `recipe-plan`; a `draft` one makes `recipe-plan` stop and name the open
 
 | Section | Content |
 |---|---|
-| Header | `slug`, `baseline_revision` and `review_process_version` carried from the requirement artifact; `lifecycle_version` of the recipe-plan that wrote it; since 0.4.0 `origin_lifecycle_version`, the requirement artifact's `lifecycle_version`; the recipe's target path |
+| Header | `slug`, `baseline_revision` and `review_process_version` carried from the requirement artifact; `lifecycle_version` of the recipe-plan that wrote it or the recipe-migrate that last migrated it; since 0.4.0 `origin_lifecycle_version`, the requirement artifact's `lifecycle_version`; the recipe's target path |
 | Elements | One row per planned recipe element: `id` (`P-<n>`), the recipe field or entry it becomes, the requirement ids it serves, its decided value or shape |
 | Coverage | Every requirement id from the requirement artifact with the element ids that serve it; a requirement with none, or an element with none, is a defect (spec `FR-018`) |
 | Criteria | Every criterion of the pinned revision that applies to the planned recipe, each marked `by construction` with the element that satisfies it, or `risk` with the reason (spec `FR-019`) |
@@ -128,7 +128,7 @@ the plan names.
 | Elements | Only what the plan lists; an element without a `P-<n>` comment is a defect (spec `FR-021`) |
 | Traceability | A YAML comment on each top-level element, parameter and extension entry: `# P-<n> ← RR-<m>` (research `R10`) |
 | Host validation | `goose run --recipe <file> --explain` accepts it before it is reported done (spec `FR-022`) |
-| Provenance | A leading comment block naming `slug`, `baseline_revision`, `lifecycle_version` (of the recipe-implement that wrote it), since 0.4.0 `origin_lifecycle_version` (carried from the plan) and `review_process_version` (spec `FR-024`) |
+| Provenance | A leading comment block naming `slug`, `baseline_revision`, `lifecycle_version` (of the recipe-implement that wrote it, or the recipe-migrate that last migrated it), since 0.4.0 `origin_lifecycle_version` (carried from the plan) and `review_process_version` (spec `FR-024`) |
 
 **State**: `validated` (the parser accepted the files at the target path) or `rejected` (a run
 outcome: the parser error and the rejected content are reported verbatim, and the target paths are
@@ -155,9 +155,10 @@ requirements.md  ── RR-<m> ids ──►  plan.md  ── P-<n> ids ──�
 recipe.yaml  ── subject_path ──►  review-report.md
 requirements.md.baseline_revision == plan.md.baseline_revision == recipe.yaml provenance
                                   == review-report.md digest baseline=
-requirements.md.lifecycle_version == plan.md.origin_lifecycle_version
-                                  == recipe.yaml provenance origin_lifecycle_version
+plan.md.origin_lifecycle_version == recipe.yaml provenance origin_lifecycle_version
+                                 == requirements.md.lifecycle_version when the plan was written
 each artifact's lifecycle_version == skills/VERSION.md when the skill that wrote (or migrated) it ran
+(a requirement artifact migrated later may record a newer version than its plan's origin)
 ```
 
 No arrow points from a skill into `process/` or `baselines/` except the audit's invocation of the

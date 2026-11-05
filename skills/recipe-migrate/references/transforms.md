@@ -97,23 +97,26 @@ the set) and `R-001` are not.
 
 ## 0.3.0 → 0.4.0
 
-The plan and the recipe record two lifecycle versions: `lifecycle_version`, the version of the skill
-that wrote the artifact, and `origin_lifecycle_version`, the requirement artifact's version the
-chain started from. The new field is *derived*, never asked.
+The plan and the recipe record two lifecycle versions: `lifecycle_version`, the artifact format the
+file conforms to (the version of the skill that wrote it, or of the `recipe-migrate` run that last
+migrated it), and `origin_lifecycle_version`, the requirement artifact's version the plan was
+produced from. The new field is *derived*, never asked, and **no later step moves it**: a migration
+changes the format a file conforms to, not where its chain started.
 
-**The source.** `origin_lifecycle_version` is the `**Lifecycle version**:` value the slug's
-`requirements.md` records **after this run** — 0.4.0 when the slug's requirements are migrated in
-the same run, or the version it already records when it is current. It is not the plan's or the
-recipe's own version before the step. The recipe's value equals the plan's. Reason: the artifact
-contract holds `requirements.md` `lifecycle_version` = plan `origin_lifecycle_version` = recipe
-`origin_lifecycle_version`; this step moves `requirements.md` to 0.4.0 too, so a pre-step value would
-break that equality as soon as the migration is written. Without a `requirements.md` for the slug
-the source does not exist: stop the slug and name the missing file.
+**The source.** For `plan.md`, in this order:
 
-**Why the value is derivable.** Under 0.3.0 and earlier, `recipe-plan` and `recipe-implement`
-carried the requirement artifact's `lifecycle_version` unchanged, so every plan and recipe of a slug
-already descends from that slug's `requirements.md`, and the only origin the chain has is that file.
-Nothing the author knows is needed to name it.
+1. the `from` version of the earliest migration record in the plan's comments, by hand or by this
+   skill — a plan migrated before was produced at that version;
+2. otherwise the plan's own `**Lifecycle version**:` as it stood when this run started — not the
+   value an earlier step of the same run moved it to.
+
+Under 0.3.0 and earlier `recipe-plan` carried the requirement artifact's `lifecycle_version`
+unchanged, so the version a plan was produced at is the requirement version it was produced from.
+That is why the value is derivable and nothing the author knows is needed. The recipe takes the
+plan's value; a recipe without a plan takes the same rule applied to its own provenance lines.
+
+There is no equality with the current `requirements.md`: a requirement artifact migrated later
+records a newer version than the origin its plan names, and that is expected.
 
 ### `requirements.md`
 
@@ -121,18 +124,23 @@ No content change; only the lifecycle version. It is the origin and records no o
 
 ### `plan.md`
 
-- Insert `**Origin lifecycle version**: <requirements.md version after the run>` directly after the
+- Insert `**Origin lifecycle version**: <derived as above>` directly after the
   `**Lifecycle version**:` line. *Derived*, as above.
+- When the plan's first HTML comment says that every header value except the recipe path and the
+  date is carried from the requirement artifact unchanged — the wording `recipe-plan` wrote before
+  0.4.0 — replace that sentence with: "Slug, baseline revision and review process version are
+  carried from that artifact; the lifecycle version is that of the skill that wrote or last migrated
+  this plan, the origin lifecycle version that of the requirement artifact it was produced from."
 
 ### Recipe and extension configurations
 
 - On the second provenance line, insert `origin_lifecycle_version: <the plan's origin value>`
   between the `lifecycle_version:` and the `review_process_version:` fields, separated by two
-  spaces as the other fields are. *Derived*, as above. For a slug whose `requirements.md` is
-  migrated in the same run, the line then reads:
+  spaces as the other fields are. *Derived*, as above. For a plan produced at 0.1.0, the line then
+  reads:
 
   ```yaml
-  # lifecycle_version: 0.4.0  origin_lifecycle_version: 0.4.0  review_process_version: <semver>
+  # lifecycle_version: 0.4.0  origin_lifecycle_version: 0.1.0  review_process_version: <semver>
   ```
 
 ## Provenance

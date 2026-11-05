@@ -114,7 +114,8 @@ Respond in the user's language. Every text written into an artifact is English.
    step 5 wrote to the content step 4 kept, for every slug of the run, and stop. Extension
    configurations kept in their own files are named in the report as not validated by the parser.
    Then run `recipe-requirements-elicit` operation `validate` on each migrated `requirements.md`.
-   A fail on the lifecycle-version, row-id or `Teach-back` item is a defect of this migration:
+   A fail on the item "Both version fields are present", the row-id item or a `Teach-back` item is a
+   defect of this migration:
    restore as above. Any other fail is reported, not fixed. When `validate` cannot run — its
    precondition stops — say "validate not run" and why.
 7. **Report** per slug: each file with its version before and after, the transforms applied, the
