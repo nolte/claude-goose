@@ -11,6 +11,7 @@
 **The group's single logical change, in one sentence:** Lifecycle artifacts record which version produced them and which version their chain started from, and a lifecycle format break is carried to existing artifacts by a migration skill instead of by hand.
 
 **Out of scope:**
+
 - #13: the review binding under `process/`, which shares no file with the group.
 - #14: a gate check class in `.pre-commit-config.yaml`, which only coincides in time with the group.
 - #17: a new reviewer agent, which shares no file with the group.
@@ -31,6 +32,7 @@ All authors are `nolte`, the repository owner and therefore trusted (`gh issue l
 **Dependency ordering:** #16 → #12. #16 ships `recipe-migrate` with the 0.1.0→0.2.0 and 0.2.0→0.3.0 transforms. #12 then adds the 0.3.0→0.4.0 transform and migrates `baseline-drift-check` by that procedure.
 
 **Shared touch surface:**
+
 - `skills/VERSION.md`
 - `skills/README.md` (delimitation record)
 - `specs/005-recipe-lifecycle-skills/contracts/recipe-artifacts.md`
@@ -50,6 +52,7 @@ All authors are `nolte`, the repository owner and therefore trusted (`gh issue l
 **Cluster shape:** symptom cluster.
 
 **Root cause:** The lifecycle versions its artifact format (`skills/VERSION.md`) but treats the version as carried data. Every phase copies the requirement artifact's value unchanged (`skills/recipe-plan/SKILL.md` precondition 3). Nothing performs a version step.
+
 - #12 is the symptom on the recording side: the version a phase produced is lost.
 - #16 is the symptom on the transition side: a break is migrated by hand.
 
@@ -64,6 +67,7 @@ All authors are `nolte`, the repository owner and therefore trusted (`gh issue l
 **Authorised by:** `2026-11-05-lifecycle-version-migration/plan-approval`, covering the members, mode, and order above. Any structural regression revokes the approval for undispatched members until it is re-approved.
 
 **Group requirement artifact:** not applicable. This is a symptom cluster. Each member's acceptance is stated in its issue, and the operator decided #12's open format question on 2026-11-05: **both versions**.
+
 - `lifecycle_version`: the version of the skill that wrote the artifact.
 - `origin_lifecycle_version`: the version of the requirement artifact the chain started from.
 
@@ -90,11 +94,16 @@ Columns are what this repository ships: skills (plugin), lifecycle specs (`specs
 
 | Member | Specialist | Check | Actual output |
 |---|---|---|---|
+| #16 | nolte-claude-dev:claude-plugin-developer (16-1); generalist (16-2, 16-3) | `python3 …/claude-shared/scripts/validate_skills.py skills/recipe-migrate` | `validate_skills: 1 artifacts; 0C / 1W / 0S / 0I` — Warning `[skill-management.tag-vocabulary] tags outside the starter vocabulary: ['goose']` (shared by all sibling skills) |
+| #16 | generalist, following `references/transforms.md` by a script written from it (not a skill invocation — installed plugin is a cached snapshot) | 0.1.0 fixture from `7c72960` chained to 0.3.0, `diff` against `49b02ca` | differences only in the three provenance/migration-note lines (requirements.md 4 lines, plan.md 2 lines, recipe.yaml 1 line); id set `['R-1','R-2','R-3','R-4','R-5']` |
+| #16 | same | `goose run --recipe <fixture>/recipes/baseline-drift-check/recipe.yaml --explain` | exit 0 |
 
 ## Deviations
 
 | Member | Kind | What changed |
 |---|---|---|
+| #16 | local adaptation | Migration target is the last transform step's `to`, not the installed version, so a compatible MINOR (0.4.0's skill addition) does not rewrite current artifacts; contract wording aligned. The skill writes no run log (a consumer repository has no `RESULTS.md`); the group records its runs here. `recipe-requirements-elicit` `validate` added as the post-migration check |
+| #16 | local adaptation | `49b02ca` plan.md says "content unchanged" although ids were renamed — false; corrected in #12's migration of that file |
 
 ## Findings
 

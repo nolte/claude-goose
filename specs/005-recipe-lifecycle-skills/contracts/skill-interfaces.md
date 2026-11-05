@@ -2,7 +2,7 @@
 
 **Feature**: `005-recipe-lifecycle-skills` | **Date**: 2026-09-24
 
-The four skills, each with its input, its output, the shared capability it delegates to, and the
+The five skills, each with its input, its output, the shared capability it delegates to, and the
 boundary sentence its `description` must carry. The boundary sentence is what spec `FR-006` and
 `SC-003` are measured on: a reader draws the line between the recipe skill and the shared one from
 the two descriptions alone.
@@ -73,6 +73,26 @@ for that."
 
 **Refusals**: plan in state `blocked` → stop, list the conflicts. Goose not on `PATH` → stop; the
 parser check is not optional and a skipped check is not a pass.
+
+## `recipe-migrate`
+
+| | |
+|---|---|
+| Phase | `build` |
+| Input | Existing `project/recipes/<slug>/requirements.md`, `plan.md` and the recipe at the plan's target path, at a lifecycle version below the newest artifact format its transforms record |
+| Delegates to | The host's parser for validation: `goose run --recipe <file> --explain`. Nothing generic; no shared capability migrates these artifacts |
+| Adds | The per-version transforms, the fields the author supplies when a transform cannot fill them, a migration note in every migrated file, the parser check |
+| Output | The artifacts at the newest artifact format version, each marked as migrated; or the artifacts unchanged when one is already current, the author declines, or the parser rejects the result |
+| Resumable | No; one approval span — every diff is confirmed in a single question before the first write |
+
+**Boundary sentence**: "Brings existing recipe lifecycle artifacts from the lifecycle version they
+were written under to the newest artifact format by applying the recorded per-version transforms, marking
+each as migrated rather than regenerated, and validating the recipe with Goose's parser. Does not
+change any decided value; use `recipe-plan` and `recipe-implement` to regenerate."
+
+**Refusals**: a missing or unreadable lifecycle version → stop, name the file. Goose not on `PATH`
+→ stop. A transform field only the author can supply and the author does not answer → stop, write
+nothing.
 
 ## `recipe-audit`
 

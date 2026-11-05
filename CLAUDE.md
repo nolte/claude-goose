@@ -90,8 +90,9 @@ Consequences for any work here:
 ## The recipe lifecycle plugin (feature 005, authored)
 
 The repository is a Claude Code plugin, `nolte-goose` (`.claude-plugin/`, `skills/`), with four
-skills: `recipe-requirements-elicit`, `recipe-plan`, `recipe-implement`, `recipe-audit`. Each owns one
-phase and carries only what is Goose-specific; generic work is delegated to `nolte-shared` and the
+phase skills — `recipe-requirements-elicit`, `recipe-plan`, `recipe-implement`, `recipe-audit` — and
+`recipe-migrate`, which carries existing artifacts across a lifecycle format break. Each phase skill
+owns one phase and carries only what is Goose-specific; generic work is delegated to `nolte-shared` and the
 skill fails closed when that plugin is absent. `recipe-audit` invokes
 `process/goose-implementation-review/bindings/claude-code/run.sh` and adds nothing normative — a skill
 that performed the review from `process.md` would be an authored third binding. `plugin.json`
