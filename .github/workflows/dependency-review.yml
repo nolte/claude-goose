@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   review:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-dependency-review.yaml@v1.1.26
+    uses: nolte/gh-plumbing/.github/workflows/reusable-dependency-review.yaml@v3.0.0

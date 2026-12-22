@@ -28,7 +28,7 @@ jobs:
   #
   # Produces the status context: `shared / Static CI Tests`
   shared:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@v1.1.26
+    uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@v3.0.0
 
   # The remaining classes need tools the shared workflow does not install:
   # vale for prose, goose for the recipe parse check. They are repository

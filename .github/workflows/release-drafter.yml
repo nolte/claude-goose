@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   draft:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter.yml@v1.1.26
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-drafter.yml@v3.0.0
     with:
       # Empty when no portfolio App identity is configured. The shared workflow
       # falls back to GITHUB_TOKEN, which drafts correctly but cannot trigger
