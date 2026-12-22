@@ -18,7 +18,7 @@ categories:
   - title: 'Tests and verification'
     labels: [test]
 
-change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) @$CHANGE_AUTHOR'
 change-title-escapes: '\<*_&'
 
 version-resolver:

@@ -36,7 +36,7 @@ concurrency:
 
 jobs:
   propagate:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-release-cd-refresh-master.yml@v1.1.26
+    uses: nolte/gh-plumbing/.github/workflows/reusable-release-cd-refresh-master.yml@v3.0.0
     with:
       from_branch: ${{ inputs.tag || github.event.release.tag_name }}
       # REQUIRED HERE. The shared workflow defaults this to `master`, and a
