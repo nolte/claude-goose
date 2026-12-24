@@ -66,7 +66,7 @@ it decides whether the recipe must carry a prompt.
 |---|---|---|
 | RR-<n> | <R-xxx from ruleset.md, or GAP-xxx from coverage.md> | violates by construction / cannot be decided by the audit / by construction |
 
-"none" when empty. The section is never omitted.
+<!-- "none" when empty. This section is never omitted. -->
 
 ## Open points
 
@@ -99,7 +99,7 @@ it decides whether the recipe must carry a prompt.
 |---|---|
 | RR-1 | P-1, P-4 |
 
-Every requirement id from requirements.md appears; every P-<n> appears in at least one row.
+<!-- Every requirement id from requirements.md appears; every P-<n> appears in at least one row. -->
 
 ## Criteria
 
@@ -108,14 +108,14 @@ Every requirement id from requirements.md appears; every P-<n> appears in at lea
 | R-001 | by construction | P-2 |
 | R-010 | risk | headless intent unknown |
 
-Every criterion of the pinned revision's ruleset.md appears exactly once.
+<!-- Every criterion of the pinned revision's ruleset.md appears exactly once. -->
 
 ## Conflicts
 
 | Requirement | Collides with | Returned to author |
 |---|---|---|
 
-"none" when empty. A non-empty table sets State to blocked.
+<!-- "none" when empty. A non-empty table sets State to blocked. -->
 ```
 
 ## Traceability comments in the recipe

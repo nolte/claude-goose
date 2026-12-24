@@ -141,13 +141,15 @@ python3 /home/nolte/repos/github/claude-shared/scripts/validate_skills.py skills
 
 **Pass**: no line prefixed `Critical`, and none of the five skill names (the four phase skills and
 `recipe-migrate`) appears in any `skills/`
-listing of that checkout or its `plugins/*/skills/` (spec `FR-008`). Record the validator version
-the script prints with `--version`, and the claude-shared tag, in `skills/README.md`. This step is manual until
+listing of that checkout or its `plugins/*/skills/` (spec `FR-008`). Record the claude-shared tag or
+commit in `skills/README.md`, together with the validator version the script prints with `--version`
+where it has that option; at tag `v0.1.11` it has none, and the row then says so. This step is manual until
 claude-shared exposes the validator as a pre-commit hook; `OMISSIONS.md` says so.
 
 ## Scenario 8 — A second reader draws the boundary (SC-003)
 
-Hand a reader who has not seen the skills the four `description` lines and the `description` lines
+Hand a reader who has not seen the skills the `description` lines of the four phase skills
+(`recipe-migrate` delegates to no shared capability and is outside this test) and the `description` lines
 of `requirements-elicit`, `implementation-plan-author`, `fullstack-developer` and
 `pull-request-create`. Ask, per recipe skill: which shared capability does it delegate to, and what
 does it add?
