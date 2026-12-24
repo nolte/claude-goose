@@ -16,8 +16,9 @@ target cannot run in a consumer until an upstream fix ships (specs/005 research 
 baseline check below was done by reading baselines/goose/2026-08-02/ruleset.md and coverage.md.
 
 Migrated by hand from lifecycle 0.1.0 to 0.3.0 on 2026-11-05 (#10): recipe requirement ids
-renamed R-<n> to RR-<n>. The Teach-back header was added then, with the date the author states
-the profile was confirmed; no teach-back step recorded it at the time.
+renamed to RR-<n>, away from the single-R prefix baseline criteria use. The Teach-back header was
+added then, with the date the author states the profile was confirmed; no teach-back step recorded
+it at the time.
 -->
 
 ## Purpose

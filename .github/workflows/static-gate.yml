@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Six of the ten check classes need nothing beyond Python and pre-commit, so
+  # Eight of the ten check classes need nothing beyond Python and pre-commit, so
   # they come from the shared workflow rather than being reimplemented here
   # (FR-028). Pinned to a tag, never a branch (FR-012, SC-013).
   #
@@ -77,7 +77,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       # Named explicitly rather than by stage. A hook with no `stages:` key runs
-      # in every stage, so `--hook-stage manual` alone re-runs the six classes
+      # in every stage, so `--hook-stage manual` alone re-runs the eight classes
       # the shared job already covered -- and fails this job for their findings.
       - name: Run the tool-dependent classes
         run: |
