@@ -108,22 +108,50 @@ mapping stops being empty and every row above needs a real answer.
 
 ## Guarantees this pipeline does not make
 
-### Transitive pinning
+### Transitive pinning — RESOLVED 2026-12-24, one limit remains
 
-This repository pins every reference it owns to `nolte/gh-plumbing@v1.1.26`. **It cannot pin what
-those workflows call internally**, and they call each other with `@develop`:
+**The omission as first written no longer applies.** Its revisit condition — `gh-plumbing` pins its
+internal references — is met at `v3.0.0`. Measured on 2026-12-24 by reading every `uses:` line of the
+six shared workflows this repository calls, at the tag:
 
-```yaml
-uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@develop
-```
+| Shared workflow | What it references |
+|---|---|
+| `reusable-pre-commit.yaml` | five third-party actions, each at a full commit SHA |
+| `reusable-automerge.yaml` | two third-party actions, each at a full commit SHA |
+| `reusable-release-drafter.yml` | two third-party actions, each at a full commit SHA |
+| `reusable-release-publish.yml` | two third-party actions at a full commit SHA, and its own `actions/setup-vale` from a checkout at `job.workflow_sha` |
+| `reusable-release-cd-refresh-master.yml` | two third-party actions, each at a full commit SHA |
+| `reusable-dependency-review.yaml` | two third-party actions, each at a full commit SHA |
 
-Consequently `SC-013` is satisfied for this repository's definitions, and the determinism of
-`FR-011`/`SC-003` holds **against a fixed state of the shared repository**, not unconditionally.
+None of them calls another shared workflow, and no workflow file at the tag carries a `uses:` ending
+in `@develop`, `@main` or `@master`.
 
-Claiming "fully pinned" would be an unsourced assertion of exactly the kind this project forbids.
+**What remains:** this repository references those six workflows by the tag `@v3.0.0`, and a tag can
+be moved. Only the `setup-vale` step in `static-gate.yml` names the commit
+(`e8f19ca0dcab1b259c645cc18895efe5c2f51495`, which is what `v3.0.0` resolved to on the day of the
+measurement). So `SC-013` holds for this repository's definitions and for the graph behind them, and
+the determinism of `FR-011`/`SC-003` holds **as long as the tag is not moved**. "Fully pinned" is
+still not the claim.
 
-**Revisit when**: `gh-plumbing` pins its internal references. The fix belongs there, not here —
-vendoring the workflows to control the graph would fork mechanics that exist to be shared.
+**Revisit when**: the six `uses:` lines name a commit SHA instead of the tag, or `gh-plumbing`
+publishes a guarantee that release tags are immutable.
+
+The old text below is kept because it was a correct measurement of `v1.1.26`.
+
+> This repository pins every reference it owns to `nolte/gh-plumbing@v1.1.26`. **It cannot pin what
+> those workflows call internally**, and they call each other with `@develop`:
+>
+> ```yaml
+> uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@develop
+> ```
+>
+> Consequently `SC-013` is satisfied for this repository's definitions, and the determinism of
+> `FR-011`/`SC-003` holds **against a fixed state of the shared repository**, not unconditionally.
+>
+> Claiming "fully pinned" would be an unsourced assertion of exactly the kind this project forbids.
+>
+> **Revisit when**: `gh-plumbing` pins its internal references. The fix belongs there, not here —
+> vendoring the workflows to control the graph would fork mechanics that exist to be shared.
 
 ### Release propagation completing — RESOLVED 2026-08-01
 
