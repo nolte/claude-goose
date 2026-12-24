@@ -72,5 +72,15 @@ none
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| A finding targeted `skills/recipe-implement/references/traceability-comments.md` | replay on c612700^ and 4744aab^ | fixed directly | replay output, `Target: skills/...traceability-comments.md:24` | none |
+| No split between drift the change caused and drift already there | replay on 49b02ca | fixed directly | ten findings, most on unchanged source lines | none |
+| Shortened free-text value in an illustrative example reported | replay on 49b02ca | fixed directly | `contracts/recipe-artifacts.md:137` against `recipe.yaml:19` | none |
+| `Glob specs/*/` matches no directory | diff review @ 416f0f8 (B1) | fixed directly | `rg --files -g 'specs/*/'` prints nothing | none |
+| Drift caused by a removal mis-sorted or dropped | diff review @ 416f0f8 (B2) | fixed directly | agent file lines 51, 154, 204 at 416f0f8 | none |
+| Check C scope, missing checklist, stop format, generic-key mapping, vendored list, template lists | diff review @ 416f0f8 (N1-N5, N7) | fixed directly | review report | none |
+| no blocking findings; four non-blocking residuals | diff review @ d5ea98d | reported to the orchestrating run | review report | none |
+| Acceptance "none on 49b02ca" refuted: the tree carries real drift | replay on 49b02ca @ d5ea98d | reported to the orchestrating run, not fixed here | `contracts/skill-interfaces.md:55,74` lack the refusal of `skills/recipe-plan/SKILL.md:60`, `skills/recipe-implement/SKILL.md:57` | none |
 
 ## Dispatch log
+
+2026-12-24 P1 dispatched to nolte-claude-dev:claude-plugin-developer — agent file authored, validator clean; two follow-up rounds for replay and review findings
