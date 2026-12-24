@@ -191,8 +191,10 @@ report no `deviation` findings. Every element in the recipe must be traceable to
 
 **Phase structure**
 
-- **FR-001**: The feature MUST ship exactly four skills, one per phase: requirements capture,
-  implementation planning, implementation, and audit. No skill covers more than one phase.
+- **FR-001**: The feature MUST ship exactly four phase skills, one per phase: requirements capture,
+  implementation planning, implementation, and audit. No skill covers more than one phase. *Amended
+  2026-12-24: since lifecycle 0.4.0 a fifth skill, `recipe-migrate`, ships beside them. It owns no
+  phase; it carries existing artifacts across a lifecycle format break.*
 - **FR-002**: Each skill MUST be invocable on its own, taking the artifact of the preceding phase
   as input regardless of whether that artifact was produced by the preceding skill or written by a
   person.

@@ -98,6 +98,9 @@ claude plugin install nolte-goose@nolte-goose
 - `/nolte-goose:recipe-audit` runs the review above through its Claude Code binding and returns
   the report; it adds no rule of its own.
 
+A fifth skill owns no phase: `/nolte-goose:recipe-migrate` carries existing lifecycle artifacts
+across a format break when the lifecycle version is raised, without changing a decided value.
+
 `skills/README.md` records what each skill delegates and what it adds.
 
 ### Work on the process itself (dogfooding)

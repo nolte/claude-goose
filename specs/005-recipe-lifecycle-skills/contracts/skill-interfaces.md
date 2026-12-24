@@ -41,20 +41,22 @@ never appears in an artifact.
 |---|---|
 | Phase | `plan` |
 | Input | `project/recipes/<slug>/requirements.md` in state `confirmed` |
-| Delegates to | Nothing. No shared capability accepts a bare requirement artifact (research `R3`) |
+| Delegates to | Nothing yet. No released shared capability (claude-shared `v0.1.11`) accepts a bare requirement artifact (research `R3`); upstream accepts one, unreleased, and delegating the plan format follows once it ships (`skills/README.md`, Upstream dependencies) |
 | Adds | The requirement-to-element mapping, the criteria table against the pinned revision, the conflicts section, and `project/recipes/<slug>/plan.md` |
 | Output | `project/recipes/<slug>/plan.md` in state `ready` or `blocked` |
 | Resumable | No; one approval span |
 
 **Boundary sentence**: "Plans a Goose recipe from a confirmed recipe requirement artifact: maps
 every requirement to a recipe element, marks every applicable baseline criterion satisfied by
-construction or a risk, and returns requirements that cannot be built as named conflicts. Owns the plan
-format because no shared capability accepts a requirement artifact without a GitHub issue; use
-`nolte-engineering:implementation-plan-author` for issue-driven plans."
+construction or a risk, and returns requirements that cannot be built as named conflicts. Use
+`nolte-engineering:implementation-plan-author` for issue-driven plans." Why the skill owns its plan
+format is stated in the skill body, not in the `description`.
 
 **Refusals**: input in state `draft` → stop, list the open points. Input whose
 `baseline_revision` is not present under `${CLAUDE_PLUGIN_ROOT}/baselines/goose/` → stop, name it.
 Input whose `lifecycle_version` is below 0.3.0, missing or unreadable → stop, name `recipe-migrate`.
+Coverage incomplete in either direction → stop, name the unmapped ids, write nothing. A conflict is
+not a refusal: the plan is written with state `blocked` and the conflicts are listed.
 
 ## `recipe-implement`
 
@@ -64,7 +66,7 @@ Input whose `lifecycle_version` is below 0.3.0, missing or unreadable → stop, 
 | Input | `project/recipes/<slug>/plan.md` in state `ready` |
 | Delegates to | The host's parser for validation: `goose run --recipe <file> --explain`. Nothing authors the recipe on its behalf |
 | Adds | The recipe and its extension configuration at the plan's target path, traceability comments, the provenance block, the parser check |
-| Output | The recipe file(s) in state `validated`, or a verbatim parser rejection |
+| Output | The recipe file(s) in state `validated`; or a verbatim parser rejection, with the target paths left as they were before the run; or nothing, when the author declined the overwrite |
 | Resumable | No; one approval span — every overwrite is confirmed in a single question before the first write |
 
 **Boundary sentence**: "Writes a Goose recipe and its declared extension configuration from a ready
@@ -74,7 +76,8 @@ for that."
 
 **Refusals**: plan in state `blocked` → stop, list the conflicts. Goose not on `PATH` → stop; the
 parser check is not optional and a skipped check is not a pass. Plan whose `lifecycle_version` is
-below 0.4.0, missing or unreadable → stop, name `recipe-migrate`.
+below 0.4.0, missing or unreadable → stop, name `recipe-migrate`. Several plans and no slug named →
+list each with its state and ask; never pick one.
 
 ## `recipe-migrate`
 
@@ -89,11 +92,16 @@ below 0.4.0, missing or unreadable → stop, name `recipe-migrate`.
 
 **Boundary sentence**: "Brings existing Goose recipe lifecycle artifacts — requirements, plan, recipe and its extension configurations — from the lifecycle version they were written under to the current format, by applying the recorded per-version transforms, marking each file as migrated rather than regenerated, and validating the recipe with Goose's own parser. Changes no decided value; use recipe-plan or recipe-implement to regenerate."
 
-**Refusals**: a missing or unreadable lifecycle version → stop, name the file. Goose not on `PATH`
-→ stop. A recipe the parser already rejects before the migration → stop that slug. A recipe or
-extension path in the plan that is absolute, has a `..` segment or leaves the repository → stop that
-slug. An author's
-"I don't know" for an asked field is the answer `none`, not a refusal.
+**Refusals**: Goose not on `PATH` → stop. `skills/VERSION.md` unreadable, or below the target of
+the last recorded transform → stop; the plugin and its references disagree. Several slugs and no
+choice → list each with the lifecycle version of its artifacts and ask; never pick. A missing or
+unreadable lifecycle version → stop that slug, name the file. An artifact above the installed
+version → stop that slug; there is no downgrade. A recipe the parser already rejects before the
+migration → stop that slug. A recipe or extension path in the plan that is absolute, has a `..`
+segment, holds a character other than letters, digits, `.`, `_`, `-` and `/`, or leaves the
+repository → stop that slug. A row id in `requirements.md` that has neither the old nor the new
+recipe-requirement shape, or no `requirements.md` to build the id set from → stop that slug. An
+author's "I don't know" for an asked field is the answer `none`, not a refusal.
 
 ## `recipe-audit`
 
@@ -106,10 +114,10 @@ slug. An author's
 | Output | The review report at `output_path`; the skill returns its path and the digest block verbatim |
 | Resumable | No |
 
-**Boundary sentence**: "Audits a Goose recipe against a pinned baseline revision by invoking the
-review process's Claude Code binding with the process's own five inputs; states no rule of its own
-and evaluates no criterion. The rules live in the process's `constraints.md`; the criteria in the
-pinned revision's `ruleset.md`."
+**Boundary sentence**: "Audits a Goose recipe or extension configuration against a pinned baseline
+revision by invoking the review process's Claude Code binding with the process's own five inputs;
+states no rule of its own and evaluates no criterion. The rules live in the process's
+`constraints.md`; the criteria in the pinned revision's `ruleset.md`."
 
 **Inputs, verbatim from the contract**:
 
@@ -125,15 +133,18 @@ The skill adds no input. Inside a lifecycle run, the caller passes `baseline_rev
 requirement artifact and `output_path` as `project/recipes/<slug>/review-report.md`; those are values,
 not changed defaults.
 
-**Refusals**: the binding's own exit code 2 conditions (missing subject, missing baselines
-directory, `claude` not on `PATH`) are reported verbatim. The skill never retries and never edits the
-subject.
+**Refusals**: `${CLAUDE_PLUGIN_ROOT}` unresolved, or the binding's `run.sh` missing or not
+executable → stop; the plugin is installed without its process tree. Any non-zero exit of the
+binding, its own exit code 2 conditions included (missing subject, missing baselines directory,
+`claude` not on `PATH`), is reported with the binding's stderr verbatim. The skill never retries,
+never changes an input and never edits the subject.
 
 ## Fail-closed message
 
 ```text
 <skill> needs <plugin>:<capability>, which is not installed.
-Install the <plugin> plugin at <minimum release> or later from <marketplace>.
+Install the <plugin> plugin at <minimum release> or later from the
+<marketplace> marketplace; this plugin's skills/README.md says whether that release exists yet.
 Nothing was written.
 ```
 
@@ -141,5 +152,6 @@ Nothing was written.
 at its own precondition because its methodology spec is missing; it is stated verbatim in that
 skill. Both forms write nothing and do nothing else.
 
-The minimum release is the one this feature was verified against and is recorded in
-`skills/README.md`; it moves only with a recorded re-verification.
+The minimum release is the first `nolte-shared` release after `v0.1.11`, the release this feature
+was verified against and found insufficient; `skills/README.md` records whether that release exists
+yet. It moves only with a recorded re-verification.
