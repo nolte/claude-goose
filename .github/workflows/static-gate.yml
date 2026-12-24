@@ -50,19 +50,19 @@ jobs:
       - name: Install the pinned check toolchain
         run: pip install -r requirements-ci.txt
 
-      # Installed by download rather than via errata-ai/vale-action. That action
-      # lints as its primary function and fails the step on findings before the
-      # style package has been synced -- it cannot be used merely to place a
-      # binary. The prose class must run through the same script as locally, or
-      # the two can disagree (SC-004).
+      # Installed through the shared setup-vale action rather than via
+      # errata-ai/vale-action. That action lints as its primary function and
+      # fails the step on findings before the style package has been synced --
+      # it cannot be used merely to place a binary. The prose class must run
+      # through the same script as locally, or the two can disagree (SC-004).
+      #
+      # setup-vale reads the version and its SHA-256 from `.vale-version` and
+      # refuses to unpack an asset that does not match, so a release asset
+      # replaced under the same tag fails this step instead of running.
+      # Pinned by full commit SHA; the trailing comment names the tag that
+      # commit was resolved from.
       - name: Install vale
-        run: |
-          set -euo pipefail
-          curl -fsSL "https://github.com/errata-ai/vale/releases/download/v3.17.0/vale_3.17.0_Linux_64-bit.tar.gz" \
-            -o /tmp/vale.tar.gz
-          mkdir -p "$HOME/.local/bin"
-          tar -xzf /tmp/vale.tar.gz -C "$HOME/.local/bin" vale
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        uses: nolte/gh-plumbing/actions/setup-vale@e8f19ca0dcab1b259c645cc18895efe5c2f51495  # v3.0.0
 
       - name: Install goose
         id: goose

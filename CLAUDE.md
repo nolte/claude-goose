@@ -126,7 +126,7 @@ them fails the gate rather than being noticed later). Two contexts are declared 
 `develop`: `shared / Static CI Tests` and `Tooled Checks`.
 
 **Everything under `.github/workflows/` is a thin wrapper** around a shared workflow from
-`nolte/gh-plumbing`, pinned at **`@v1.1.26`**. Do not copy shared logic here to patch it — the fix
+`nolte/gh-plumbing`, pinned at **`@v3.0.0`**. Do not copy shared logic here to patch it — the fix
 belongs upstream. Note the pinning limit: those workflows call *each other* with `@develop`, so the
 guarantee stops at this repository's boundary. `OMISSIONS.md` states that rather than claiming
 "fully pinned".
