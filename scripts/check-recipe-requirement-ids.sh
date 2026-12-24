@@ -49,7 +49,13 @@ for f in "$@"; do
   # The marker is looked for in the line only -- the path is added afterwards.
   hits=$(printf '%s\n' "$hits" | grep -vF -- "$marker" | grep . || true)
   if [ -n "$hits" ]; then
-    printf '%s\n' "$hits" | sed "s|^|  FAIL  $f:|" >&2
+    # The path is printed, never spliced into a sed program: a file name is
+    # input, and sed would run what it found in one.
+    while IFS= read -r hit; do
+      printf '  FAIL  %s:%s\n' "$f" "$hit" >&2
+    done <<EOF
+$hits
+EOF
     fail=1
   fi
 done
