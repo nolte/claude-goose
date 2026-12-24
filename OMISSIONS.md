@@ -659,8 +659,14 @@ Each failure was in the pipeline rather than in the code it checks, and each was
    exited 2 before the style package was synced; `fail_on_error: false` did not prevent it. Vale is
    now installed by downloading the pinned release. That download ran unverified until issue #18:
    it now goes through `nolte/gh-plumbing/actions/setup-vale`, which checks the asset against the
-   SHA-256 committed in `.vale-version` before unpacking it. The Goose installer in the same job is
-   still fetched and run without a checksum.
+   SHA-256 committed in `.vale-version` before unpacking it. The Goose installer in the same job
+   stayed unverified until 2026-12-24, and reading its log then showed a second defect: fetched from
+   the `v1.45.0` tag, `download_cli.sh` still printed `Downloading stable release` and installed the
+   moving `stable` asset, because it only honours a version passed as `GOOSE_VERSION`. The recipe
+   parse class had therefore been running whatever `stable` pointed at, not the documented 1.45.0; the
+   log names no version, and the two assets' digests differ. The job now runs
+   `scripts/setup-goose.sh`, which downloads the asset named in `.goose-version` from the version's
+   own tag and checks it against the committed SHA-256 before unpacking.
 2. **A pre-commit hook with no `stages:` key runs in every stage.** `--hook-stage manual` therefore
    re-ran the six classes the shared job already covered and failed the tooled job for their
    findings. The two tool-dependent hooks are now named explicitly.
