@@ -93,6 +93,23 @@ repos:
         language: system
         files: ^(skills/[^/]+/(templates|references)/|project/recipes/|recipes/)
 
+      - id: binding-render
+        name: binding render class
+        # Every host binding is a function of constraints.md, the invocation
+        # contract and its own template. This re-renders each one to a
+        # temporary location and compares, so a hand-edited binding, a
+        # template line outside a declared region and normative voice in a
+        # HOST-SPECIFIC region all fail here. It never writes: the repair is to
+        # run the renderer without --check, not to edit the file it names.
+        # POSIX sh and awk only, so it runs in the shared job.
+        entry: process/goose-implementation-review/tools/render-bindings.sh --check
+        language: system
+        pass_filenames: false
+        files: >-
+          (?x)^process/goose-implementation-review/(
+            constraints\.md|invocation-contract\.md|bindings/|tools/render-bindings\.sh
+          )
+
       - id: portability
         name: portability class
         # `always_run` for the same reason as manifest-integrity below: it scans

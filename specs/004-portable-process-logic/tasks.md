@@ -98,7 +98,7 @@ with one command and touches no host-neutral file.
 - [ ] T025 [US2] Render `process/goose-implementation-review/bindings/goose/recipe.yaml`, leaving the old `process/goose-implementation-review/recipe.yaml` in place for now
 - [ ] T026 [US2] Update the `recipe-schema` and `recipe-parse` hooks in `.pre-commit-config.yaml` so their `entry` and `files` follow the recipe to `process/goose-implementation-review/bindings/goose/recipe.yaml`
 - [ ] T027 [US2] Update the `RECIPE` variable in `Taskfile.yml` to the new path, then delete the old `process/goose-implementation-review/recipe.yaml` — the pointers move before the file does, so no intermediate state has a hook naming a path that is gone
-- [ ] T028 [US2] Add the `binding-render` local hook to `.pre-commit-config.yaml`, invoking `process/goose-implementation-review/tools/render-bindings.sh --check` on the default stage so drift, an undeclared template line and normative voice in a `HOST-SPECIFIC` region all fail before a push (FR-006, FR-018, FR-019, SC-008)
+- [X] T028 [US2] Add the `binding-render` local hook to `.pre-commit-config.yaml`, invoking `process/goose-implementation-review/tools/render-bindings.sh --check` on the default stage so drift, an undeclared template line and normative voice in a `HOST-SPECIFIC` region all fail before a push (FR-006, FR-018, FR-019, SC-008)
 - [ ] T029 [US2] Update the documented invocation and the repository-state description in `CLAUDE.md` to the new layout and path
 - [ ] T030 [US2] Rewrite the files table and the running instructions in `process/goose-implementation-review/README.md` to cover both hosts and to state that `bindings/` is generated
 - [ ] T031 [US2] Bump `process/goose-implementation-review/VERSION.md` to `2.0.0` with a history entry naming the old path, the new path and what a consumer must change — MAJOR because the documented command line breaks even though the input contract survives (FR-009, FR-010, research R6)
@@ -264,7 +264,8 @@ bumps the version.
   lexical check while violating obligation 5. Move that instruction into a carried constraint or a
   generated region
 - **`render-bindings.sh --check` is not yet a gate class** (`T028`); until it is, the header of
-  `run.sh` claims a gate that does not exist. `T028` closes it
+  `run.sh` claims a gate that does not exist. `T028` closes it. *Closed (2026-12-24): the
+  `binding-render` hook runs on the default stage*
 - **`report-template.md` now requires the `Host` header** while the Goose recipe, the golden
   files and `VERSION.md` have not followed (`T024`–`T032`). Until then the shipped process is
   internally inconsistent; the tasks that reconcile it are the open ones above
