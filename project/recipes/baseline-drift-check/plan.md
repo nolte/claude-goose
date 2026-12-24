@@ -2,7 +2,8 @@
 
 **Slug**: baseline-drift-check
 **Baseline revision**: 2026-08-02
-**Lifecycle version**: 0.3.0
+**Lifecycle version**: 0.4.0
+**Origin lifecycle version**: 0.1.0
 **Review process version**: 1.0.0
 **Recipe path**: recipes/baseline-drift-check/recipe.yaml
 **State**: ready
@@ -10,8 +11,10 @@
 
 <!--
 Produced via the nolte-goose `recipe-plan` skill from
-project/recipes/baseline-drift-check/requirements.md. Every header value except the recipe
-path and the date is carried from that artifact unchanged.
+project/recipes/baseline-drift-check/requirements.md. Slug, baseline revision and review process
+version are carried from that artifact; the lifecycle version names the format this plan conforms
+to, set by the skill that wrote or last migrated it, the origin lifecycle version is that of the
+requirement artifact it was produced from.
 
 Second plan for this slug. The first plan followed the artifact's original result vocabulary
 (`changed` / `unknown`) literally and flagged that it did not match `SOURCE-FORMAT.md`; the
@@ -19,6 +22,12 @@ artifact was revised on 2026-09-24 to `unchanged` / `drifted` / `unreachable` an
 R-007 is not triggered by a `builtin` extension. This plan replaces the first one entirely.
 
 Migrated by hand from lifecycle 0.1.0 to 0.3.0 on 2026-11-05 (#10); content unchanged.
+
+Migrated by hand following recipe-migrate's transforms from lifecycle 0.3.0 to 0.4.0 on
+2026-11-05 (#12): origin lifecycle version derived from the earliest migration record (0.1.0);
+the comment's sentence on carried header values replaced. Correction to the record above: the
+0.1.0 to 0.3.0 migration renamed the recipe requirement ids to RR-<n>, away from the single-R
+prefix baseline criteria use; no decided value changed.
 
 Requirement ids: `RR-1` … `RR-5` are the input and capability ids of requirements.md; `R1` … `R8`
 are the functional requirements of the generic artifact it names

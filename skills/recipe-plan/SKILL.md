@@ -55,11 +55,13 @@ Respond in the user's language. The plan is written in English with ids verbatim
    open points; do not plan around them.
 2. Its `baseline_revision` names a directory under `${CLAUDE_PLUGIN_ROOT}/baselines/goose/`. If
    not, stop and name the missing revision; never substitute another.
-3. `${CLAUDE_PLUGIN_ROOT}/skills/VERSION.md` is readable. The plan carries the input's
-   `lifecycle_version` unchanged; when the installed version differs, say so in the report so the
-   author knows the plan was written by a newer or older skill than the requirements. A
-   requirement artifact whose `lifecycle_version` is below 0.3.0, missing or unreadable names its recipe requirements
-   `R-<n>`, the shape baseline criteria have; stop and say it needs migrating to `RR-<n>` first.
+3. `${CLAUDE_PLUGIN_ROOT}/skills/VERSION.md` is readable. The plan records two versions: its
+   `lifecycle_version` is the installed version, the one of the skill writing it (`recipe-migrate`
+   moves it on a migration; it names the format the file conforms to); its
+   `origin_lifecycle_version` is the requirement artifact's `lifecycle_version` at the time of this
+   run, and no migration moves it. A requirement artifact whose `lifecycle_version` is below 0.3.0, missing or
+   unreadable names its recipe requirements `R-<n>`, the shape baseline criteria have; stop and say
+   it needs migrating to `RR-<n>` with `recipe-migrate` first.
 
 ## Procedure
 
@@ -87,7 +89,8 @@ Respond in the user's language. The plan is written in English with ids verbatim
    in the Conflicts table with the rule it collides with. It is returned to the author, not resolved
    by narrowing the requirement. Any row sets `State: blocked`.
 6. **Write** `project/recipes/<slug>/plan.md` from `templates/recipe-plan.template.md`, carrying
-   `baseline_revision`, `lifecycle_version` and `review_process_version` from the input unchanged.
+   `baseline_revision` and `review_process_version` from the input unchanged, and the two lifecycle
+   versions as precondition 3 states.
    Report the path, the state, the element count and, when blocked, each conflict.
 
 ## Refusals

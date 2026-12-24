@@ -1,7 +1,7 @@
 # nolte-goose
 
-The Goose recipe lifecycle as four Claude Code skills, shipped from this repository as the plugin
-`nolte-goose`. Each skill owns one phase, consumes one input artifact, produces one output artifact,
+The Goose recipe lifecycle as four phase skills plus `recipe-migrate`, shipped from this repository
+as the plugin `nolte-goose`. Each phase skill owns one phase, consumes one input artifact, produces one output artifact,
 and carries only what is specific to Goose recipes.
 
 | Phase | Skill | Input | Output |
@@ -58,6 +58,7 @@ from the descriptions alone.
 | `recipe-plan` | Nothing yet | The requirement-to-element mapping, the criteria table, the conflicts section, `project/recipes/<slug>/plan.md` | At v0.1.11 `nolte-engineering:implementation-plan-author` takes only a GitHub issue plus its elicited artifact or an audit report, and `nolte-planning:feature-decompose` a roadmap item. Upstream now accepts a bare requirement artifact, unreleased; delegating the plan format is the next step once it ships |
 | `recipe-implement` | Goose's own parser for validation (`goose run --recipe <file> --explain`) | The recipe and its extension configuration from the plan, traceability comments, the provenance block | `nolte-engineering:fullstack-developer` implements code against a detected stack; nothing authors a Goose recipe. PR creation is `nolte-shared:pull-request-create` and outside the phase |
 | `recipe-audit` | `process/goose-implementation-review/bindings/claude-code/run.sh` — the review process's Claude Code binding | Argument pass-through and plugin-root resolution. Nothing normative | No claude-shared artifact reviews Goose material |
+| `recipe-migrate` | Nothing generic. Goose's own parser for validation (`goose run --recipe <file> --explain`); `recipe-requirements-elicit` `validate` for the migrated requirement artifact | The per-version transforms of the lifecycle artifacts, the author's answers for fields a transform cannot fill, the migration record in each file | Checked 2026-11-05 at claude-shared `6b255f00` (develop): the descriptions of every `skills/*/SKILL.md` and `plugins/*/skills/*/SKILL.md` grepped for migration. Two name a `migrate` operation — `docs-audience-tracks-apply` (a brownfield audience artefact) and `nolte-engineering:capability-reach-audit` (probe declarations to section anchors); neither touches recipe lifecycle artifacts. No equivalent |
 
 ## Upstream dependencies
 
@@ -78,7 +79,9 @@ manual step (`OMISSIONS.md`).
 
 | Date | Validator | Result |
 |---|---|---|
+| 2026-12-24 | `validate_skills.py 1.2.0` at claude-shared `709e3d61` (develop), on the branch that lands lifecycle 0.4.0 | 5 artifacts; 0 Critical, 5 Warning, 0 Suggestion, 1 Info. Warnings: tag `goose` in all five, kept as before. The Suggestion on `recipe-implement` is gone: that validator version accepts the name. The 1.0.0 row below was reproduced the same day with the script from `6b255f00` |
 | 2026-11-05 | `validate_skills.py 1.0.0` at claude-shared `6b255f00` (develop, unreleased) | 4 artifacts; 0 Critical, 4 Warning, 1 Suggestion, 1 Info. Warnings: tag `goose` in all four — a permitted new cluster tag under the tag-vocabulary MAY, kept deliberately. Suggestion: `implement` is not in the validator's action-token list. Info: no skill cites `spec/claude/research-plan-implement/`, reported once for the corpus |
+| 2026-11-05 | `validate_skills.py 1.0.0` at claude-shared `6b255f00`, after `recipe-migrate` was added (lifecycle 0.4.0) | 5 artifacts; 0 Critical, 5 Warning, 1 Suggestion, 1 Info. The fifth Warning is tag `goose` on `recipe-migrate`, kept like the others |
 | 2026-09-24 | `scripts/validate_skills.py` at claude-shared tag `v0.1.11` (the script has no `--version` at that tag) | 4 artifacts; 0 Critical, 4 Warning, 1 Suggestion. Warnings: tags `goose`, `implementation`, `planning` outside that tag's starter vocabulary — `implementation` and `planning` are in the spec's vocabulary at HEAD, `goose` is a permitted new cluster tag. Suggestion: `recipe-implement` does not end in a token the validator knows; `implement` is a finite verb, which the naming spec allows |
 
 ## What this directory is not

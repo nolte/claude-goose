@@ -145,7 +145,7 @@ baselines/
   MAINTENANCE.md, SOURCE-FORMAT.md, VERSION.md   # how a revision is kept current and grown
   goose/<revision>/                              # immutable, source-backed criteria per Goose version
 .claude-plugin/                                  # plugin and marketplace manifests
-skills/                                          # the four lifecycle skills, README and VERSION.md
+skills/                                          # the five lifecycle skills, README and VERSION.md
 process/goose-implementation-review/
   process.md                                     # the stages, with preconditions and verification
   recipe.yaml                                    # the Goose entry point

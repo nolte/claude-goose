@@ -10,10 +10,15 @@ The first lines of the recipe file:
 
 ```yaml
 # nolte-goose lifecycle — slug: <slug>  baseline_revision: <id>
-# lifecycle_version: <semver>  review_process_version: <semver>
+# lifecycle_version: <semver>  origin_lifecycle_version: <semver>  review_process_version: <semver>
 ```
 
-All four values are carried from the plan header unchanged. `baseline_revision` is a concrete id.
+`slug`, `baseline_revision`, `origin_lifecycle_version` and `review_process_version` are carried
+from the plan header. `lifecycle_version` is the version of `recipe-implement` that wrote the
+recipe, read from `${CLAUDE_PLUGIN_ROOT}/skills/VERSION.md`; it can differ from the plan's own
+`lifecycle_version`, and `recipe-migrate` moves it when it migrates the file — it names the format
+the file conforms to. `origin_lifecycle_version` is never moved. `baseline_revision` is a concrete
+id. Every extension configuration kept in its own file starts with the same block.
 
 ## Element comments
 

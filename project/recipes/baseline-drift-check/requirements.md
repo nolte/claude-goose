@@ -2,7 +2,7 @@
 
 **Slug**: baseline-drift-check
 **Baseline revision**: 2026-08-02
-**Lifecycle version**: 0.3.0
+**Lifecycle version**: 0.4.0
 **Review process version**: 1.0.0
 **Generic artifact**: project/requirements/baseline-drift-check.md
 **State**: confirmed
@@ -19,6 +19,8 @@ Migrated by hand from lifecycle 0.1.0 to 0.3.0 on 2026-11-05 (#10): recipe requi
 renamed to RR-<n>, away from the single-R prefix baseline criteria use. The Teach-back header was
 added then, with the date the author states the profile was confirmed; no teach-back step recorded
 it at the time.
+
+Migrated by hand following recipe-migrate's transforms from lifecycle 0.3.0 to 0.4.0 on 2026-11-05 (#12): content unchanged.
 -->
 
 ## Purpose

@@ -80,7 +80,8 @@ it decides whether the recipe must carry a prompt.
 
 **Slug**: <slug>
 **Baseline revision**: <id>                     # carried from requirements.md
-**Lifecycle version**: <semver>                 # carried from requirements.md
+**Lifecycle version**: <semver>                 # from skills/VERSION.md, the recipe-plan that wrote it
+**Origin lifecycle version**: <semver>          # requirements.md's lifecycle version; since 0.4.0
 **Review process version**: <semver>            # carried from requirements.md
 **Recipe path**: <where recipe-implement writes>
 **State**: ready | blocked
@@ -124,7 +125,7 @@ the line before it:
 
 ```yaml
 # nolte-goose lifecycle — slug: <slug>  baseline_revision: <id>
-# lifecycle_version: <semver>  review_process_version: <semver>
+# lifecycle_version: <semver>  origin_lifecycle_version: <semver>  review_process_version: <semver>
 
 # P-1 ← R4
 title: "Baseline Drift Check"
