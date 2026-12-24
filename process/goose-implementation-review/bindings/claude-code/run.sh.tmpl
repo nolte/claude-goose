@@ -48,13 +48,27 @@ of its own.
 USAGE
 }
 
+# An option's value is the argument after it. Whether one follows is decided by
+# counting the arguments, not by `${2:?}`: that expansion treats an empty value
+# like a missing one, and its failure is the shell's own, with a message and an
+# exit code that differ between shells.
+need_value() {
+  [ "$2" -ge 2 ] || {
+    printf 'run.sh: %s needs a value\n' "$1" >&2
+    exit 2
+  }
+}
+
+# An explicit empty value for an optional input selects that input's default,
+# also when the option is repeated after a non-empty value. subject_path has
+# none: an empty value there reaches the refusal below.
 while [ "$#" -gt 0 ]; do
   case "$1" in
-  --subject_path) subject_path="${2:?--subject_path needs a value}"; shift 2 ;;
-  --baseline_revision) baseline_revision="${2:?--baseline_revision needs a value}"; shift 2 ;;
-  --output_path) output_path="${2:?--output_path needs a value}"; shift 2 ;;
-  --compare_to) compare_to="${2:?--compare_to needs a value}"; shift 2 ;;
-  --max_bytes_per_pass) max_bytes_per_pass="${2:?--max_bytes_per_pass needs a value}"; shift 2 ;;
+  --subject_path) need_value "$1" "$#"; subject_path="$2"; shift 2 ;;
+  --baseline_revision) need_value "$1" "$#"; baseline_revision="${2:-latest}"; shift 2 ;;
+  --output_path) need_value "$1" "$#"; output_path="${2:-./review-report.md}"; shift 2 ;;
+  --compare_to) need_value "$1" "$#"; compare_to="${2:-}"; shift 2 ;;
+  --max_bytes_per_pass) need_value "$1" "$#"; max_bytes_per_pass="${2:-0}"; shift 2 ;;
   -h | --help) usage; exit 0 ;;
   *) printf 'run.sh: unknown argument: %s\n' "$1" >&2; usage >&2; exit 2 ;;
   esac

@@ -112,14 +112,16 @@ those files, not this one.
   rule below would turn it into one. Start it with a timeout of 600000 ms, or in the background.
 - **Exit code `2` alone does not say who failed.** The binding's own refusals exit `2` before any
   review starts, but the host CLI's codes are passed through unchanged and can be `2` as well.
-  Decide by stderr: a refusal of the binding's names `run.sh` — as a `run.sh:` line, or, for a
-  missing option value, as the shell's own `<path>/run.sh: … needs a value`, which exits `2` under
-  dash and `1` under bash. A failed `cd` into the plugin tree is reported by the shell the same way, prefixed
-  with the script path, and exits `2`. `3` means the review session ended normally but wrote no new report — a review that
+  Decide by stderr: a refusal of the binding's is a `run.sh:` line, a missing option value
+  included (`run.sh: --<name> needs a value`, exit `2` under every shell). The exception is a
+  failed `cd` into the plugin tree, which the shell reports itself, prefixed with the script path;
+  it exits `2` as well. A failed `mktemp` prints its own message before the `run.sh:` line. `3` means the review session ended normally but wrote no new report — a review that
   stopped early leaves an explanation on stdout and exits `0`, so the binding checks the report
   file itself.
-- **An optional input is omitted, not passed empty.** The binding refuses an empty option value,
-  so `--compare_to ""` fails as a missing value. To get an input's default, leave the option out.
+- **An empty optional input means its default.** The binding accepts `--compare_to ""`, and an
+  empty value for any optional input leaves that input's contract default in place: it does not
+  blank `baseline_revision`, `output_path` or `max_bytes_per_pass`. An empty `subject_path` is
+  still refused, because that input has no default.
 - **`${CLAUDE_PLUGIN_ROOT}` points at the plugin, not at the repository being worked in.**
   `subject_path` and `output_path` are resolved against the current working directory; the process
   tree and the baselines are reached through the plugin root.
