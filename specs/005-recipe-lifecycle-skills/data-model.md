@@ -34,7 +34,8 @@ skills/
 └── recipe-migrate/                  # since lifecycle 0.4.0
     ├── SKILL.md                     # carries existing artifacts across a format break
     └── references/
-        └── transforms.md            # the per-version transforms and the migration record
+        ├── transforms.md            # the per-version transforms and the migration record
+        └── safeguards.md            # since 0.5.0: the validate pre-check and the run directory
 project/recipes/<slug>/              # per lifecycle run, in the consuming repository
 ├── requirements.md                  # recipe requirement artifact
 ├── plan.md                          # recipe plan
