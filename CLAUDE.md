@@ -128,9 +128,9 @@ them fails the gate rather than being noticed later). Two contexts are declared 
 
 **Everything under `.github/workflows/` is a thin wrapper** around a shared workflow from
 `nolte/gh-plumbing`, pinned at **`@v3.0.0`**. Do not copy shared logic here to patch it — the fix
-belongs upstream. Note the pinning limit: those workflows call *each other* with `@develop`, so the
-guarantee stops at this repository's boundary. `OMISSIONS.md` states that rather than claiming
-"fully pinned".
+belongs upstream. Note the pinning limit: at `v3.0.0` those workflows reference only actions at full
+commit SHAs, but this repository names them by tag, and a tag can be moved. `OMISSIONS.md` states
+that rather than claiming "fully pinned".
 
 **Branch prefixes** (from the governing branching model — branch names and Conventional-Commits
 types are deliberately the same tokens, so no translation is needed):
