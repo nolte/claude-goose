@@ -43,7 +43,7 @@ branches:
         # checks -- so neither name was written down until a run proved it
         # exists and passes.
         #
-        # shared / Static CI Tests  -- six classes from the pinned shared workflow
+        # shared / Static CI Tests  -- eight classes from the pinned shared workflow
         # Tooled Checks             -- prose and recipe-parse, which need vale and goose
         contexts:
           - shared / Static CI Tests
