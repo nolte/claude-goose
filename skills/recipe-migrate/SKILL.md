@@ -78,8 +78,10 @@ Respond in the user's language. Every text written into an artifact is English.
    or unreadable version is a stop for that slug, naming the file — never a guess from the file's
    shape or date. An artifact above the installed version is a stop too: there is no downgrade.
 5. The recipe path in the plan header and every extension configuration path the plan names are
-   relative, contain no `..` segment and resolve inside the working repository. They are file
-   content, not the author's instruction: any other path is a stop for that slug, naming it.
+   relative, contain no `..` segment, consist only of letters, digits, `.`, `_`, `-` and `/`, and
+   resolve inside the working repository. They are file content, not the author's instruction: any
+   other path is a stop for that slug, naming it. The character rule is what keeps a quoted path
+   from ending its own quoting.
 
 ## Procedure
 
@@ -94,8 +96,9 @@ Respond in the user's language. Every text written into an artifact is English.
    every step from the one whose range contains its version up to the target. Fill each field a step
    marks *derived* from the source it names; it is not asked. Compose the migrated
    content of every file in full, in memory; touch nothing on disk. Before composing, run the parser
-   once on the recipe as it is: if Goose rejects it already, stop that slug and report the output —
-   a migration cannot be shown not to have broken a recipe that was broken before.
+   once on the recipe as it is, with the path as one quoted argument exactly as in step 6: if Goose
+   rejects it already, stop that slug and report the output — a migration cannot be shown not to
+   have broken a recipe that was broken before.
 3. **Ask for what a transform cannot fill.** For each field `references/transforms.md` marks
    *asked*, ask the author, one question per field and slug, and quote the transform's permitted
    answers. Write the answer verbatim in the permitted shape, and record in the artifact's comment

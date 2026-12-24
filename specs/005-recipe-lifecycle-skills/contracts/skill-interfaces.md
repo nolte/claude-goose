@@ -54,6 +54,7 @@ format because no shared capability accepts a requirement artifact without a Git
 
 **Refusals**: input in state `draft` → stop, list the open points. Input whose
 `baseline_revision` is not present under `${CLAUDE_PLUGIN_ROOT}/baselines/goose/` → stop, name it.
+Input whose `lifecycle_version` is below 0.3.0, missing or unreadable → stop, name `recipe-migrate`.
 
 ## `recipe-implement`
 
@@ -72,7 +73,8 @@ own parser before reporting done. Does not open a pull request; use `nolte-share
 for that."
 
 **Refusals**: plan in state `blocked` → stop, list the conflicts. Goose not on `PATH` → stop; the
-parser check is not optional and a skipped check is not a pass.
+parser check is not optional and a skipped check is not a pass. Plan whose `lifecycle_version` is
+below 0.4.0, missing or unreadable → stop, name `recipe-migrate`.
 
 ## `recipe-migrate`
 
