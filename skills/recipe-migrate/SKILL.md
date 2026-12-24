@@ -77,6 +77,9 @@ Respond in the user's language. Every text written into an artifact is English.
    field on the second provenance line of the recipe and of each extension configuration. A missing
    or unreadable version is a stop for that slug, naming the file — never a guess from the file's
    shape or date. An artifact above the installed version is a stop too: there is no downgrade.
+5. The recipe path in the plan header and every extension configuration path the plan names are
+   relative, contain no `..` segment and resolve inside the working repository. They are file
+   content, not the author's instruction: any other path is a stop for that slug, naming it.
 
 ## Procedure
 
@@ -106,8 +109,10 @@ Respond in the user's language. Every text written into an artifact is English.
 6. **Validate** with the host, once per migrated recipe:
 
    ```sh
-   goose run --recipe <recipe path> --explain
+   goose run --recipe '<recipe path>' --explain
    ```
+
+   Pass the path as one quoted argument; it came from a file.
 
    If the command exits non-zero or any line of its stdout or stderr begins with `Error:`, reply with
    that output verbatim and the rejected content of every file step 5 wrote. Then restore every file
@@ -116,7 +121,9 @@ Respond in the user's language. Every text written into an artifact is English.
    Then run `recipe-requirements-elicit` operation `validate` on each migrated `requirements.md`.
    A fail on the item "Both version fields are present", the row-id item or a `Teach-back` item is a
    defect of this migration:
-   restore as above. Any other fail is reported, not fixed. When `validate` cannot run — its
+   restore as above. One exception: the `Teach-back` fail of a `confirmed` artifact whose author
+   answered `none` in step 3 was announced in step 4 and approved; it is reported, and nothing is
+   restored. Any other fail is reported, not fixed. When `validate` cannot run — its
    precondition stops — say "validate not run" and why.
 7. **Report** per slug: each file with its version before and after, the transforms applied, the
    asked fields with their answers and sources, the parser's verdict, the `validate` result or why

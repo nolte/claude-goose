@@ -21,11 +21,18 @@ artifact shapes are those of the artifact contract of the lifecycle at the step'
     unchanged unless the step's section inserts a field into it.
 - **The target is the last step's `to`.** A version step that changed no artifact format — a
   compatible MINOR or a PATCH in `VERSION.md`'s semantics — gets no section here. Artifacts written
-  under it are current and keep the version they record.
+  under it are current and keep the version they record. A version between two sections, such as
+  0.3.1, has the format of the section below it and starts at the step whose range contains it.
 - **Fields marked *asked*** are filled only with the author's answer, in the shape the step permits.
   Never derive them from another field.
 - **Fields marked *derived*** are filled from the source the step names, and only from it. They are
   not asked. When that source is missing or unreadable, stop the slug and name the file.
+- **Nothing a step writes names an id in the shape it retires.** A repository can gate that shape
+  in its lifecycle artifacts, and a migration record that spelled it out would fail the gate the
+  migration exists to satisfy. The provenance wording below names only the new shape. The lines of
+  this file that have to spell the old shape end in an HTML comment, `recipe-requirement-ids: allow`,
+  which is the opt-out of the gate this file's own repository runs over reference files; the comment
+  belongs to this file and is never copied into an artifact.
 
 ## 0.1.0 → 0.2.0
 
@@ -52,33 +59,40 @@ No content change; only the lifecycle version.
 
 ## 0.2.0 → 0.3.0
 
-Recipe requirement ids `R-<n>` become `RR-<n>`.
+Recipe requirement ids `R-<n>` become `RR-<n>`. <!-- recipe-requirement-ids: allow -->
 
 ### The id set
 
 Built once per slug, from `requirements.md`: every id in the Id column of the Inputs and the Host
-capabilities tables. Each must have the shape `R-<n>` with `<n>` a number without a leading zero
-(`R-1`, `R-12`), or already `RR-<n>`. A row id of any other shape — `R-004`, `R4` — is a stop for the
-slug: it cannot be told apart from a baseline criterion or a generic requirement, and the author has
-to say what it is. Without a `requirements.md` the set cannot be built; stop the slug.
+capabilities tables. Each must have the old shape or already the new one, `RR-<n>`. The old shape
+is `R-<n>` with `<n>` a number without a leading zero: `R-1`, `R-12`. <!-- recipe-requirement-ids: allow -->
+A row id of any other shape — `R-004`, `R4` — is a stop for the slug: it cannot be told apart from a
+baseline criterion or a generic requirement, and the author has to say what it is. Without a
+`requirements.md` the set cannot be built; stop the slug.
+
+The set holds old-shape ids. A row whose id is already in the new shape — a `requirements.md`
+migrated before its plan or recipe — contributes the old form of that id, so that the files of the
+slug still below 0.3.0 are renamed: a row `RR-1` puts `R-1` into the set. <!-- recipe-requirement-ids: allow -->
 
 A token is renamed only when it is a member of that set and stands alone: not preceded by a letter,
-digit or `-`, and not followed by a digit. `R-1` is renamed; `RR-1`, `R-10` (when `R-10` is not in
-the set) and `R-001` are not.
+digit or `-`, and not followed by a digit.
+`R-1` is renamed; `RR-1`, `R-10` (when `R-10` is not in the set) and `R-001` are not. <!-- recipe-requirement-ids: allow -->
 
 ### `requirements.md`
 
 - The Id column of the Inputs and Host capabilities tables.
 - The Requirement column of the Baseline check table.
-- Prose and HTML comments naming an id from the set.
+- Every other occurrence of an id from the set: any other table cell, prose and HTML comments.
+  Nothing in this file is loaded by the host.
 
 ### `plan.md`
 
 - The Serves column of the Elements table, and its Decided value or shape column where it names an
-  id from the set, for example "Supplies file reading (R-4)".
+  id from the set, for example a parenthesised id closing "Supplies file reading".
 - The Requirement column of the Coverage table.
-- Prose and HTML comments naming an id from the set, for example "`R-1` … `R-5` are the input and
-  capability ids of requirements.md".
+- Every other occurrence of an id from the set — any other table cell, prose and HTML comments —
+  for example the sentence that says which ids are the input and capability ids of
+  requirements.md. Nothing in this file is loaded by the host.
 
 ### Recipe and extension configurations
 
@@ -86,7 +100,8 @@ the set) and `R-001` are not.
   order of the ids and the generic ids `R<n>` stay as they are.
 - A set member anywhere else in the file — inside `instructions`, `prompt` or any value the host
   loads — is not renamed. Leave it and name its line in the report: changing it changes what Goose
-  loads, which is a plan decision.
+  loads, which is a plan decision. Say there too that a gate on the old id shape keeps failing on
+  that line until the plan is changed.
 
 ### Left untouched in every file
 
@@ -126,11 +141,13 @@ No content change; only the lifecycle version. It is the origin and records no o
 
 - Insert `**Origin lifecycle version**: <derived as above>` directly after the
   `**Lifecycle version**:` line. *Derived*, as above.
-- When the plan's first HTML comment says that every header value except the recipe path and the
-  date is carried from the requirement artifact unchanged — the wording `recipe-plan` wrote before
-  0.4.0 — replace that sentence with: "Slug, baseline revision and review process version are
-  carried from that artifact; the lifecycle version is that of the skill that wrote or last migrated
-  this plan, the origin lifecycle version that of the requirement artifact it was produced from."
+- When the plan's first HTML comment has a sentence saying that the header values, the lifecycle
+  version among them by name or as "every header value", are carried unchanged from the artifact
+  the plan was produced from — what `recipe-plan` wrote before 0.4.0, matched by what it says, not
+  letter for letter — replace that sentence with: "Slug, baseline revision and review process version are
+  carried from that artifact; the lifecycle version names the format this plan conforms to, set by
+  the skill that wrote or last migrated it, the origin lifecycle version is that of the requirement
+  artifact it was produced from."
 
 ### Recipe and extension configurations
 
@@ -154,11 +171,13 @@ run's date (`date +%F`).
 
   ```text
   Migrated by recipe-migrate from lifecycle <from> to <to> on <date>: <one clause per step, for
-  example "recipe requirement ids renamed R-<n> to RR-<n>">. <For each asked field: the value, that
+  example "recipe requirement ids renamed to RR-<n>">. <For each asked field: the value, that
   the author gave it during this migration, and the basis the author named.>
   ```
 
-  A file whose step changed only the version says so: "content unchanged".
+  A step that changed only the version has the clause "content unchanged"; a file that crossed
+  several steps has one clause per step, each naming its range. Text a step inserts or replaces is
+  wrapped at 100 columns; the lines around it keep their breaks.
 - **Recipe and extension configurations**: the existing provenance lines stay, apart from the
   version field the step rules move. One comment line is added directly after the last line of the
   leading comment block, before the first blank line:

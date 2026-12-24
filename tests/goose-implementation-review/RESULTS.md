@@ -729,6 +729,38 @@ hand following that file.
 - **Not run**: `recipe-migrate` as an installed skill, including its confirmation and restore paths;
   `recipe-requirements-elicit` `validate` on the migrated artifact.
 
+### `recipe-migrate` after the rebase onto 0.3.1 and the id gate (2026-12-24)
+
+The branch was rebased onto `develop` at lifecycle 0.3.1, which had gained the `recipe-requirement-ids`
+gate. The transforms were changed so that nothing a step writes spells the retired id shape, and
+clarified where the runs below found two readings. **The skill was again not invoked as an installed
+skill.** Its `SKILL.md` and `references/transforms.md` were handed, with nothing else, to two separate
+model contexts that followed them on fixture copies outside the repository; the author's answers
+(`Teach-back`, "write all") were scripted. The runs used the text as it stood before the
+clarifications they and a read-only review led to (mixed-version id set, path precondition, the
+`Teach-back: none` exception, clause and wrapping rules); those additions are not exercised. The line counts of the 2026-11-05 entry above were not
+measured again.
+
+- **Fixture at 0.1.0** (`git show 49b02ca^:<path>`), full chain to 0.4.0, Teach-back answered
+  `2026-09-24, confirmed by the author`. **Measured**: `diff` against the migrated `baseline-drift-check`
+  differs only in the migration-record paragraphs and their position, the line breaks of the one
+  replaced comment sentence, and the recipe's `Written by …` line, which a migration does not add; id set
+  `R-1` … `R-5`; derived origin `0.1.0`; `goose run --recipe … --explain` exits 0 before and after, no
+  `Error:` line.
+- **Fixture at 0.2.0** (the same files, version set to 0.2.0, Teach-back header present), full chain to
+  0.4.0. **Measured**: migrated, derived origin `0.2.0`, nothing asked, `--explain` exits 0.
+- **Fixture at 0.2.0, transforms cut after the 0.2.0 → 0.3.0 step** — a doctored copy of the reference,
+  made to compare one step with `49b02ca`. **Measured**: `diff` against `49b02ca` differs only in the
+  migration-record lines (requirements.md, plan.md, recipe.yaml line 3); every table row, id and version
+  field is identical; `--explain` exits 0.
+- **Already current**: a copy of `baseline-drift-check` from this branch. **Measured**: reported
+  "already at 0.4.0", nothing written (`diff -r` against the copy taken before is empty).
+- **Gate**: `scripts/check-recipe-requirement-ids.sh` over the three migrated fixtures exits 0.
+- **Not run**: `recipe-migrate` as an installed skill with a real author at the confirmation gate; the
+  restore path after a parser or `validate` rejection; `recipe-requirements-elicit` `validate` on any
+  migrated artifact; a slug whose files record different versions; a plan naming an extension
+  configuration in its own file.
+
 ### Not run, and why
 
 | Scenario | Skill | Blocked by |

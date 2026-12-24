@@ -88,7 +88,9 @@ parser check is not optional and a skipped check is not a pass.
 **Boundary sentence**: "Brings existing Goose recipe lifecycle artifacts — requirements, plan, recipe and its extension configurations — from the lifecycle version they were written under to the current format, by applying the recorded per-version transforms, marking each file as migrated rather than regenerated, and validating the recipe with Goose's own parser. Changes no decided value; use recipe-plan or recipe-implement to regenerate."
 
 **Refusals**: a missing or unreadable lifecycle version → stop, name the file. Goose not on `PATH`
-→ stop. A recipe the parser already rejects before the migration → stop that slug. An author's
+→ stop. A recipe the parser already rejects before the migration → stop that slug. A recipe or
+extension path in the plan that is absolute, has a `..` segment or leaves the repository → stop that
+slug. An author's
 "I don't know" for an asked field is the answer `none`, not a refusal.
 
 ## `recipe-audit`

@@ -11,9 +11,10 @@
 
 <!--
 Produced via the nolte-goose `recipe-plan` skill from
-project/recipes/baseline-drift-check/requirements.md. Slug, baseline revision and review process version are
-carried from that artifact; the lifecycle version is that of the skill that wrote or last migrated
-this plan, the origin lifecycle version that of the requirement artifact it was produced from.
+project/recipes/baseline-drift-check/requirements.md. Slug, baseline revision and review process
+version are carried from that artifact; the lifecycle version names the format this plan conforms
+to, set by the skill that wrote or last migrated it, the origin lifecycle version is that of the
+requirement artifact it was produced from.
 
 Second plan for this slug. The first plan followed the artifact's original result vocabulary
 (`changed` / `unknown`) literally and flagged that it did not match `SOURCE-FORMAT.md`; the
@@ -25,8 +26,8 @@ Migrated by hand from lifecycle 0.1.0 to 0.3.0 on 2026-11-05 (#10); content unch
 Migrated by hand following recipe-migrate's transforms from lifecycle 0.3.0 to 0.4.0 on
 2026-11-05 (#12): origin lifecycle version derived from the earliest migration record (0.1.0);
 the comment's sentence on carried header values replaced. Correction to the record above: the
-0.1.0 to 0.3.0 migration renamed the recipe requirement ids R-<n> to RR-<n>; no decided value
-changed.
+0.1.0 to 0.3.0 migration renamed the recipe requirement ids to RR-<n>, away from the single-R
+prefix baseline criteria use; no decided value changed.
 
 Requirement ids: `RR-1` … `RR-5` are the input and capability ids of requirements.md; `R1` … `R8`
 are the functional requirements of the generic artifact it names

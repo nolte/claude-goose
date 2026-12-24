@@ -345,7 +345,7 @@ version.
 
 ### Skill frontmatter validation
 
-**Omitted as a gate class, run as a recorded manual step.** The four skills under `skills/` are checked
+**Omitted as a gate class, run as a recorded manual step.** The five skills under `skills/` are checked
 against `spec/claude/skill-management/` with claude-shared's `scripts/validate_skills.py`, but that
 repository exposes no `.pre-commit-hooks.yaml`, so the script cannot be pinned as a hook the way every
 other class here is. Vendoring it would drift; writing a second validator would duplicate a capability
@@ -358,7 +358,9 @@ tracked as an upstream issue linked from `skills/README.md`.
 ### Spec citation in the skills
 
 **Omitted on purpose.** claude-shared's skill review requires every skill to cite a `spec/...` path
-it implements. The four skills under `skills/` cite none: the specification they implement is feature
+it implements. The five skills under `skills/` cite none (`recipe-migrate` names
+`spec/claude/research-plan-implement/` for its phase discipline only, which is not the specification
+it implements): that specification is feature
 `005` under `specs/005-recipe-lifecycle-skills/`, and the portability guard forbids any reference
 from `skills/` into `specs/`, because a consumer that copies the reusable trees does not have them.
 The `spec/claude/` trees the check expects belong to claude-shared and do not resolve in a consumer

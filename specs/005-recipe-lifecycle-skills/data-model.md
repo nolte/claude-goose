@@ -157,7 +157,9 @@ requirements.md.baseline_revision == plan.md.baseline_revision == recipe.yaml pr
                                   == review-report.md digest baseline=
 plan.md.origin_lifecycle_version == recipe.yaml provenance origin_lifecycle_version
                                  == requirements.md.lifecycle_version when the plan was written
-each artifact's lifecycle_version == skills/VERSION.md when the skill that wrote (or migrated) it ran
+each artifact's lifecycle_version == skills/VERSION.md when the skill that wrote it ran, or the
+                                     target of the last recorded transform when recipe-migrate
+                                     migrated it (that target can lie below the installed version)
 (a requirement artifact migrated later may record a newer version than its plan's origin)
 ```
 
