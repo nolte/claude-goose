@@ -772,15 +772,18 @@ scripted. It composed with a script it wrote from the text and used for both run
 `validate` by reading the checklist of `recipe-requirements-elicit`, not by invoking that skill. The
 clarifications its report led to (the pairing rule, the position of the new record, what counts as an
 earlier record in a recipe, the tier line, when `validate` cannot run) were made afterwards and are not
-exercised. Goose **1.45.0**.
+exercised; neither is what a read-only review of the diff led to afterwards: the pre-check sorting
+fails by cause, the fate of a stopped slug's composed files, the lifetime of the run directory, and a
+shorter rewording clause ("earlier record reworded to name only RR-<n>") than the one Run B quotes. Goose **1.45.0**.
 
 - **Run A, `all` over two slugs** — `baseline-drift-check` from `git archive 49b02ca` (all files at
   0.3.0) and a copy of it, `drift-noheader`, whose `requirements.md` lacks the `Review process version`
   header. **Measured**: `drift-noheader` reported `stopped` at precondition 4, naming the file and the
   field; `git status --short` lists no file of that slug. `baseline-drift-check` reported `migrated`,
   three files 0.3.0 → 0.4.0, derived origin `0.1.0`; `goose run --recipe … --explain` exits 0 before and
-  after with no `Error:` line; `validate` passes all eleven items before and after. Before lifecycle 0.5.0
-  the same input reached `validate` after the writes and restored both slugs.
+  after with no `Error:` line; `validate` passes all eleven items before and after. Not measured here: per #32, a
+  header-less requirement artifact under 0.4.0 reached `validate` after the writes and restored every
+  slug of the run.
 - **Run B, the `49b02ca` artifacts alone.** **Measured**: `scripts/check-recipe-requirement-ids.sh` over
   the three files exits 1 before the run, on `requirements.md:19` (the hand-written record of #10), and
   exits 0 after it; that line now reads "renamed to RR-<n>." and the new record ends "earlier migration

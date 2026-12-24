@@ -39,7 +39,8 @@ step's target version.
   digit before it, then a hyphen, then either
   - a number of one or two digits without a leading zero, and no digit after it: `R-1`, `R-12`; <!-- recipe-requirement-ids: allow -->
   - or one letter standing for the number — bare with no letter or digit after it, in double
-    braces, or in angle brackets: `R-n`, `R-{{n}}`, `R-<n>`. <!-- recipe-requirement-ids: allow -->
+    braces with or without spaces inside them, or in angle brackets:
+    `R-n`, `R-{{n}}`, `R-{{ n }}`, `R-<n>`. <!-- recipe-requirement-ids: allow -->
 
   `RR-1`, `FR-1`, `R-004`, `R-<nnn>`, `R-xxx` and `R1` are not of that shape, and a number of three
   digits is not judged: nothing tells it from a baseline criterion. This is the class a gate on old
@@ -221,15 +222,23 @@ the file crossed one step only. The wording is fixed; nothing is added to it.
   of §0.3.0 → 0.4.0 that applied. When the step also replaced the comment's sentence on carried
   header values, the clause continues `, sentence on carried header values replaced`.
 - When an earlier record was reworded (below), one more clause closes the list, without a range:
-  `earlier migration record reworded to name only RR-<n>`. In a recipe or extension configuration
-  it goes before the full stop of the added line, after a semicolon and one space.
+  `earlier record reworded to name only RR-<n>`. In a recipe or extension configuration it goes
+  before the full stop of the added line, after a semicolon and one space. The wording is this
+  short so that the line stays within 120 characters, the limit a YAML lint commonly sets: with
+  three-part versions of one digit each it is 118 characters long.
 
 Two records as a run writes them, wrapped as §Wrapping says. A `requirements.md` at 0.3.0 with one
 earlier record reworded, and a `plan.md` at 0.1.0 with no earlier record:
 
 ```text
 Migrated by recipe-migrate from lifecycle 0.3.0 to 0.4.0 on 2026-12-24: content unchanged (0.3.0 to
-0.4.0); earlier migration record reworded to name only RR-<n>.
+0.4.0); earlier record reworded to name only RR-<n>.
+```
+
+The line added to a recipe in the same case:
+
+```yaml
+# Migrated by recipe-migrate from lifecycle 0.3.0 to 0.4.0 on 2026-12-24; earlier record reworded to name only RR-<n>.
 ```
 
 ```text
@@ -277,19 +286,28 @@ shape in a file this run reports as migrated. A migration record is a comment, n
   |---|---|
   | "X to `RR-<n>`", as in "ids renamed X to `RR-<n>`" | "to `RR-<n>`": "ids renamed to `RR-<n>`" |
   | "from X to `RR-<n>`" | "to `RR-<n>`" — the "from" goes with X |
-  | "X → `RR-<n>`", or another sign or word in place of the arrow | "to `RR-<n>`" |
+  | "X → `RR-<n>`" or "X -> `RR-<n>`" | "to `RR-<n>`" |
 
   The backticks stand for this file's markup only; the record keeps its own spelling of the new
-  shape.
-- **Named alone**: replace the mention with the words `the retired single-R id shape`.
+  shape. Only these three forms are a pair. Any other wording between the two shapes — "X, not
+  `RR-<n>`" — is no renaming, and X there is a mention named alone.
+- **A placeholder named alone** — the retired shape spelled with a letter for the number: replace
+  the mention with the words `the old id shape`.
+- **A concrete id** of the retired shape that is not part of a pair — a number after the hyphen —
+  is left unchanged: the record may be speaking of one requirement, and which one is not this
+  run's to decide. Name its line in the report as below.
 - **Nothing else in the record changes**: its dates, versions, issue references and other sentences
-  stay, and its lines keep their breaks. A line the rewording made longer than 100 columns is
-  broken once, at its last space at or before column 100.
+  stay, and its lines keep their breaks. In `requirements.md` and `plan.md` a line the rewording
+  made longer than 100 columns is broken once, at its last space at or before column 100. In a
+  recipe or extension configuration the record is one comment line and stays one line, whatever
+  its length: a continuation without its `#` would be content the host loads.
 - **Never the opt-out.** The `recipe-requirement-ids: allow` comment is not written into the
   artifact in place of the rewording.
 - **Shown and named.** The rewording is part of the diff the author approves, has its clause in
   the new record, and is named in the report with its file and line.
 
-An id of the retired shape that is neither in the id set nor in an earlier migration record — in
-other prose, or in a value the host loads — is not changed. Name its line in the report, and say
-that a gate on the retired shape keeps failing there.
+**What a run leaves.** An id of the retired shape that no rule above changes stays: one outside
+the id set in other prose, a concrete id in an earlier record, one in a value the host loads, and
+any in a file that is current and so not changed at all — an earlier record there included. Name
+every such line of the slug's artifacts in the report, and say that a gate on the retired shape
+keeps failing there.

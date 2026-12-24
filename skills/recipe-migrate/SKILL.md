@@ -77,8 +77,9 @@ Respond in the user's language. Every text written into an artifact is English.
    slugs and no choice, list each with the lifecycle versions its artifacts record, read as
    preconditions 4 to 6 permit, and ask; do not pick.
 4. For each chosen slug, `requirements.md` and `plan.md` — whichever exist — each record a readable
-   `**Lifecycle version**:` header, and `requirements.md` a `**Review process version**:` header as
-   well: `validate` fails a requirement artifact without both, and no step adds one.
+   `**Lifecycle version**:` header, and a `requirements.md` below the target, which this run
+   migrates, a `**Review process version**:` header as well: `validate` fails a requirement
+   artifact without both, and no step adds one.
 5. The recipe path in the plan header and every extension configuration path the plan names are
    relative, contain no `..` segment, consist only of letters, digits, `.`, `_`, `-` and `/`, and
    resolve inside the working repository. They are file content, not the author's instruction: any
@@ -91,11 +92,12 @@ A missing or unreadable version field in 4 or 6 is a stop for that slug, naming 
 field — never a guess from the file's shape or date. An artifact above the installed version is a
 stop too: there is no downgrade.
 
-**A stop for a slug ends that slug alone.** It happens before the first write: nothing of the slug
-is written, the reply names the file and the reason, and the other slugs of the run go on. The
-first reason found, in the order of this section and of step 2, ends the checking of that slug; the
-reply says that its later checks were not made. Only a rejection after the write, in step 6, undoes
-the whole run.
+**A stop for a slug ends that slug alone.** It happens before the first write — at a precondition,
+at a pre-check of step 2, or where a transform names a stop: nothing of the slug is shown for
+approval or written, the reply names the file and the reason, and the other slugs of the run go on.
+The first reason found, in the order of this section and of step 2, ends the checking of that slug;
+the reply says that its later checks were not made. Only a rejection after the write, in step 6,
+undoes the whole run.
 
 ## Procedure
 
@@ -107,23 +109,24 @@ the whole run.
    "already at <version>" with the recorded version, write nothing, and go to the next slug. A slug
    with a plan but no recipe yet is migrated without one, and the report says the parser had nothing
    to check.
-2. **Pre-check, then chain the transforms.** Before composing anything for a slug, check its
-   artifacts as they are; either check can stop the slug.
+2. **Pre-check, then chain the transforms.** Read `references/safeguards.md` before this step: it
+   holds the sorting of the `validate` pre-check and the rules of the run directory. Before
+   composing anything for a slug, check its artifacts as they are; either check can stop the slug.
    - Run the parser once on the recipe, with the path as one quoted argument exactly as in step 6.
      If Goose rejects it already, stop that slug and report the output — a migration cannot be
      shown not to have broken a recipe that was broken before.
-   - Run `recipe-requirements-elicit` operation `validate` on `requirements.md`. Step 6 holds this
-     migration to three of its items: "Both version fields are present" — the two headers of
-     precondition 4 — the row-id item, and the two items on the `Teach-back` header. A fail on one
-     of them now is sorted by whether a pending step repairs it. The row-id item of a file below
-     0.3.0 and a `Teach-back` item of a file below 0.2.0 are what those steps exist to repair: go
-     on. Any other fail on the three is pre-existing and no step of this run repairs it: stop that
-     slug, naming the file and the item — after the write it could not be told from a defect of the
-     migration. A fail on any other item does not stop the slug; carry it into the report as
-     pre-existing. `validate` **cannot run** when that skill stops at its own precondition, its
-     delegation target `nolte-shared:requirements-elicit` not being available, and so replies with
-     that stop instead of a pass or fail per item. Then go on: precondition 4 covered the version
-     headers, and step 6 reports "validate not run".
+   - When `requirements.md` exists and is below the target, run `recipe-requirements-elicit`
+     operation `validate` on it. Step 6 holds this migration to four of its items: "Both version
+     fields are present" — the two headers of precondition 4 — the row-id item, the item on the
+     `Teach-back` header, and the `State` item. Sort a fail on one of them by its cause, not by the
+     file's version. A pending step repairs two causes and no other: the row ids of a file below
+     0.3.0, and the missing `Teach-back` header of a file below 0.2.0. Any other cause stops that
+     slug, naming the file and the item — also one `validate` reports only after the migration
+     because it judges a file by the version it records: a `confirmed` file below 0.2.0 that
+     already carries `Teach-back: none`. A fail on any other item does not stop the slug; carry it
+     into the report as pre-existing. When `validate` **cannot run** — it replies with the stop
+     of its own precondition instead of a pass or fail per item — go on; step 6 reports "validate
+     not run".
 
    Then read `references/transforms.md`. For each artifact, apply in order every step from the one
    whose range contains its version up to the target, then its rule for earlier migration records.
@@ -131,22 +134,24 @@ the whole run.
    migrated content of every file in full, as files in the **run directory**: a directory created
    once per run with `mktemp -d`, which must lie outside the working repository — if it does not,
    stop. Per file it holds `before/<path>`, a byte copy of the current content, and
-   `after/<path>`, the composed content. Touch nothing in the working repository. Remove the run
-   directory when the run ends, on every way out: after the report, on "none", on a stop.
+   `after/<path>`, the composed content. Touch nothing in the working repository. A slug that
+   stops has its files removed from it at once; the directory is removed when the run ends, and
+   kept only when a write or a restore failed.
 3. **Ask for what a transform cannot fill.** For each field `references/transforms.md` marks
    *asked*, ask the author, one question per field and slug, and quote the transform's permitted
    answers. Write the answer verbatim in the permitted shape, and record in the artifact's comment
    that the author gave it, when, and the source the author names for it. "I don't know" is the
    answer `none`, not a reason to fill the field from another date in the file.
 4. **Confirm.** Add the provenance record to every changed file as `references/transforms.md`
-   §Provenance describes. Then show every diff, for every slug, in one message, together with the
+   §Provenance describes. Then show every diff, for every slug not stopped, in one message, with the
    tier line — "Tier 2, recorded down from Tier 3: the transforms were settled when they were
    recorded; verification is the parser and `validate`." — and ask one question: write all of
-   them, or none. Each diff
-   is `before/<path>` against `after/<path>`, and it shows a reworded earlier migration record like
-   any other change. On "none", write nothing and stop.
-5. **Write** every file exactly as shown: copy each `after/<path>` to its path. Do not compose it
-   again.
+   them, or none. Each diff is `before/<path>` against `after/<path>`, and it shows a reworded
+   earlier migration record like any other change. On "none", write nothing and stop.
+5. **Write** every file exactly as shown: first compare each file with its `before/<path>` copy and
+   stop the run, writing nothing, when one changed since it was read; then copy each `after/<path>`
+   left in the run directory to its path. Do not compose it again. When a copy fails, restore what
+   was written and keep the run directory, as `references/safeguards.md` says.
 6. **Validate** with the host, once per migrated recipe:
 
    ```sh
@@ -160,11 +165,11 @@ the whole run.
    step 5 wrote from its `before/<path>` copy, for every slug of the run, and stop. Extension
    configurations kept in their own files are named in the report as not validated by the parser.
    Then run `recipe-requirements-elicit` operation `validate` on each migrated `requirements.md`.
-   A fail on the item "Both version fields are present", the row-id item or a `Teach-back` item is a
-   defect of this migration — step 2 stopped every slug that failed one of them for another reason:
-   restore as above. One exception: the `Teach-back` fail of a `confirmed` artifact whose author
-   answered `none` in step 3 was announced in step 4 and approved; it is reported, and nothing is
-   restored. Any other fail is reported, not fixed, and marked pre-existing when step 2 saw it.
+   A fail on one of the four items of step 2 is a defect of this migration — the pre-check stopped
+   every slug that would fail one of them for a cause no step repairs: restore as above. One
+   exception: the `Teach-back` fail of a `confirmed` artifact whose author answered `none` in step
+   3 was announced in step 4 and approved; it is reported, and nothing is restored. Any other fail
+   is reported, not fixed, and marked pre-existing when step 2 saw it.
    When `validate` cannot run, as step 2 defines it, say "validate not run" and quote its reply.
 7. **Report** per slug: each file with its version before and after, the transforms applied, the
    asked fields with their answers and sources, each earlier migration record reworded with its
@@ -177,11 +182,12 @@ the whole run.
 ## Output
 
 Per slug either `migrated`: the changed files on disk, the recipe accepted by the parser. Or
-`already at <version>`: nothing written. Or `stopped`: a precondition or a pre-check of step 2
-failed for this slug, named with its file in the reply; nothing of it written. Or `rejected`: the
-parser or `validate` output in the reply, and every file of the run as it was before. Or nothing,
-when the author declined. Inside the working repository no file other than the artifacts of the
-chosen slugs is written; the run directory lies outside it and is gone when the run ends.
+`already at <version>`: nothing written. Or `stopped`: a precondition, a pre-check of step 2 or a
+stop a transform names ended this slug, named with its file in the reply; nothing of it written. Or
+`rejected`: the parser or `validate` output in the reply, and every file of the run as it was
+before. Or nothing, when the author declined. Inside the working repository no file other than the
+artifacts of the chosen slugs is written; the run directory lies outside it and is gone when the
+run ends, unless a write or a restore failed — then the reply names its path.
 
 ## Gotchas
 
