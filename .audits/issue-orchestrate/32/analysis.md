@@ -179,5 +179,22 @@ P1 → P2 → P3 → P4 (one specialist dispatch, in this order) → P5 → veri
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| Precondition 3 read recipe versions before the path check; no `stopped` outcome; an old-shape id outside set and record went unreported; one 119-column line | specialist result (round 1) | fixed directly | old `SKILL.md:73-74`, `:139-142`, `:92`; `printf 'see R-10 here' \| check-recipe-requirement-ids.sh` → FAIL | none | <!-- recipe-requirement-ids: allow -->
+| Eight unclear places in the text (pairing rule vs example, record position, record definition in a recipe, tier line, "validate cannot run", checks after a stop, the two version fields) | fixture runs A and B @ `57dfae7` | fixed directly | executor report, `transforms.md:270-273`, `:181-182`, `:259-261`, `SKILL.md:138-139` at `57dfae7` | none |
+| Contract lacked the derived-source stop; `skills/README.md:61` incomplete | `speckit-artifact-sync-reviewer` | fixed directly | `skill-interfaces.md:107-109` vs `transforms.md:29-30` at `57dfae7` | none |
+| B1: pre-check sorted fails by version, not cause — two 0.1.0 inputs still rolled back the run | diff review @ `8bea579` | fixed directly (operator decided "stop up front", asked 2026-12-24) | `recipe-requirements-elicit/SKILL.md:124-128`; exercised by fixture run C @ `8b6874d` | none |
+| S1–S4, N1–N6 (stopped slug's composed files, run-directory lifetime, wrapping a recipe comment line, "named alone" on concrete ids, six nits) | diff review @ `8bea579` | fixed directly | S3: `yamllint --strict` on the 128-character line → `line too long (128 > 120)`, exit 2; 98 characters after the fix, exit 0 | none |
+| S5, N7–N12 | diff review @ `8b6874d` | fixed directly | reviewer anchors `recipe-artifacts.md:165-167`, `safeguards.md:58-59`, `SKILL.md:99-100`, `:115-117` at `8b6874d` | none |
+| Six readings the executor needed (when `before/` is copied, "in full", asked-field date, later checks) | fixture run C @ `8b6874d` | fixed directly | executor report | none |
+| 0 blocking, 0 should-fix; 4 nits (precondition 3 listing reads before the run directory exists; `cmp` also covers files not written; run count in RESULTS; run-directory creation described twice) | diff review @ `460aa9a` | run count fixed directly; the other three filed after the merge | reviewer anchors `SKILL.md:76-78`, `safeguards.md:63-65`, `SKILL.md:140-141` | to file |
+| `confirmed` with `Teach-back: none` can no longer be migrated further; id set admits numbers of any length while the retired shape has one or two digits | specialist result (round 1) | filed after the merge — fails (b), needs an operator decision | `transforms.md` §The id set vs §The retired shape | to file |
+| "renamed R-1 to RR-1" in an old record below 0.3.0 | specialist result (round 1) | dismissed — constructed, not reproduced; a fixture with such a record would settle it | none | none | <!-- recipe-requirement-ids: allow -->
+
+Diff review lanes: one read-only general-purpose agent, three passes; no security-sensitive path in the diff.
+Reviewed heads: `8bea579` (1 blocking), `8b6874d` (0 blocking, 1 should-fix), `460aa9a` (0 blocking, 0 should-fix).
 
 ## Dispatch log
+
+2026-12-24 P1–P4 dispatched to nolte-claude-dev:claude-plugin-developer — four rounds, no refutation; `task ci` exit 0 after each
+2026-12-24 P4 check by speckit-artifact-sync-reviewer — one missing refusal, one incomplete README row, both fixed
+2026-12-24 P5 generalist remediation (no matching specialised agent) — fixture runs A, B @ `57dfae7`, C @ `8b6874d`; nested headless invocation of the installed skill refused by the session's permission mode

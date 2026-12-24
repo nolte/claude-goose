@@ -764,7 +764,7 @@ measured again.
 ### `recipe-migrate` at lifecycle 0.5.0: the pre-write stop and the earlier record (2026-12-24)
 
 The first run as an installed skill (#32, on fixtures at `eef1a4b`) found six weaknesses; lifecycle 0.5.0
-answers them. The two runs below show the changed behaviour for the first two. **The skill was not
+answers them. The three runs below show the changed behaviour for the first two. **The skill was not
 invoked as an installed skill**: a nested headless session was refused by the session's permission mode.
 One model context that had not written the text followed `SKILL.md` and `references/transforms.md` at
 `57dfae7` on fixture copies outside the repository; the author's answer ("write all of them") was
