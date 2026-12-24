@@ -151,13 +151,19 @@ the header lines, or a new HTML comment directly after them when there is none:
 Migrated by recipe-migrate from lifecycle <from> to <to> on <date>: <one clause per step>.
 ```
 
-followed, for each field the author supplied, by the value, that the author gave it during the
-migration, and the basis the author named. In the recipe and in each extension configuration it is
-one comment line directly after the last line of the leading comment block, before the first blank
-line:
+Each clause is fixed wording followed by its step's range in parentheses; the skill's
+`references/transforms.md` holds the wording. The record is followed, for each field the author
+supplied, by one sentence with the value, that the author gave it during the migration, and the
+basis the author named — the only part whose wording is the author's. In the recipe and in each
+extension configuration it is one comment line directly after the last line of the leading comment
+block, before the first blank line:
 
 ```yaml
 # Migrated by recipe-migrate from lifecycle <from> to <to> on <date>.
 ```
 
-An earlier migration record, by hand or by the skill, is kept as it is; the new one goes after it.
+An earlier migration record, by hand or by the skill, stays, and the new one goes after it. One
+thing in it is reworded: a mention of the retired recipe-requirement id shape, so that it names
+only `RR-<n>`. The record is a comment, not a decided value; the rewording is shown in the diff the
+author approves and has its own clause in the new record — in a recipe or extension configuration,
+before the full stop of the line above.

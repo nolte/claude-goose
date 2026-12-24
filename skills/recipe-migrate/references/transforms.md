@@ -2,8 +2,9 @@
 
 The per-version transforms `recipe-migrate` applies, one section per version step, oldest first.
 A step changes exactly what its section lists, plus the version fields and the provenance record
-below; anything else stays byte-identical. The
-artifact shapes are those of the artifact contract of the lifecycle at the step's target version.
+below, which includes the rewording of an earlier migration record; anything else stays
+byte-identical. The artifact shapes are those of the artifact contract of the lifecycle at the
+step's target version.
 
 ## Rules for every step
 
@@ -33,6 +34,17 @@ artifact shapes are those of the artifact contract of the lifecycle at the step'
   this file that have to spell the old shape end in an HTML comment, `recipe-requirement-ids: allow`,
   which is the opt-out of the gate this file's own repository runs over reference files; the comment
   belongs to this file and is never copied into an artifact.
+- **The retired shape**, wherever this file says so, is that of a recipe requirement id before
+  0.3.0, spelled as an id or as a placeholder for one: the letter `R` alone, with no letter or
+  digit before it, then a hyphen, then either
+  - a number of one or two digits without a leading zero, and no digit after it: `R-1`, `R-12`; <!-- recipe-requirement-ids: allow -->
+  - or one letter standing for the number — bare with no letter or digit after it, in double
+    braces, or in angle brackets: `R-n`, `R-{{n}}`, `R-<n>`. <!-- recipe-requirement-ids: allow -->
+
+  `RR-1`, `FR-1`, `R-004`, `R-<nnn>`, `R-xxx` and `R1` are not of that shape, and a number of three
+  digits is not judged: nothing tells it from a baseline criterion. This is the class a gate on old
+  recipe requirement ids refuses. It is defined here so that it can be followed in a repository
+  that runs no such gate.
 
 ## 0.1.0 → 0.2.0
 
@@ -167,17 +179,16 @@ the version the file recorded before the run, `<to>` the version it records afte
 run's date (`date +%F`).
 
 - **`requirements.md` and `plan.md`**: a new last paragraph in the first HTML comment after the
-  header lines, or a new HTML comment directly after them when there is none:
+  header lines, separated from the paragraph before it by one empty line. When there is no such
+  comment, a new one directly after the header lines: an empty line, `<!--` on its own line, the
+  paragraph, `-->` on its own line.
 
   ```text
-  Migrated by recipe-migrate from lifecycle <from> to <to> on <date>: <one clause per step, for
-  example "recipe requirement ids renamed to RR-<n>">. <For each asked field: the value, that
-  the author gave it during this migration, and the basis the author named.>
+  Migrated by recipe-migrate from lifecycle <from> to <to> on <date>: <clauses>. <For each asked
+  field, one sentence: the value, that the author gave it during this migration, and the basis the
+  author named.>
   ```
 
-  A step that changed only the version has the clause "content unchanged"; a file that crossed
-  several steps has one clause per step, each naming its range. Text a step inserts or replaces is
-  wrapped at 100 columns; the lines around it keep their breaks.
 - **Recipe and extension configurations**: the existing provenance lines stay, apart from the
   version field the step rules move. One comment line is added directly after the last line of the
   leading comment block, before the first blank line:
@@ -188,5 +199,87 @@ run's date (`date +%F`).
 
   The line names only this run. It does not state who wrote the file originally or at which
   version unless an existing line already does.
-- An earlier migration record — by hand or by this skill — is kept as it is. The new record goes
-  after it.
+
+### The clauses
+
+`<clauses>` is one clause per step the file crossed, in step order, joined by a semicolon and one
+space. Each clause is the wording below followed by the step's own range in parentheses, as its
+section heading gives it — `(0.2.0 to 0.3.0)` also for a file that recorded 0.2.1 — and also when
+the file crossed one step only. The wording is fixed; nothing is added to it.
+
+| Step | `requirements.md` | `plan.md` |
+|---|---|---|
+| 0.1.0 → 0.2.0 | `Teach-back header added` | `content unchanged` |
+| 0.2.0 → 0.3.0 | `recipe requirement ids renamed to RR-<n>` | `recipe requirement ids renamed to RR-<n>` |
+| 0.3.0 → 0.4.0 | `content unchanged` | `origin lifecycle version <value> derived from <source>` |
+
+- A step that changed nothing in the file but its version field has the clause
+  `content unchanged`, whatever the table says: the 0.1.0 → 0.2.0 step of a `requirements.md` that
+  already had its `Teach-back` header, the 0.2.0 → 0.3.0 step of a file in which no id was renamed.
+- `<source>` is `the earliest migration record` or `the plan's own lifecycle version`, by the rule
+  of §0.3.0 → 0.4.0 that applied. When the step also replaced the comment's sentence on carried
+  header values, the clause continues `, sentence on carried header values replaced`.
+- When an earlier record was reworded (below), one more clause closes the list, without a range:
+  `earlier migration record reworded to name only RR-<n>`. In a recipe or extension configuration
+  it goes before the full stop of the added line, after a semicolon and one space.
+
+Two records as a run writes them, wrapped as §Wrapping says. A `requirements.md` at 0.3.0 with one
+earlier record reworded, and a `plan.md` at 0.1.0 with no earlier record:
+
+```text
+Migrated by recipe-migrate from lifecycle 0.3.0 to 0.4.0 on 2026-12-24: content unchanged (0.3.0 to
+0.4.0); earlier migration record reworded to name only RR-<n>.
+```
+
+```text
+Migrated by recipe-migrate from lifecycle 0.1.0 to 0.4.0 on 2026-12-24: content unchanged (0.1.0 to
+0.2.0); recipe requirement ids renamed to RR-<n> (0.2.0 to 0.3.0); origin lifecycle version 0.1.0
+derived from the plan's own lifecycle version, sentence on carried header values replaced (0.3.0 to
+0.4.0).
+```
+
+**Only the sentence for an asked field is not prescribed.** It quotes the basis in the author's
+words, so two runs can differ in it, and a file with an asked field is not reproducible byte for
+byte. Every other byte this file has a run write is fixed by the step, by this section or by the
+file's own content.
+
+### Wrapping
+
+- The record paragraph is filled from its first word: words separated by one space, a line broken
+  before the first word that would end beyond column 100, counted in characters.
+- A header line or a provenance line a step inserts or changes is one line and is never wrapped.
+- A replaced sentence: the paragraph that holds it is filled again, by the same rule, from the line
+  on which the replaced sentence began to the paragraph's end. The fragment before the sentence
+  stays where it is, at the start of that line, and the replacement follows it after one space.
+  The lines above that line keep their breaks.
+- Every other line keeps its breaks, also one a rename made longer than 100 columns.
+
+### Earlier migration records
+
+An earlier migration record is a paragraph of an HTML comment in `requirements.md` or `plan.md`, or
+a line of the leading comment block of a recipe or extension configuration, that says the file was
+migrated from one lifecycle version to another — by hand or by this skill. It stays, and the new
+record goes after it. One thing in it changes: a mention of the retired shape (§Rules for every
+step). Such a record is no id from the set, so no step renames it, and left alone it fails a gate
+on that shape in a file this run reports as migrated. A migration record is a comment, not a
+decided value.
+
+- **Where it applies.** In every file this run changes, after the file's last step and whichever
+  steps it crossed: also a file whose steps change no content, such as a `requirements.md` going
+  from 0.3.0 to 0.4.0. A file that is current is not changed, and so not here either.
+- **Paired with the new shape** — "renamed X to `RR-<n>`", "from X to `RR-<n>`", "X → `RR-<n>`",
+  with X a mention of the retired shape: remove X and the word or sign that only links the two, so
+  that the phrase names the new shape alone. A record's "recipe requirement ids renamed" followed
+  by the pair becomes "recipe requirement ids renamed to RR-<n>".
+- **Named alone**: replace the mention with the words `the retired single-R id shape`.
+- **Nothing else in the record changes**: its dates, versions, issue references and other sentences
+  stay, and its lines keep their breaks. A line the rewording made longer than 100 columns is
+  broken once, at its last space at or before column 100.
+- **Never the opt-out.** The `recipe-requirement-ids: allow` comment is not written into the
+  artifact in place of the rewording.
+- **Shown and named.** The rewording is part of the diff the author approves, has its clause in
+  the new record, and is named in the report with its file and line.
+
+An id of the retired shape that is neither in the id set nor in an earlier migration record — in
+other prose, or in a value the host loads — is not changed. Name its line in the report, and say
+that a gate on the retired shape keeps failing there.
