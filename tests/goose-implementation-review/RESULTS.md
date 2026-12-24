@@ -774,7 +774,7 @@ clarifications its report led to (the pairing rule, the position of the new reco
 earlier record in a recipe, the tier line, when `validate` cannot run) were made afterwards and are not
 exercised; neither is what a read-only review of the diff led to afterwards: the pre-check sorting
 fails by cause, the fate of a stopped slug's composed files, the lifetime of the run directory, and a
-shorter rewording clause ("earlier record reworded to name only RR-<n>") than the one Run B quotes. Goose **1.45.0**.
+shorter rewording clause ("earlier record reworded") than the one Run B quotes. Goose **1.45.0**.
 
 - **Run A, `all` over two slugs** — `baseline-drift-check` from `git archive 49b02ca` (all files at
   0.3.0) and a copy of it, `drift-noheader`, whose `requirements.md` lacks the `Review process version`
@@ -793,11 +793,26 @@ shorter rewording clause ("earlier record reworded to name only RR-<n>") than th
 - **Both runs**: the run directory came from `mktemp -d`, lay outside the fixture, held `before/` copies
   equal to the repository files (`cmp`), and was gone afterwards (`ls` exits 2). The wording of every
   record was determined by the text; no field was asked.
-- **Not run**: the skill as an installed skill at 0.5.0; the `validate` pre-check of step 2 stopping a
-  slug (the header-less slug stopped one stage earlier, at precondition 4); a rejection after the write
-  and its restore; the `none` answer at the confirmation; an asked field; a plan without a recipe;
-  extension configurations in their own file; mixed-version slugs; a slug below 0.3.0; row ids of a stop
-  shape; an artifact above the installed version; several named slugs and an unknown slug name; and
+- **Run C, `all` over three slugs at 0.1.0**, on the text at `8b6874d`, after the review round named
+  above; the same executor context, a new compose script. `baseline-drift-check` from
+  `git archive 49b02ca^`; `drift-openpoint`, a copy that is `confirmed` with one open point;
+  `drift-tbnone`, a copy that is `confirmed` and already carries `Teach-back: none`. Teach-back answered
+  `2026-09-24, confirmed by the author`. **Measured**: `drift-openpoint` reported `stopped` at the
+  `validate` pre-check of step 2, on the `State` item; `drift-tbnone` reported `stopped` at the same
+  pre-check, by what it foresees for the migrated file, `validate` itself passing that item at 0.1.0;
+  `git diff` over the paths of both is empty and the run directory held no file of either.
+  `baseline-drift-check` reported `migrated`, three files 0.1.0 → 0.4.0 across three steps, id set `R-1` …
+  `R-5`, derived origin `0.1.0` from the plan's own version; `--explain` exits 0 before and after;
+  `validate` fails only the row-id item before and passes all eleven items after;
+  `scripts/check-recipe-requirement-ids.sh` over its three files exits 0 (81 `FAIL` lines over all nine
+  files before, 54 after, all in the stopped slugs). `cmp` of each file against its `before/` copy exited
+  0 before the write. The executor copied `before/` after the pre-check, so the stopped slugs never had
+  files to remove there, and it listed six places where the text needed a reading; those were settled
+  afterwards and are not exercised.
+- **Not run**: the skill as an installed skill at 0.5.0; a rejection after the write
+  and its restore; a failed write; the `none` answer at the confirmation and for an asked field; a plan
+  without a recipe; extension configurations in their own file; mixed-version slugs; row ids of a stop
+  shape; a stop a transform names while composing; an artifact above the installed version; several named slugs and an unknown slug name; and
   whether `recipe-plan` and `recipe-implement` accept the migrated artifacts.
 
 ### Not run, and why

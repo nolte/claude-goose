@@ -163,7 +163,10 @@ block, before the first blank line:
 ```
 
 An earlier migration record, by hand or by the skill, stays, and the new one goes after it. One
-thing in it is reworded: a mention of the retired recipe-requirement id shape, so that it names
-only `RR-<n>`. The record is a comment, not a decided value; the rewording is shown in the diff the
-author approves and has its own clause in the new record — in a recipe or extension configuration,
+thing in it is reworded: a mention of the retired recipe-requirement id shape. Where the record
+pairs it with the new shape as a renaming, only `RR-<n>` is left; a placeholder spelling named
+alone becomes the words "the old id shape"; a concrete old id outside such a pair is left as it is
+and named in the run's report, since a gate on old ids keeps failing there. The record is a
+comment, not a decided value; the rewording is shown in the diff the author approves and has its
+own clause, "earlier record reworded", in the new record — in a recipe or extension configuration,
 before the full stop of the line above.

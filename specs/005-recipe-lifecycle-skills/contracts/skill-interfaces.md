@@ -85,9 +85,9 @@ list each with its state and ask; never pick one.
 |---|---|
 | Phase | `build` |
 | Input | Existing `project/recipes/<slug>/requirements.md`, `plan.md` and the recipe at the plan's target path, at a lifecycle version below the newest artifact format its transforms record — for one slug, several named slugs or all of them |
-| Delegates to | The host's parser for validation: `goose run --recipe <file> --explain`; `recipe-requirements-elicit` operation `validate` for each requirement artifact, once as it is before anything is composed and once migrated. Nothing generic; no shared capability migrates these artifacts |
+| Delegates to | The host's parser for validation: `goose run --recipe <file> --explain`; `recipe-requirements-elicit` operation `validate` for each `requirements.md` the run migrates, once as it is before anything is composed and once migrated. Nothing generic; no shared capability migrates these artifacts |
 | Adds | The per-version transforms, the fields the author supplies when a transform cannot fill them, a migration note in every migrated file, the rewording of an earlier migration note that names the retired id shape, the parser check |
-| Output | Per slug: the artifacts at the newest artifact format version, each marked as migrated; or the artifacts unchanged when they are already current, a precondition or pre-check stops that slug, the author declines the confirmation, or the parser or `validate` rejects the result — a rejection undoes every slug of the run. Inside the working repository nothing but those artifacts is written; composed and kept content live in a temporary directory outside it, removed when the run ends unless a write or a restore failed |
+| Output | Per slug: the artifacts at the newest artifact format version, each marked as migrated; or the artifacts unchanged when they are already current, a precondition, a pre-check or a stop a transform names ends that slug, the author declines the confirmation, or the parser or `validate` rejects the result — a rejection, like a failed write, undoes every slug of the run. Inside the working repository nothing but those artifacts is written; composed and kept content live in a temporary directory outside it, removed when the run ends unless a write or a restore failed |
 | Resumable | No; one approval span — every diff is confirmed in a single question before the first write |
 
 **Boundary sentence**: "Brings existing Goose recipe lifecycle artifacts — requirements, plan, recipe and its extension configurations — from the lifecycle version they were written under to the current format, by applying the recorded per-version transforms, marking each file as migrated rather than regenerated, and validating the recipe with Goose's own parser. Changes no decided value; use recipe-plan or recipe-implement to regenerate."
@@ -99,24 +99,25 @@ directory under `project/recipes/` → stop the run before anything else is read
 it and migrate the rest. A missing or unreadable lifecycle version → stop that slug, name the file.
 A `requirements.md` this run migrates without its review process version header → stop that slug,
 name the file. An artifact above the installed version → stop that slug; there is no downgrade. A
-recipe the parser already rejects before the migration → stop that slug. A `requirements.md` this
-run migrates that fails `validate` before the migration — or would fail it once migrated — on its
-version fields, its row ids, its `Teach-back` header or its `State`, for a cause no pending step
-repairs → stop that slug, name the file and the item; a pending step repairs only the row ids of a
-file below 0.3.0 and the missing `Teach-back` header of a file below 0.2.0, so `confirmed` with an
-open point, or `confirmed` with a `Teach-back` header already reading `none`, stops at any version;
-a fail on another item is reported as pre-existing and does not stop. A recipe or extension path in
-the plan that is absolute, has a `..` segment, holds a character other than letters, digits, `.`,
-`_`, `-` and `/`, or leaves the repository → stop that slug, before any file is read at that path. A
-row id in `requirements.md` that has neither the old nor the new recipe-requirement shape, or no
-`requirements.md` to build the id set from → stop that slug. A derived field whose source is missing
-or unreadable, such as the origin lifecycle version of a plan or recipe → stop that slug, name the
-file. A temporary directory that lies inside the working repository → stop. A file that changed
-between being read and the write → stop the run, write nothing. A write or a restore that fails →
-restore what can be restored, keep the temporary directory and name its path. Every stop of one slug
-happens before the first write and leaves the other slugs of the run to proceed; only a rejection by
-the parser or `validate` after the write restores every file of the run. An author's "I don't know"
-for an asked field is the answer `none`, not a refusal.
+recipe this run migrates that the parser already rejects before the migration → stop that slug. A
+`requirements.md` this run migrates that fails `validate` before the migration — or would fail it
+once migrated — on its version fields, its row ids, its `Teach-back` header or its `State`, for a
+cause no pending step repairs → stop that slug, name the file and the item; a pending step repairs
+only the row ids of a file below 0.3.0 and the missing `Teach-back` header of a file below 0.2.0, so
+`confirmed` with an open point, or `confirmed` with a `Teach-back` header already reading `none`,
+stops at any version; a fail on another item is reported as pre-existing and does not stop. A recipe
+or extension path in the plan that is absolute, has a `..` segment, holds a character other than
+letters, digits, `.`, `_`, `-` and `/`, or leaves the repository → stop that slug, before any file
+is read at that path. A row id in `requirements.md` that has neither the old nor the new
+recipe-requirement shape, or no `requirements.md` to build the id set from → stop that slug. A
+derived field whose source is missing or unreadable, such as the origin lifecycle version of a plan
+or recipe → stop that slug, name the file. A temporary directory that lies inside the working
+repository → stop. A file that changed between being read and the write → stop the run, write
+nothing. A write or a restore that fails → restore what can be restored, keep the temporary
+directory and name its path. Every stop of one slug happens before the first write and leaves the
+other slugs of the run to proceed; only a failed write, or a rejection by the parser or `validate`
+after the write, restores every file of the run. An author's "I don't know" for an asked field is
+the answer `none`, not a refusal.
 
 ## `recipe-audit`
 

@@ -96,8 +96,13 @@ stop too: there is no downgrade.
 at a pre-check of step 2, or where a transform names a stop: nothing of the slug is shown for
 approval or written, the reply names the file and the reason, and the other slugs of the run go on.
 The first reason found, in the order of this section and of step 2, ends the checking of that slug;
-the reply says that its later checks were not made. Only a rejection after the write, in step 6,
-undoes the whole run.
+the reply says that what follows in that order was not checked — the remaining preconditions and
+pre-checks, and the stops a transform could still name. Only a failed write in step 5 or a
+rejection in step 6 undoes the whole run.
+
+Preconditions 4 to 6 and steps 1 and 2 are worked slug by slug, one slug finished before the next;
+steps 3 to 7 take the slugs not stopped together. Read `references/safeguards.md` before
+precondition 4: from there on each artifact is copied into the run directory as it is first read.
 
 ## Procedure
 
@@ -109,11 +114,12 @@ undoes the whole run.
    "already at <version>" with the recorded version, write nothing, and go to the next slug. A slug
    with a plan but no recipe yet is migrated without one, and the report says the parser had nothing
    to check.
-2. **Pre-check, then chain the transforms.** Read `references/safeguards.md` before this step: it
-   holds the sorting of the `validate` pre-check and the rules of the run directory. Before
-   composing anything for a slug, check its artifacts as they are; either check can stop the slug.
-   - Run the parser once on the recipe, with the path as one quoted argument exactly as in step 6.
-     If Goose rejects it already, stop that slug and report the output — a migration cannot be
+2. **Pre-check, then chain the transforms.** Before composing anything for a slug, check its
+   artifacts as they are; either check can stop the slug. `references/safeguards.md` holds the
+   sorting of the `validate` pre-check.
+   - When the recipe exists and is below the target, run the parser once on it, with the path as one
+     quoted argument exactly as in step 6. A current recipe is not written and step 6 does not parse
+     it. If Goose rejects it already, stop that slug and report the output — a migration cannot be
      shown not to have broken a recipe that was broken before.
    - When `requirements.md` exists and is below the target, run `recipe-requirements-elicit`
      operation `validate` on it. Step 6 holds this migration to four of its items: "Both version
@@ -125,23 +131,22 @@ undoes the whole run.
      because it judges a file by the version it records: a `confirmed` file below 0.2.0 that
      already carries `Teach-back: none`. A fail on any other item does not stop the slug; carry it
      into the report as pre-existing. When `validate` **cannot run** — it replies with the stop
-     of its own precondition instead of a pass or fail per item — go on; step 6 reports "validate
-     not run".
+     of its own precondition instead of a pass or fail per item — go on, unless the file itself
+     shows that last cause; step 6 reports "validate not run".
 
    Then read `references/transforms.md`. For each artifact, apply in order every step from the one
    whose range contains its version up to the target, then its rule for earlier migration records.
    Fill each field a step marks *derived* from the source it names; it is not asked. Compose the
-   migrated content of every file in full, as files in the **run directory**: a directory created
-   once per run with `mktemp -d`, which must lie outside the working repository — if it does not,
-   stop. Per file it holds `before/<path>`, a byte copy of the current content, and
-   `after/<path>`, the composed content. Touch nothing in the working repository. A slug that
-   stops has its files removed from it at once; the directory is removed when the run ends, and
-   kept only when a write or a restore failed.
+   migrated content of every file as a file in the **run directory**, created once per run with
+   `mktemp -d` outside the working repository. Per file it holds `before/<path>`, the byte copy
+   taken when the file was first read, and `after/<path>`, the composed content, begun here from
+   that copy and complete only after step 4: step 3 fills the asked fields and step 4 adds the
+   provenance record. Touch nothing in the working repository.
 3. **Ask for what a transform cannot fill.** For each field `references/transforms.md` marks
    *asked*, ask the author, one question per field and slug, and quote the transform's permitted
    answers. Write the answer verbatim in the permitted shape, and record in the artifact's comment
-   that the author gave it, when, and the source the author names for it. "I don't know" is the
-   answer `none`, not a reason to fill the field from another date in the file.
+   that the author gave it during this migration and the basis the author names for it. "I don't
+   know" is the answer `none`, not a reason to fill the field from another date in the file.
 4. **Confirm.** Add the provenance record to every changed file as `references/transforms.md`
    §Provenance describes. Then show every diff, for every slug not stopped, in one message, with the
    tier line — "Tier 2, recorded down from Tier 3: the transforms were settled when they were
@@ -149,9 +154,9 @@ undoes the whole run.
    them, or none. Each diff is `before/<path>` against `after/<path>`, and it shows a reworded
    earlier migration record like any other change. On "none", write nothing and stop.
 5. **Write** every file exactly as shown: first compare each file with its `before/<path>` copy and
-   stop the run, writing nothing, when one changed since it was read; then copy each `after/<path>`
-   left in the run directory to its path. Do not compose it again. When a copy fails, restore what
-   was written and keep the run directory, as `references/safeguards.md` says.
+   stop the run, writing nothing, when one changed since it was first read; then copy each
+   `after/<path>` left in the run directory to its path. Do not compose it again. When a copy
+   fails, restore what was written and keep the run directory, as `references/safeguards.md` says.
 6. **Validate** with the host, once per migrated recipe:
 
    ```sh

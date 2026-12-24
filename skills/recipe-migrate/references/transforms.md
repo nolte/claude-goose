@@ -59,8 +59,9 @@ step's target version.
 - If a `**Teach-back**:` header is already present, keep its value and do not ask: it is a decided
   value.
 - Record the answer's source in the provenance paragraph (see §Provenance): that the author gave
-  it during this migration, on which date, and what the author names as its basis, for example "the
-  date the author states the profile was confirmed; no teach-back step recorded it at the time".
+  it during this migration — the record's own date is the date of the answer, and no second one is
+  written — and what the author names as its basis, for example "the date the author states the
+  profile was confirmed; no teach-back step recorded it at the time".
 
 ### `plan.md`
 
@@ -222,23 +223,24 @@ the file crossed one step only. The wording is fixed; nothing is added to it.
   of §0.3.0 → 0.4.0 that applied. When the step also replaced the comment's sentence on carried
   header values, the clause continues `, sentence on carried header values replaced`.
 - When an earlier record was reworded (below), one more clause closes the list, without a range:
-  `earlier record reworded to name only RR-<n>`. In a recipe or extension configuration it goes
-  before the full stop of the added line, after a semicolon and one space. The wording is this
-  short so that the line stays within 120 characters, the limit a YAML lint commonly sets: with
-  three-part versions of one digit each it is 118 characters long.
+  `earlier record reworded`. It says that a record changed and no more: what the rewording left
+  in it depends on the case, and the report names it. In a recipe or extension configuration the
+  clause goes before the full stop of the added line, after a semicolon and one space; the line
+  is then 98 characters long with three-part versions of one digit each, within the 120 a YAML
+  lint commonly allows.
 
 Two records as a run writes them, wrapped as §Wrapping says. A `requirements.md` at 0.3.0 with one
 earlier record reworded, and a `plan.md` at 0.1.0 with no earlier record:
 
 ```text
 Migrated by recipe-migrate from lifecycle 0.3.0 to 0.4.0 on 2026-12-24: content unchanged (0.3.0 to
-0.4.0); earlier record reworded to name only RR-<n>.
+0.4.0); earlier record reworded.
 ```
 
 The line added to a recipe in the same case:
 
 ```yaml
-# Migrated by recipe-migrate from lifecycle 0.3.0 to 0.4.0 on 2026-12-24; earlier record reworded to name only RR-<n>.
+# Migrated by recipe-migrate from lifecycle 0.3.0 to 0.4.0 on 2026-12-24; earlier record reworded.
 ```
 
 ```text
