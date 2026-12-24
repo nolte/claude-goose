@@ -179,9 +179,10 @@ the version the file recorded before the run, `<to>` the version it records afte
 run's date (`date +%F`).
 
 - **`requirements.md` and `plan.md`**: a new last paragraph in the first HTML comment after the
-  header lines, separated from the paragraph before it by one empty line. When there is no such
-  comment, a new one directly after the header lines: an empty line, `<!--` on its own line, the
-  paragraph, `-->` on its own line.
+  header lines, separated from the paragraph before it by one empty line. That is its place
+  whatever the comment holds: after every earlier record, and after any other paragraph that
+  follows one. When there is no such comment, a new one directly after the header lines: an empty
+  line, `<!--` on its own line, the paragraph, `-->` on its own line.
 
   ```text
   Migrated by recipe-migrate from lifecycle <from> to <to> on <date>: <clauses>. <For each asked
@@ -257,20 +258,29 @@ file's own content.
 ### Earlier migration records
 
 An earlier migration record is a paragraph of an HTML comment in `requirements.md` or `plan.md`, or
-a line of the leading comment block of a recipe or extension configuration, that says the file was
-migrated from one lifecycle version to another — by hand or by this skill. It stays, and the new
-record goes after it. One thing in it changes: a mention of the retired shape (§Rules for every
-step). Such a record is no id from the set, so no step renames it, and left alone it fails a gate
-on that shape in a file this run reports as migrated. A migration record is a comment, not a
-decided value.
+a line of the leading comment block of a recipe or extension configuration, that says the file or
+its ids were migrated to a lifecycle version — by hand or by this skill, and whether or not it names
+the version migrated from: a recipe line ending "ids migrated by hand to 0.3.0 on 2026-11-05" is
+one. A record without a `from` version counts here and gives the origin rule of §0.3.0 → 0.4.0
+nothing to read. The record stays where it is, and the new record goes where §Provenance puts it,
+which is after it. One thing in it changes: a mention of the retired shape (§Rules for every step).
+Such a record is no id from the set, so no step renames it, and left alone it fails a gate on that
+shape in a file this run reports as migrated. A migration record is a comment, not a decided value.
 
 - **Where it applies.** In every file this run changes, after the file's last step and whichever
   steps it crossed: also a file whose steps change no content, such as a `requirements.md` going
   from 0.3.0 to 0.4.0. A file that is current is not changed, and so not here either.
-- **Paired with the new shape** — "renamed X to `RR-<n>`", "from X to `RR-<n>`", "X → `RR-<n>`",
-  with X a mention of the retired shape: remove X and the word or sign that only links the two, so
-  that the phrase names the new shape alone. A record's "recipe requirement ids renamed" followed
-  by the pair becomes "recipe requirement ids renamed to RR-<n>".
+- **Paired with the new shape.** With X a mention of the retired shape, every pair is replaced by
+  the two words "to `RR-<n>`", and the words around the pair stay:
+
+  | The record says | It becomes |
+  |---|---|
+  | "X to `RR-<n>`", as in "ids renamed X to `RR-<n>`" | "to `RR-<n>`": "ids renamed to `RR-<n>`" |
+  | "from X to `RR-<n>`" | "to `RR-<n>`" — the "from" goes with X |
+  | "X → `RR-<n>`", or another sign or word in place of the arrow | "to `RR-<n>`" |
+
+  The backticks stand for this file's markup only; the record keeps its own spelling of the new
+  shape.
 - **Named alone**: replace the mention with the words `the retired single-R id shape`.
 - **Nothing else in the record changes**: its dates, versions, issue references and other sentences
   stay, and its lines keep their breaks. A line the rewording made longer than 100 columns is

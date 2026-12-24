@@ -92,24 +92,25 @@ list each with its state and ask; never pick one.
 
 **Boundary sentence**: "Brings existing Goose recipe lifecycle artifacts — requirements, plan, recipe and its extension configurations — from the lifecycle version they were written under to the current format, by applying the recorded per-version transforms, marking each file as migrated rather than regenerated, and validating the recipe with Goose's own parser. Changes no decided value; use recipe-plan or recipe-implement to regenerate."
 
-**Refusals**: Goose not on `PATH` → stop. `skills/VERSION.md` unreadable, or below the target of
-the last recorded transform → stop; the plugin and its references disagree. Several slugs and no
-choice → list each with the lifecycle version of its artifacts and ask; never pick. A named slug
-that is no directory under `project/recipes/` → stop the run before anything else is read, name
-it; never skip it and migrate the rest. A missing or unreadable lifecycle version → stop that slug,
-name the file. A `requirements.md` without its review process version header → stop that slug,
-name the file. An artifact above the installed version → stop that slug; there is no downgrade. A
-recipe the parser already rejects before the migration → stop that slug. A `requirements.md` that
-fails `validate` before the migration on a version field, a row id or the `Teach-back` header, for
-a reason no pending step repairs → stop that slug, name the file and the item; a fail on another
-item is reported as pre-existing and does not stop. A recipe or extension path in the plan that is
-absolute, has a `..` segment, holds a character other than letters, digits, `.`, `_`, `-` and `/`,
-or leaves the repository → stop that slug, before any file is read at that path. A row id in
-`requirements.md` that has neither the old nor the new recipe-requirement shape, or no
-`requirements.md` to build the id set from → stop that slug. A temporary directory that lies
-inside the working repository → stop. Every stop of one slug happens before the first write and
-leaves the other slugs of the run to proceed; only a rejection by the parser or `validate` after
-the write restores every file of the run. An author's "I don't know" for an asked field is the
+**Refusals**: Goose not on `PATH` → stop. `skills/VERSION.md` unreadable, or below the target of the
+last recorded transform → stop; the plugin and its references disagree. Several slugs and no choice
+→ list each with the lifecycle version of its artifacts and ask; never pick. A named slug that is no
+directory under `project/recipes/` → stop the run before anything else is read, name it; never skip
+it and migrate the rest. A missing or unreadable lifecycle version → stop that slug, name the file.
+A `requirements.md` without its review process version header → stop that slug, name the file. An
+artifact above the installed version → stop that slug; there is no downgrade. A recipe the parser
+already rejects before the migration → stop that slug. A `requirements.md` that fails `validate`
+before the migration on a version field, a row id or the `Teach-back` header, for a reason no
+pending step repairs → stop that slug, name the file and the item; a fail on another item is
+reported as pre-existing and does not stop. A recipe or extension path in the plan that is absolute,
+has a `..` segment, holds a character other than letters, digits, `.`, `_`, `-` and `/`, or leaves
+the repository → stop that slug, before any file is read at that path. A row id in `requirements.md`
+that has neither the old nor the new recipe-requirement shape, or no `requirements.md` to build the
+id set from → stop that slug. A derived field whose source is missing or unreadable, such as the
+origin lifecycle version of a plan or recipe → stop that slug, name the file. A temporary directory
+that lies inside the working repository → stop. Every stop of one slug happens before the first
+write and leaves the other slugs of the run to proceed; only a rejection by the parser or `validate`
+after the write restores every file of the run. An author's "I don't know" for an asked field is the
 answer `none`, not a refusal.
 
 ## `recipe-audit`

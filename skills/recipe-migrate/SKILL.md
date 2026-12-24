@@ -92,8 +92,10 @@ field — never a guess from the file's shape or date. An artifact above the ins
 stop too: there is no downgrade.
 
 **A stop for a slug ends that slug alone.** It happens before the first write: nothing of the slug
-is written, the reply names the file and the reason, and the other slugs of the run go on. Only a
-rejection after the write, in step 6, undoes the whole run.
+is written, the reply names the file and the reason, and the other slugs of the run go on. The
+first reason found, in the order of this section and of step 2, ends the checking of that slug; the
+reply says that its later checks were not made. Only a rejection after the write, in step 6, undoes
+the whole run.
 
 ## Procedure
 
@@ -111,15 +113,17 @@ rejection after the write, in step 6, undoes the whole run.
      If Goose rejects it already, stop that slug and report the output — a migration cannot be
      shown not to have broken a recipe that was broken before.
    - Run `recipe-requirements-elicit` operation `validate` on `requirements.md`. Step 6 holds this
-     migration to three of its items: "Both version fields are present", the row-id item, and the
-     two items on the `Teach-back` header. A fail on one of them now is sorted by whether a pending
-     step repairs it. The row-id item of a file below 0.3.0 and a `Teach-back` item of a file below
-     0.2.0 are what those steps exist to repair: go on. Any other fail on the three is pre-existing
-     and no step of this run repairs it: stop that slug, naming the file and the item — after the
-     write it could not be told from a defect of the migration. A fail on any other item does not
-     stop the slug; carry it into the report as pre-existing. When `validate` cannot run — its
-     precondition stops — go on: precondition 4 covered the version headers, and step 6 reports
-     "validate not run".
+     migration to three of its items: "Both version fields are present" — the two headers of
+     precondition 4 — the row-id item, and the two items on the `Teach-back` header. A fail on one
+     of them now is sorted by whether a pending step repairs it. The row-id item of a file below
+     0.3.0 and a `Teach-back` item of a file below 0.2.0 are what those steps exist to repair: go
+     on. Any other fail on the three is pre-existing and no step of this run repairs it: stop that
+     slug, naming the file and the item — after the write it could not be told from a defect of the
+     migration. A fail on any other item does not stop the slug; carry it into the report as
+     pre-existing. `validate` **cannot run** when that skill stops at its own precondition, its
+     delegation target `nolte-shared:requirements-elicit` not being available, and so replies with
+     that stop instead of a pass or fail per item. Then go on: precondition 4 covered the version
+     headers, and step 6 reports "validate not run".
 
    Then read `references/transforms.md`. For each artifact, apply in order every step from the one
    whose range contains its version up to the target, then its rule for earlier migration records.
@@ -136,7 +140,9 @@ rejection after the write, in step 6, undoes the whole run.
    answer `none`, not a reason to fill the field from another date in the file.
 4. **Confirm.** Add the provenance record to every changed file as `references/transforms.md`
    §Provenance describes. Then show every diff, for every slug, in one message, together with the
-   tier line from §Phase discipline, and ask one question: write all of them, or none. Each diff
+   tier line — "Tier 2, recorded down from Tier 3: the transforms were settled when they were
+   recorded; verification is the parser and `validate`." — and ask one question: write all of
+   them, or none. Each diff
    is `before/<path>` against `after/<path>`, and it shows a reworded earlier migration record like
    any other change. On "none", write nothing and stop.
 5. **Write** every file exactly as shown: copy each `after/<path>` to its path. Do not compose it
@@ -159,7 +165,7 @@ rejection after the write, in step 6, undoes the whole run.
    restore as above. One exception: the `Teach-back` fail of a `confirmed` artifact whose author
    answered `none` in step 3 was announced in step 4 and approved; it is reported, and nothing is
    restored. Any other fail is reported, not fixed, and marked pre-existing when step 2 saw it.
-   When `validate` cannot run — its precondition stops — say "validate not run" and why.
+   When `validate` cannot run, as step 2 defines it, say "validate not run" and quote its reply.
 7. **Report** per slug: each file with its version before and after, the transforms applied, the
    asked fields with their answers and sources, each earlier migration record reworded with its
    file and line, every line left holding an id of the retired shape, the parser's verdict, the

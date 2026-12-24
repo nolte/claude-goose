@@ -761,6 +761,42 @@ measured again.
   migrated artifact; a slug whose files record different versions; a plan naming an extension
   configuration in its own file.
 
+### `recipe-migrate` at lifecycle 0.5.0: the pre-write stop and the earlier record (2026-12-24)
+
+The first run as an installed skill (#32, on fixtures at `eef1a4b`) found six weaknesses; lifecycle 0.5.0
+answers them. The two runs below show the changed behaviour for the first two. **The skill was not
+invoked as an installed skill**: a nested headless session was refused by the session's permission mode.
+One model context that had not written the text followed `SKILL.md` and `references/transforms.md` at
+`57dfae7` on fixture copies outside the repository; the author's answer ("write all of them") was
+scripted. It composed with a script it wrote from the text and used for both runs, and it performed
+`validate` by reading the checklist of `recipe-requirements-elicit`, not by invoking that skill. The
+clarifications its report led to (the pairing rule, the position of the new record, what counts as an
+earlier record in a recipe, the tier line, when `validate` cannot run) were made afterwards and are not
+exercised. Goose **1.45.0**.
+
+- **Run A, `all` over two slugs** — `baseline-drift-check` from `git archive 49b02ca` (all files at
+  0.3.0) and a copy of it, `drift-noheader`, whose `requirements.md` lacks the `Review process version`
+  header. **Measured**: `drift-noheader` reported `stopped` at precondition 4, naming the file and the
+  field; `git status --short` lists no file of that slug. `baseline-drift-check` reported `migrated`,
+  three files 0.3.0 → 0.4.0, derived origin `0.1.0`; `goose run --recipe … --explain` exits 0 before and
+  after with no `Error:` line; `validate` passes all eleven items before and after. Before lifecycle 0.5.0
+  the same input reached `validate` after the writes and restored both slugs.
+- **Run B, the `49b02ca` artifacts alone.** **Measured**: `scripts/check-recipe-requirement-ids.sh` over
+  the three files exits 1 before the run, on `requirements.md:19` (the hand-written record of #10), and
+  exits 0 after it; that line now reads "renamed to RR-<n>." and the new record ends "earlier migration
+  record reworded to name only RR-<n>". `--explain` exits 0 before and after. `git diff` is byte-identical
+  to Run A's for the shared slug, which shows equal input through one script, not reproducibility across
+  executors.
+- **Both runs**: the run directory came from `mktemp -d`, lay outside the fixture, held `before/` copies
+  equal to the repository files (`cmp`), and was gone afterwards (`ls` exits 2). The wording of every
+  record was determined by the text; no field was asked.
+- **Not run**: the skill as an installed skill at 0.5.0; the `validate` pre-check of step 2 stopping a
+  slug (the header-less slug stopped one stage earlier, at precondition 4); a rejection after the write
+  and its restore; the `none` answer at the confirmation; an asked field; a plan without a recipe;
+  extension configurations in their own file; mixed-version slugs; a slug below 0.3.0; row ids of a stop
+  shape; an artifact above the installed version; several named slugs and an unknown slug name; and
+  whether `recipe-plan` and `recipe-implement` accept the migrated artifacts.
+
 ### Not run, and why
 
 | Scenario | Skill | Blocked by |
