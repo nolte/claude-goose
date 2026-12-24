@@ -117,10 +117,13 @@ cannot be run before pushing, which is precisely what the gate exists to prevent
 and `recipe-parse` — need Vale and Goose and are pinned to the `manual` stage, so they run in the
 tooled CI job; a hook with no `stages:` key runs in *every* stage and will silently duplicate work.
 
-Ten check classes: format, YAML parse + lint, Markdown lint, prose, recipe schema, recipe parse
+Eleven check classes: format, YAML parse + lint, Markdown lint, prose, recipe schema, recipe parse
 (`goose run --explain`, the host's real parser at no LLM cost), internal links, recipe requirement
 ids (refuses the old `R-<n>` shape of a recipe requirement in lifecycle templates, references and
-artifacts; a legitimate mention carries `recipe-requirement-ids: allow` on its line), portability
+artifacts; a legitimate mention carries `recipe-requirement-ids: allow` on its line), binding render
+(re-renders every host binding from `constraints.md`, the invocation contract and its template and
+compares, so a hand-edit to a generated `run.sh` fails; the repair is to run
+`tools/render-bindings.sh`, never to edit the binding), portability
 (no repository name, absolute path or `specs/` reference in the reusable trees), and manifest
 integrity (recomputes SHA256 over the 20 files the `specify` CLI vendored, so a hand-edit to any of
 them fails the gate rather than being noticed later). Two contexts are declared as required on
