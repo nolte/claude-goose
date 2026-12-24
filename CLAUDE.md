@@ -116,8 +116,11 @@ cannot be run before pushing, which is precisely what the gate exists to prevent
 and `recipe-parse` — need Vale and Goose and are pinned to the `manual` stage, so they run in the
 tooled CI job; a hook with no `stages:` key runs in *every* stage and will silently duplicate work.
 
-Eight check classes: format, YAML parse + lint, Markdown lint, prose, recipe schema, recipe parse
-(`goose run --explain`, the host's real parser at no LLM cost), internal links, and manifest
+Ten check classes: format, YAML parse + lint, Markdown lint, prose, recipe schema, recipe parse
+(`goose run --explain`, the host's real parser at no LLM cost), internal links, recipe requirement
+ids (refuses the old `R-<n>` shape of a recipe requirement in lifecycle templates, references and
+artifacts; a legitimate mention carries `recipe-requirement-ids: allow` on its line), portability
+(no repository name, absolute path or `specs/` reference in the reusable trees), and manifest
 integrity (recomputes SHA256 over the 20 files the `specify` CLI vendored, so a hand-edit to any of
 them fails the gate rather than being noticed later). Two contexts are declared as required on
 `develop`: `shared / Static CI Tests` and `Tooled Checks`.
