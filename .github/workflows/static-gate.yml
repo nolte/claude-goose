@@ -64,16 +64,17 @@ jobs:
       - name: Install vale
         uses: nolte/gh-plumbing/actions/setup-vale@e8f19ca0dcab1b259c645cc18895efe5c2f51495  # v3.0.0
 
+      # Installed by the repository's own script rather than by the upstream
+      # installer. That installer fetches the moving `stable` release unless
+      # GOOSE_VERSION is set -- whatever tag the installer itself came from --
+      # and verifies nothing. The script reads the version and the SHA-256 of
+      # its release asset from `.goose-version` and refuses to unpack an asset
+      # that does not match, so the recipe parse class runs the documented
+      # host version or does not run.
       - name: Install goose
         id: goose
         run: |
-          set -euo pipefail
-          curl -fsSL https://github.com/aaif-goose/goose/releases/download/v1.45.0/download_cli.sh \
-            -o /tmp/install-goose.sh || {
-              echo "::error::goose installer could not be fetched"
-              exit 1
-            }
-          CONFIGURE=false bash /tmp/install-goose.sh
+          ./scripts/setup-goose.sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       # Named explicitly rather than by stage. A hook with no `stages:` key runs
