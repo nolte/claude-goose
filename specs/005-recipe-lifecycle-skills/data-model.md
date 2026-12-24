@@ -29,8 +29,12 @@ skills/
 │   ├── SKILL.md                     # NEW
 │   └── references/
 │       └── traceability-comments.md # the comment convention (research R10)
-└── recipe-audit/
-    └── SKILL.md                     # NEW — invokes the binding, nothing else
+├── recipe-audit/
+│   └── SKILL.md                     # NEW — invokes the binding, nothing else
+└── recipe-migrate/                  # since lifecycle 0.4.0
+    ├── SKILL.md                     # carries existing artifacts across a format break
+    └── references/
+        └── transforms.md            # the per-version transforms and the migration record
 project/recipes/<slug>/              # per lifecycle run, in the consuming repository
 ├── requirements.md                  # recipe requirement artifact
 ├── plan.md                          # recipe plan
@@ -82,20 +86,22 @@ from it.
 |---|---|---|
 | Header | `slug`, `baseline_revision` (a concrete id, never `latest`), `lifecycle_version`, `review_process_version`, date; from lifecycle 0.2.0 also `Teach-back` (the confirmation date, or `none`) | Resolved once here (research `R9`, `R14`) |
 | Generic artifact | Path of `project/requirements/<slug>.md` | Written by `requirements-elicit` |
-| Recipe profile | Purpose; inputs (name, required or optional, carries a default, imports a file); host capabilities needed; execution mode (`interactive`, `headless`, `both`); output shape; prohibited behaviour | The recipe question set |
+| Recipe profile | Purpose; inputs (name, required or optional, carries a default, imports a file, the generic requirement ids it serves); host capabilities needed; execution mode (`interactive`, `headless`, `both`); output shape; prohibited behaviour | The recipe question set |
 | Baseline check | For each captured input or property: the criterion it would violate by construction, if any; every declared gap of the pinned revision that applies | `ruleset.md` and `coverage.md` of the pinned revision |
 | Open points | Everything the author could not answer | Never a guessed value (spec `FR-017`) |
 
 **Validation**: the generic artifact exists at the named path; `baseline_revision` names an
-existing directory under `baselines/goose/`; every input has all four attributes; from lifecycle
+existing directory under `baselines/goose/`; every input row carries required, default,
+imports-a-file and serves; from lifecycle
 0.3.0 every input and capability row id is a recipe requirement `RR-<n>`, distinct from baseline
 criteria `R-0nn` and generic requirements `R<n>` (an artifact below 0.3.0 needs migrating before
 `recipe-plan` accepts it); the baseline check section is present even when empty ("none" is a claim,
 silence is not).
 
-**State**: `draft` while open points exist and the author has not confirmed; `confirmed` once the
-author has confirmed the recipe profile in a teach-back, which from lifecycle 0.2.0 the `Teach-back`
-header records by date (an artifact written under 0.1.0 has no such header and is not required to).
+**State**: `draft` while an open point remains or the author has not confirmed; `confirmed` once no
+open point remains and the author has confirmed the recipe profile in a teach-back, which from
+lifecycle 0.2.0 the `Teach-back` header records by date (an artifact written under 0.1.0 has no such
+header and is not required to).
 Only a `confirmed` artifact is a valid
 input to `recipe-plan`; a `draft` one makes `recipe-plan` stop and name the open points.
 
@@ -105,10 +111,10 @@ input to `recipe-plan`; a `draft` one makes `recipe-plan` stop and name the open
 
 | Section | Content |
 |---|---|
-| Header | `slug`, `baseline_revision` and `review_process_version` carried from the requirement artifact; `lifecycle_version` of the recipe-plan that wrote it or the recipe-migrate that last migrated it; since 0.4.0 `origin_lifecycle_version`, the requirement artifact's `lifecycle_version`; the recipe's target path |
+| Header | `slug`, `baseline_revision` and `review_process_version` carried from the requirement artifact; `lifecycle_version` of the recipe-plan that wrote it or the recipe-migrate that last migrated it; since 0.4.0 `origin_lifecycle_version`, the requirement artifact's `lifecycle_version`; the recipe's target path, the state and the date, all three decided by recipe-plan |
 | Elements | One row per planned recipe element: `id` (`P-<n>`), the recipe field or entry it becomes, the requirement ids it serves, its decided value or shape |
 | Coverage | Every requirement id from the requirement artifact with the element ids that serve it; a requirement with none, or an element with none, is a defect (spec `FR-018`) |
-| Criteria | Every criterion of the pinned revision that applies to the planned recipe, each marked `by construction` with the element that satisfies it, or `risk` with the reason (spec `FR-019`) |
+| Criteria | Every criterion of the pinned revision's `ruleset.md`, exactly once, each marked `by construction` with the element that satisfies it (or with the reason "no element of that kind is planned" when its `applies_to` matches no planned element), or `risk` with the reason; every declared gap of `coverage.md` the planned recipe triggers, as `risk` with the gap id (spec `FR-019`) |
 | Conflicts | Requirements that cannot be realised within the documented rules, each with the rule it collides with, returned to the author (spec `FR-020`) |
 
 **Validation**: coverage is total in both directions; every criterion in the pinned `ruleset.md`
@@ -126,7 +132,7 @@ the plan names.
 | Attribute | Rule |
 |---|---|
 | Elements | Only what the plan lists; an element without a `P-<n>` comment is a defect (spec `FR-021`) |
-| Traceability | A YAML comment on each top-level element, parameter and extension entry: `# P-<n> ← RR-<m>` (research `R10`) |
+| Traceability | A YAML comment on each top-level element, parameter and extension entry: `# P-<n> ← <ids>`, the ids being exactly the element's Serves column in the plan, in that order: recipe requirements `RR-<m>`, generic requirements `R<n>`, or both; never a baseline criterion `R-0nn` (research `R10`) |
 | Host validation | `goose run --recipe <file> --explain` accepts it before it is reported done (spec `FR-022`) |
 | Provenance | A leading comment block naming `slug`, `baseline_revision`, `lifecycle_version` (of the recipe-implement that wrote it, or the recipe-migrate that last migrated it), since 0.4.0 `origin_lifecycle_version` (carried from the plan) and `review_process_version` (spec `FR-024`) |
 

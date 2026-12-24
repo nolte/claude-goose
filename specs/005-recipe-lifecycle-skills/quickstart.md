@@ -100,7 +100,8 @@ With a confirmed `project/recipes/baseline-drift-check/requirements.md`:
 
 **Pass**: `plan.md` is `ready`, its coverage table lists every `RR-<n>` and every `P-<n>`, and its
 criteria table lists every criterion of the pinned `ruleset.md` exactly once. The recipe at the
-plan's path carries the provenance block and a `P-<n> ← RR-<m>` comment on every element; and
+plan's path carries the provenance block and a `# P-<n> ← <ids>` comment on every element, the ids
+being that element's Serves column in the plan (`RR-<m>`, generic `R<n>`, or both); and
 
 ```sh
 goose run --recipe <recipe path> --explain
@@ -114,9 +115,11 @@ prints no line beginning `Error:`.
 /nolte-goose:recipe-audit --subject_path <recipe dir> --baseline_revision <pinned id> --output_path project/recipes/baseline-drift-check/review-report.md
 ```
 
-**Pass**: zero findings with outcome `deviation`. Findings with `undecided` for `GAP-EXT-SEMANTICS`
-and `judgment call` for `R-007` are expected: the recipe declares a code-executing extension, and
-the baseline says so rather than deciding. Record the run in `RESULTS.md` with the digest and the
+**Pass**: zero findings with outcome `deviation`. One finding with `undecided` for
+`GAP-EXT-SEMANTICS` is expected: the recipe declares an extension, and the baseline says so rather
+than deciding. No `judgment call` for `R-007` is expected: the declared extension is `builtin`,
+outside that criterion's decision procedure (`inline_python`, `stdio`). Record the run in
+`RESULTS.md` with the digest and the
 comparison against a Goose-binding run over the same subject (`FR-014`, `FR-026`).
 
 ## Scenario 6 — The gate is green and the guard covers `skills/` (FR-027)
@@ -136,7 +139,8 @@ git -C /home/nolte/repos/github/claude-shared checkout v0.1.11
 python3 /home/nolte/repos/github/claude-shared/scripts/validate_skills.py skills/
 ```
 
-**Pass**: no line prefixed `Critical`, and none of the four skill names appears in any `skills/`
+**Pass**: no line prefixed `Critical`, and none of the five skill names (the four phase skills and
+`recipe-migrate`) appears in any `skills/`
 listing of that checkout or its `plugins/*/skills/` (spec `FR-008`). Record the validator version
 the script prints with `--version`, and the claude-shared tag, in `skills/README.md`. This step is manual until
 claude-shared exposes the validator as a pre-commit hook; `OMISSIONS.md` says so.

@@ -64,7 +64,7 @@ it decides whether the recipe must carry a prompt.
 
 | Requirement | Criterion or gap | Consequence |
 |---|---|---|
-| RR-<n> | <R-xxx from ruleset.md, or GAP-xxx from coverage.md> | violates by construction / cannot be decided by the audit |
+| RR-<n> | <R-xxx from ruleset.md, or GAP-xxx from coverage.md> | violates by construction / cannot be decided by the audit / by construction |
 
 "none" when empty. The section is never omitted.
 
@@ -140,3 +140,24 @@ parameters:
 
 The leading block is the provenance spec `FR-024` requires. A comment names exactly one plan
 element; a plan element may be named by several recipe lines when it spans them.
+
+## Migration record
+
+A file `recipe-migrate` changed records the migration once, covering every step it crossed. In
+`requirements.md` and `plan.md` the record is a new last paragraph in the first HTML comment after
+the header lines, or a new HTML comment directly after them when there is none:
+
+```text
+Migrated by recipe-migrate from lifecycle <from> to <to> on <date>: <one clause per step>.
+```
+
+followed, for each field the author supplied, by the value, that the author gave it during the
+migration, and the basis the author named. In the recipe and in each extension configuration it is
+one comment line directly after the last line of the leading comment block, before the first blank
+line:
+
+```yaml
+# Migrated by recipe-migrate from lifecycle <from> to <to> on <date>.
+```
+
+An earlier migration record, by hand or by the skill, is kept as it is; the new one goes after it.
