@@ -663,7 +663,8 @@ Each failure was in the pipeline rather than in the code it checks, and each was
    stayed unverified until 2026-12-24, and reading its log then showed a second defect: fetched from
    the `v1.45.0` tag, `download_cli.sh` still printed `Downloading stable release` and installed the
    moving `stable` asset, because it only honours a version passed as `GOOSE_VERSION`. The recipe
-   parse class had therefore been running a newer Goose than the documented 1.45.0. The job now runs
+   parse class had therefore been running whatever `stable` pointed at, not the documented 1.45.0; the
+   log names no version, and the two assets' digests differ. The job now runs
    `scripts/setup-goose.sh`, which downloads the asset named in `.goose-version` from the version's
    own tag and checks it against the committed SHA-256 before unpacking.
 2. **A pre-commit hook with no `stages:` key runs in every stage.** `--hook-stage manual` therefore

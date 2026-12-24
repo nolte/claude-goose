@@ -55,13 +55,13 @@ printf '%s  %s\n' "$sha" "$asset" >"$work/SHA256SUMS"
   die "digest mismatch for $asset; expected $sha. Nothing was unpacked."
 
 mkdir "$work/unpacked"
-tar -xjf "$work/$asset" -C "$work/unpacked"
+tar -xjf "$work/$asset" -C "$work/unpacked" || die "could not unpack $asset"
 [ -f "$work/unpacked/goose" ] || die "the archive holds no goose binary"
 
 mkdir -p "$BIN_DIR"
 install -m 0755 "$work/unpacked/goose" "$BIN_DIR/goose"
 
-reported=$("$BIN_DIR/goose" --version)
+reported=$("$BIN_DIR/goose" --version) || die "the installed binary does not run"
 case "$reported" in
 *"$version"*) ;;
 *) die "installed binary reports '$reported', not $version" ;;
