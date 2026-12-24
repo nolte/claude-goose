@@ -627,7 +627,10 @@ Each failure was in the pipeline rather than in the code it checks, and each was
 
 1. **`errata-ai/vale-action` cannot be used to place a binary.** It lints as its primary function and
    exited 2 before the style package was synced; `fail_on_error: false` did not prevent it. Vale is
-   now installed by downloading the pinned release.
+   now installed by downloading the pinned release. That download ran unverified until issue #18:
+   it now goes through `nolte/gh-plumbing/actions/setup-vale`, which checks the asset against the
+   SHA-256 committed in `.vale-version` before unpacking it. The Goose installer in the same job is
+   still fetched and run without a checksum.
 2. **A pre-commit hook with no `stages:` key runs in every stage.** `--hook-stage manual` therefore
    re-ran the six classes the shared job already covered and failed the tooled job for their
    findings. The two tool-dependent hooks are now named explicitly.
