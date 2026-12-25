@@ -37,15 +37,15 @@ step's target version.
 - **The retired shape**, wherever this file says so, is that of a recipe requirement id before
   0.3.0, spelled as an id or as a placeholder for one: the letter `R` alone, with no letter or
   digit before it, then a hyphen, then either
-  - a number of one or two digits without a leading zero, and no digit after it: `R-1`, `R-12`; <!-- recipe-requirement-ids: allow -->
+  - a number from 1 to 99 written without a leading zero, and no digit after it: `R-1`, `R-12`; <!-- recipe-requirement-ids: allow -->
   - or one letter standing for the number — bare with no letter or digit after it, in double
     braces with or without spaces inside them, or in angle brackets:
     `R-n`, `R-{{n}}`, `R-{{ n }}`, `R-<n>`. <!-- recipe-requirement-ids: allow -->
 
-  `RR-1`, `FR-1`, `R-004`, `R-<nnn>`, `R-xxx` and `R1` are not of that shape, and a number of three
-  digits is not judged: nothing tells it from a baseline criterion. This is the class a gate on old
-  recipe requirement ids refuses. It is defined here so that it can be followed in a repository
-  that runs no such gate.
+  `RR-1`, `FR-1`, `R-004`, `R-<nnn>`, `R-xxx` and `R1` are not of that shape, and `R-0`, a number
+  with a leading zero and a number of three digits are not judged: nothing tells them from a
+  baseline criterion. This is the class a gate on old recipe requirement ids refuses. It is defined
+  here so that it can be followed in a repository that runs no such gate.
 
 ## 0.1.0 → 0.2.0
 
@@ -79,11 +79,12 @@ Recipe requirement ids `R-<n>` become `RR-<n>`. <!-- recipe-requirement-ids: all
 
 Built once per slug, from `requirements.md`: every id in the Id column of the Inputs and the Host
 capabilities tables. Each must have the old shape or already the new one, `RR-<n>`. The old shape
-is `R-<n>` with `<n>` a number of one or two digits without a leading zero: `R-1`, `R-12`. <!-- recipe-requirement-ids: allow -->
+is `R-<n>` with `<n>` a number from 1 to 99 written without a leading zero: `R-1`, `R-12`. <!-- recipe-requirement-ids: allow -->
 That is the number the retired shape has (§Rules for every step). A row id of any other shape —
-`R-004`, `R-100`, `R4` — is a stop for the slug: it cannot be told apart from a baseline criterion
-or a generic requirement, and the author has to say what it is. A number of three digits is such a
-shape whatever its first digit. Without a `requirements.md` the set cannot be built; stop the slug.
+`R-0`, `R-01`, `R-004`, `R-100`, `R4` — is a stop for the slug: it cannot be told apart from a
+baseline criterion or a generic requirement, and the author has to say what it is. A number of
+three digits is such a shape whatever its first digit. Without a `requirements.md` the set cannot
+be built; stop the slug.
 
 The set holds old-shape ids. A row whose id is already in the new shape — a `requirements.md`
 migrated before its plan or recipe — contributes the old form of that id, so that the files of the

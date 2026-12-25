@@ -190,6 +190,16 @@ none
 |---|---|---|---|---|
 | Gotcha promised a step 4 announcement that step 4 did not make | specialist result (P1) | fixed directly | `SKILL.md:210-211` and `:175-176` at `bb74904` against step 4 at `:150-155` | none |
 | A row already `RR-<n>` with a three-digit number: the set's back-derived old form is no old-shape id under the narrowed set, and the text does not say what follows | specialist result (P2) | filed after the green gate — fails (b), needs an owner decision | by reading `transforms.md` §The id set, second paragraph; not run on a file | to be filed |
+| Step 6 exception named the `Teach-back` item; the fail is on `State` | diff review @ 26353f9 | fixed directly | `skills/recipe-requirements-elicit/SKILL.md:124-128` against `SKILL.md:180` at `26353f9` | none |
+| "a later run stops" where the pre-check only runs below the target | diff review @ 26353f9 | fixed directly | `SKILL.md:124`, `safeguards.md:8-10` against `SKILL.md:158-159`, `:181-182`, `:190` at `26353f9` | none |
+| "Step 4 says all of this" overstated | diff review @ 26353f9 | fixed directly | `safeguards.md:44-45` against `SKILL.md:156-160` at `26353f9` | none |
+| Zero left undecided by "one or two digits without a leading zero" | diff review @ 26353f9 | fixed directly | `transforms.md:40`, `:82` against `scripts/check-recipe-requirement-ids.sh:37` | none |
+| Operation for settling `State` not named | diff review @ 26353f9 | fixed directly | `skills/recipe-requirements-elicit/SKILL.md:98-100`, `:130` | none |
+| RESULTS: fixture held only the three lifecycle files | diff review @ 26353f9 | fixed directly | `git ls-tree -r --name-only '49b02ca^'` lists `project/requirements/baseline-drift-check.md`; extracted with `git archive '49b02ca^' project/recipes recipes` | none |
+| RESULTS: where the gate ran for the unwritten reading | diff review @ 26353f9 | fixed directly | executor report: run from `after-readingB/` in the run directory | none |
+| `RESULTS.md` "Not released … stays at 0.1.0" | specialist result (P4) | filed after the green gate — fails (b), pre-existing, release-condition wording is the owner's | `RESULTS.md:890` at `26353f9` against `skills/VERSION.md:3` | to be filed |
+| `SKILL.md` "Two ids look alike" spells the old shape outside the hook's scope | specialist result (P3) | filed after the green gate — fails (b), hook scope decision | `./scripts/check-recipe-requirement-ids.sh skills/recipe-migrate/SKILL.md` exits 1, also at `bb74904` | to be filed |
+| Whether a retracted attempt is an earlier record; whether a record in requirements.md counts for the plan's origin rule | P3 measurement | filed after the green gate — fails (b) | executor counter-check `after-not-a-record/` | to be filed |
 
 ## Dispatch log
 

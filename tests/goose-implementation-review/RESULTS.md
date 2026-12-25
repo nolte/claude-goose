@@ -826,8 +826,9 @@ answers were scripted (`Teach-back` answered `2026-09-24, confirmed by the autho
 composed with a script it wrote from the text, and it performed `validate` by reading the checklist of
 `recipe-requirements-elicit`, not by invoking that skill. Goose **1.45.0**.
 
-The fixture for both runs: `baseline-drift-check` from `git archive 49b02ca^` (all three files at 0.1.0),
-with one paragraph added to the first HTML comment of `requirements.md`:
+The fixture for both runs: the three lifecycle files of `baseline-drift-check` from `git archive 49b02ca^`
+(all at 0.1.0; `project/requirements/baseline-drift-check.md` exists at that commit and was not extracted,
+unlike Run C), with one paragraph added to the first HTML comment of `requirements.md`:
 
 ```text
 One capability id was migrated by hand towards lifecycle 0.3.0 on 2026-11-05 and then put back:
@@ -842,10 +843,12 @@ id renamed R-5 to RR-5, and in the notes from R-4 to RR-4.
   the record exempt, then the pairing rule — which gave `id renamed to RR-5, and in the notes to RR-4.` with
   the clause; that variant was not written to the fixture. `goose run --recipe … --explain` exits 0 before
   and after, no `Error:` line. `validate` by checklist: before, the row-id item fails (repairable below
-  0.3.0) and "The generic artifact named in the header exists" fails, because the fixture holds no
-  `project/requirements/` file (pre-existing, not a stop item); after, only the latter.
-  `scripts/check-recipe-requirement-ids.sh` over the three files exits 1 with 28 `FAIL` lines before and
-  exits 0 after — for both readings, so the gate does not tell the self-rename from the rewording.
+  0.3.0) and "The generic artifact named in the header exists" fails, because that file was not extracted
+  into the fixture — which is why Run C, from the same source, passed the item (pre-existing, not a stop
+  item); after, only the latter. `scripts/check-recipe-requirement-ids.sh` over the three files exits 1
+  with 28 `FAIL` lines before and exits 0 after: for the reading written to the fixture it ran on the
+  fixture, for the other reading on that reading's composed files in the run directory. So the gate does not
+  tell the self-rename from the rewording.
 - **Run E, on the text at `3a7d3ab`** — lifecycle 0.6.0; the same executor context, the fixture reset to
   0.1.0, its script changed only where the text changed. **Measured**: the record reads `id renamed to RR-5,
   and in the notes to RR-4.`; the new record ends its clauses with `earlier record reworded`; the report
@@ -867,6 +870,10 @@ id renamed R-5 to RR-5, and in the notes from R-4 to RR-4.
   not exercised); an earlier record in `plan.md` or in a recipe's leading comment block that names a member
   of the id set; a row already in the new shape with a three-digit number; the restore and failed-write
   paths.
+- **After the runs**: a read-only review of the diff led to clarifications of the text that Run E does not
+  exercise: the item named in the step 6 exception (`State`, not `Teach-back`), the wording of when the
+  later stop comes (the next run that has to migrate the file), the operation named for settling `State`
+  (`elicit`), and the bounds of the old shape's number (1 to 99, no leading zero).
 
 ### Not run, and why
 
