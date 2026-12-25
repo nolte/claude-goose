@@ -843,9 +843,9 @@ id renamed R-5 to RR-5, and in the notes from R-4 to RR-4.
   the record exempt, then the pairing rule — which gave `id renamed to RR-5, and in the notes to RR-4.` with
   the clause; that variant was not written to the fixture. `goose run --recipe … --explain` exits 0 before
   and after, no `Error:` line. `validate` by checklist: before, the row-id item fails (repairable below
-  0.3.0) and "The generic artifact named in the header exists" fails, because that file was not extracted
-  into the fixture — which is why Run C, from the same source, passed the item (pre-existing, not a stop
-  item); after, only the latter. `scripts/check-recipe-requirement-ids.sh` over the three files exits 1
+  0.3.0) and "The generic artifact named in the header exists" fails (pre-existing, not a stop item),
+  because that file was not extracted into the fixture; Run C, whose fixture from the same source held
+  it, passed the item; after, only the latter. `scripts/check-recipe-requirement-ids.sh` over the three files exits 1
   with 28 `FAIL` lines before and exits 0 after: for the reading written to the fixture it ran on the
   fixture, for the other reading on that reading's composed files in the run directory. So the gate does not
   tell the self-rename from the rewording.

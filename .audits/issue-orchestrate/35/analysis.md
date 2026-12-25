@@ -197,6 +197,7 @@ none
 | Operation for settling `State` not named | diff review @ 26353f9 | fixed directly | `skills/recipe-requirements-elicit/SKILL.md:98-100`, `:130` | none |
 | RESULTS: fixture held only the three lifecycle files | diff review @ 26353f9 | fixed directly | `git ls-tree -r --name-only '49b02ca^'` lists `project/requirements/baseline-drift-check.md`; extracted with `git archive '49b02ca^' project/recipes recipes` | none |
 | RESULTS: where the gate ran for the unwritten reading | diff review @ 26353f9 | fixed directly | executor report: run from `after-readingB/` in the run directory | none |
+| RESULTS parenthesis attached to Run C instead of this run's fail | diff review @ 46b8db6 | fixed directly | `RESULTS.md:846-848` at `46b8db6` | none |
 | `RESULTS.md` "Not released … stays at 0.1.0" | specialist result (P4) | filed after the green gate — fails (b), pre-existing, release-condition wording is the owner's | `RESULTS.md:890` at `26353f9` against `skills/VERSION.md:3` | to be filed |
 | `SKILL.md` "Two ids look alike" spells the old shape outside the hook's scope | specialist result (P3) | filed after the green gate — fails (b), hook scope decision | `./scripts/check-recipe-requirement-ids.sh skills/recipe-migrate/SKILL.md` exits 1, also at `bb74904` | to be filed |
 | Whether a retracted attempt is an earlier record; whether a record in requirements.md counts for the plan's origin rule | P3 measurement | filed after the green gate — fails (b) | executor counter-check `after-not-a-record/` | to be filed |
