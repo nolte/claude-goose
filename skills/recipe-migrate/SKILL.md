@@ -75,7 +75,8 @@ Respond in the user's language. Every text written into an artifact is English.
    directly under `project/recipes/`. A name that is not is a stop for the whole run, before
    anything else is read, naming it — never a silent skip that migrates the rest. With several
    slugs and no choice, list each with the lifecycle versions its artifacts record, read as
-   preconditions 4 to 6 permit, and ask; do not pick.
+   preconditions 4 to 6 permit, and ask; do not pick. That listing is a read for display only: it
+   takes no copy and decides nothing, and the run directory does not exist yet.
 4. For each chosen slug, `requirements.md` and `plan.md` — whichever exist — each record a readable
    `**Lifecycle version**:` header, and a `requirements.md` below the target, which this run
    migrates, a `**Review process version**:` header as well: `validate` fails a requirement
@@ -102,7 +103,8 @@ rejection in step 6 undoes the whole run.
 
 Preconditions 4 to 6 and steps 1 and 2 are worked slug by slug, one slug finished before the next;
 steps 3 to 7 take the slugs not stopped together. Read `references/safeguards.md` before
-precondition 4: from there on each artifact is copied into the run directory as it is first read.
+precondition 4: from there on each artifact of a chosen slug is copied into the run directory by
+the read of precondition 4 or 6 that first takes it.
 
 ## Procedure
 
@@ -138,11 +140,11 @@ precondition 4: from there on each artifact is copied into the run directory as 
    whose range contains its version up to the target, then its rule for earlier migration records;
    no step renames inside such a record, that rule alone decides what changes in it.
    Fill each field a step marks *derived* from the source it names; it is not asked. Compose the
-   migrated content of every file as a file in the **run directory**, created once per run with
-   `mktemp -d` outside the working repository. Per file it holds `before/<path>`, the byte copy
-   taken when the file was first read, and `after/<path>`, the composed content, begun here from
-   that copy and complete only after step 4: step 3 fills the asked fields and step 4 adds the
-   provenance record. Touch nothing in the working repository.
+   migrated content of every file as a file in the **run directory**; `references/safeguards.md`
+   §The run directory says when and how it is created. Per file it holds `before/<path>`, the byte
+   copy taken when precondition 4 or 6 read the file, and `after/<path>`, the composed content,
+   begun here from that copy and complete only after step 4: step 3 fills the asked fields and
+   step 4 adds the provenance record. Touch nothing in the working repository.
 3. **Ask for what a transform cannot fill.** For each field `references/transforms.md` marks
    *asked*, ask the author, one question per field and slug, and quote the transform's permitted
    answers. Write the answer verbatim in the permitted shape, and record in the artifact's comment
@@ -161,10 +163,11 @@ precondition 4: from there on each artifact is copied into the run directory as 
    `requirements.md` — after a later format step — stops this slug at its pre-check until the author
    has settled `State` through `recipe-requirements-elicit` operation `elicit` — this skill never
    changes it. On "none", write nothing and stop.
-5. **Write** every file exactly as shown: first compare each file with its `before/<path>` copy and
-   stop the run, writing nothing, when one changed since it was first read; then copy each
-   `after/<path>` left in the run directory to its path. Do not compose it again. When a copy
-   fails, restore what was written and keep the run directory, as `references/safeguards.md` says.
+5. **Write** every file exactly as shown: first compare every file that has a `before/<path>` copy
+   left in the run directory with that copy, also one this run does not write, and stop the run,
+   writing nothing, when one changed since its copy was taken; then copy each `after/<path>` left
+   in the run directory to its path. Do not compose it again. When a copy fails, restore what was
+   written and keep the run directory, as `references/safeguards.md` says.
 6. **Validate** with the host, once per migrated recipe:
 
    ```sh
