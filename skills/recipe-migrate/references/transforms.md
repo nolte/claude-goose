@@ -79,10 +79,11 @@ Recipe requirement ids `R-<n>` become `RR-<n>`. <!-- recipe-requirement-ids: all
 
 Built once per slug, from `requirements.md`: every id in the Id column of the Inputs and the Host
 capabilities tables. Each must have the old shape or already the new one, `RR-<n>`. The old shape
-is `R-<n>` with `<n>` a number without a leading zero: `R-1`, `R-12`. <!-- recipe-requirement-ids: allow -->
-A row id of any other shape — `R-004`, `R4` — is a stop for the slug: it cannot be told apart from a
-baseline criterion or a generic requirement, and the author has to say what it is. Without a
-`requirements.md` the set cannot be built; stop the slug.
+is `R-<n>` with `<n>` a number of one or two digits without a leading zero: `R-1`, `R-12`. <!-- recipe-requirement-ids: allow -->
+That is the number the retired shape has (§Rules for every step). A row id of any other shape —
+`R-004`, `R-100`, `R4` — is a stop for the slug: it cannot be told apart from a baseline criterion
+or a generic requirement, and the author has to say what it is. A number of three digits is such a
+shape whatever its first digit. Without a `requirements.md` the set cannot be built; stop the slug.
 
 The set holds old-shape ids. A row whose id is already in the new shape — a `requirements.md`
 migrated before its plan or recipe — contributes the old form of that id, so that the files of the

@@ -188,5 +188,9 @@ none
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| Gotcha promised a step 4 announcement that step 4 did not make | specialist result (P1) | fixed directly | `SKILL.md:210-211` and `:175-176` at `bb74904` against step 4 at `:150-155` | none |
+| A row already `RR-<n>` with a three-digit number: the set's back-derived old form is no old-shape id under the narrowed set, and the text does not say what follows | specialist result (P2) | filed after the green gate — fails (b), needs an owner decision | by reading `transforms.md` §The id set, second paragraph; not run on a file | to be filed |
 
 ## Dispatch log
+2026-12-25 P1 dispatched to nolte-claude-dev:claude-plugin-developer — hypothesis confirmed with one precision (the stop comes on the next run that has to migrate the file, not on every run: the pre-check only runs below the target); step 4 announcement, step 6/7 and safeguards paragraph added.
+2026-12-25 P2 dispatched to nolte-claude-dev:claude-plugin-developer — hypothesis confirmed; id set narrowed to one or two digits, `R-100` named among the stop shapes; `git diff --quiet bb74904 -- scripts/ .pre-commit-config.yaml` exits 0.

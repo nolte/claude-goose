@@ -21,7 +21,7 @@ could not be told from a defect of the migration.
 | `validate` item | A pending step repairs | Stops the slug |
 |---|---|---|
 | "Both version fields are present" | Nothing | Any fail |
-| Row ids are `RR-<n>` | The fail of a file below 0.3.0: its ids are renamed, and a row id that cannot be renamed is that step's own stop | A fail in a file at or above 0.3.0 |
+| Row ids are `RR-<n>` | The fail of a file below 0.3.0: its ids are renamed, and a row id that cannot be renamed — any shape but the old one of one or two digits and the new one — is that step's own stop | A fail in a file at or above 0.3.0 |
 | The `Teach-back` header is present, as a date or `none` | A missing header in a file below 0.2.0: the step adds it | A missing header in a file at or above 0.2.0; a header whose value is neither, at any version |
 | `State` is `confirmed` only with no open point and a `Teach-back` date | Nothing | `confirmed` with an open point, at any version; `confirmed` with a `Teach-back` header that carries no date, at any version |
 
@@ -34,6 +34,15 @@ verdict the pre-check forms itself; every other one is `validate`'s.
 
 A `confirmed` file below 0.2.0 without the header is not stopped: the author is asked in step 3,
 and the answer `none` is the exception step 4 announces and step 6 reports.
+
+**The exception is that run's alone.** The file it leaves — `confirmed` with `Teach-back: none` —
+fails the `State` item, and the next run that has to migrate it stops the slug by the last row of
+the table. That is intended, also for a file this skill itself produced from the answer `none`: no
+rule lets the known fail pass, and the stop is not a defect to work around. What lifts it is the
+author's: settle `State` through `recipe-requirements-elicit`, whose teach-back either confirms the
+recipe profile and records its date, or leaves the artifact `draft` with `Teach-back: none`. A
+migration never does that — `State` is a decided value. Step 4 says all of this before the author
+approves.
 
 **Other items.** A fail on any other item does not stop the slug. Carry it into the report as
 pre-existing.
