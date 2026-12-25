@@ -935,19 +935,20 @@ and the version set to 0.2.0.
   of three digits or more, left in a file below 0.3.0, is named in the report with the note that a gate on
   the retired shape does not refuse that token; an earliest record in a plan's comments that names no `from`
   version gives the origin rule nothing, whatever a later record names, and the plan's own version applies.
-  Two decisions that confirm a reading: a current `requirements.md` with a row `RR-0` or `RR-01` stops the
-  slug where the id set is built for a plan or recipe still below 0.3.0, and is not read for it otherwise;
-  the pair rule stays the same for every record, and where a reworded record describes an attempt or a
-  retraction, step 4 points it out to the author and says that the rewording kept the surrounding words. Two
-  clarifications from this run: the record definition covers a renaming of ids for or towards a lifecycle
-  version and ids named by their kind, and a line number in the report is the line in the file as the run
-  wrote it.
+  One decision that confirms a reading: a current `requirements.md` with a row `RR-0` or `RR-01` stops the
+  slug where the id set is built for a plan or recipe still below 0.3.0, and is not read for it otherwise.
+  One that keeps the pair rule the same for every record and adds an output: where a reworded record says
+  the migration was attempted, made in part or taken back, step 4 points it out to the author and says that
+  the rewording kept the surrounding words. Two clarifications from this run: the record definition covers a
+  renaming of ids for or towards a lifecycle version and ids named by their kind, and a line number in the
+  report is the line in the file as the run wrote it.
 - **Not run**: the skill as an installed skill; a `requirements.md` with a row `RR-0` or `RR-01` (the new
   `validate` refusal and the stops that follow from it), also a current one beside a plan below 0.3.0; the
-  step 4 pointer for a reworded record of an attempt; the report line for the old form of a long new-shape
-  id left in a plan or recipe (the fixture's plan and recipe hold none); an earliest plan record without a
-  `from` version followed by one with; a record in a plan's comments (item 1 of the origin rule); extension
-  configurations in their own files; the restore and failed-write paths.
+  step 4 pointer for a reworded record that says the migration was attempted, made in part or taken back;
+  the report line for the old form of a long new-shape id left in a plan or recipe (the fixture's plan and
+  recipe hold none); an earliest plan record without a `from` version followed by one with; a record in a
+  plan's comments (item 1 of the origin rule); extension configurations in their own files; the restore and
+  failed-write paths.
 
 ### Not run, and why
 

@@ -364,11 +364,12 @@ reports as migrated. A migration record is a comment, not a decided value.
   artifact in place of the rewording.
 - **Shown and named.** A record is reworded when a rule of this section changed it: a pair or a
   placeholder named alone. The rewording is then part of the diff the author approves, has its
-  clause in the new record, and is named in the report with its file and line. A line number in
-  the report, here and below, is the line in the file as this run wrote it. The pair rule is the
-  same for every record. When a reworded record describes an attempt or a retraction, step 4
-  also points that record out to the author, beside its diff, and says that the rewording kept
-  the surrounding words, so the sentence may now read differently from what happened, and that
+  clause in the new record, and is named in the report with its file and line. A line number in the
+  report, here and below, is the line in the file as this run wrote it. The pair rule is the same
+  for every record. When a reworded record is one by the second part of the definition above — it
+  says the migration or renaming was attempted, made only in part, or taken back, rather than made —
+  step 4 also points that record out to the author, beside its diff, and says that the rewording
+  kept the surrounding words, so the sentence may now read differently from what happened, and that
   the author can put it right after the run. A record in which nothing changed — it holds only a
   concrete id outside a pair — has no clause; its line is reported as below.
 

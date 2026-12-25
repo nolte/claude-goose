@@ -153,14 +153,14 @@ precondition 4: from there on each artifact is copied into the run directory as 
    tier line — "Tier 2, recorded down from Tier 3: the transforms were settled when they were
    recorded; verification is the parser and `validate`." — and ask one question: write all of
    them, or none. Each diff is `before/<path>` against `after/<path>`, and it shows a reworded
-   earlier migration record like any other change; one that describes an attempt or a retraction is
-   also pointed out, as `references/transforms.md` §Earlier migration records says. For each slug
-   whose asked `Teach-back` is `none` under `State: confirmed`, say in that message, before the
-   question: the migrated artifact fails `validate` on its `State` item; step 6 reports that and
-   restores nothing; and the next run that has to migrate this `requirements.md` — after a later
-   format step — stops this slug at its pre-check until the author has settled `State` through
-   `recipe-requirements-elicit` operation `elicit` — this skill never changes it. On "none", write
-   nothing and stop.
+   earlier migration record like any other change; one that says the migration was attempted, made
+   in part or taken back is also pointed out, as `references/transforms.md` §Earlier migration
+   records says. For each slug whose asked `Teach-back` is `none` under `State: confirmed`, say in
+   that message, before the question: the migrated artifact fails `validate` on its `State` item;
+   step 6 reports that and restores nothing; and the next run that has to migrate this
+   `requirements.md` — after a later format step — stops this slug at its pre-check until the author
+   has settled `State` through `recipe-requirements-elicit` operation `elicit` — this skill never
+   changes it. On "none", write nothing and stop.
 5. **Write** every file exactly as shown: first compare each file with its `before/<path>` copy and
    stop the run, writing nothing, when one changed since it was first read; then copy each
    `after/<path>` left in the run directory to its path. Do not compose it again. When a copy

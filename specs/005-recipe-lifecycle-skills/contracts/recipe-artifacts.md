@@ -181,9 +181,10 @@ is left as it is and named in the run's report, since a gate on old ids keeps fa
 record is a comment, not a decided value; the rewording is shown in the diff the author approves
 and has its own clause, "earlier record reworded", in the new record — in a recipe or extension
 configuration, before the full stop of the line above. The pairing rule is the same for every
-record; where a reworded record describes an attempt or a retraction, the skill also points it out
-to the author with that diff and says that the surrounding words were kept, so the sentence may
-now read differently from what happened and the author can put it right after the run.
+record; where a reworded record says the migration was attempted, made in part or taken back, rather
+than made, the skill also points it out to the author with that diff and says that the surrounding
+words were kept, so the sentence may now read differently from what happened and the author can put
+it right after the run.
 
 One more kind of line is left and named in the report. A row id `RR-<n>` with a number of three
 digits or more has no old form the migration renames; where a file that was below 0.3.0 still
