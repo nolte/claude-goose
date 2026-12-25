@@ -169,6 +169,29 @@ created: "2026-12-25"
 - **Specialist**: `nolte-claude-dev:claude-plugin-developer`; `speckit-artifact-sync-reviewer` (read-only)
 - **Depends on**: P1, P2, P3
 
+### P5 — Three further decisions (plan extension, approved by the operator 2026-12-25)
+
+Raised by P1's specialist as needing the owner; the operator asked to settle them in this run and decided:
+
+6. **`RR-0` and `RR-01` are not valid row ids.** `recipe-requirements-elicit` `validate` requires a number
+   from 1 written without a leading zero, of any length (`RR-100` stays valid). `recipe-migrate` then stops
+   such a file at the pre-check as a row-id fail. A new refusal in a second skill: the lifecycle version is
+   **0.7.0** (MINOR), replacing the 0.6.1 of P1.
+7. **The old form of a long new-shape row id, left in a file below 0.3.0, is named in the report.** Content
+   unchanged; the report lists each such line and says no gate reads it.
+8. **An earliest plan record without a `from` gives the origin rule nothing, whatever later records say**:
+   the plan's own version applies, as the text already has it for a single record without `from`.
+
+- **Acceptance criteria**: the `validate` checklist item states the bound; `recipe-requirements-elicit`'s
+  template and the contracts agree; `transforms.md` §The id set no longer leaves `RR-0`/`RR-01` to
+  `validate` undecided and the safeguards table still sorts the fail; §What a run leaves (and step 7) name
+  the unrenamed old form; §0.3.0 → 0.4.0 item 1 states decision 8; `skills/VERSION.md` reads 0.7.0 with one
+  history row for the whole change (no 0.6.1 row left as if it had shipped).
+- **Touched files / artifacts**: `skills/recipe-requirements-elicit/SKILL.md` (and its template only if it
+  states the id shape), `skills/recipe-migrate/**`, `skills/VERSION.md`
+- **Specialist**: `nolte-claude-dev:claude-plugin-developer`
+- **Depends on**: P3's measurement (so the measured text is not moved under the executor); P4 follows P5.
+
 ## Existing installations / upgrade / rollback
 
 health gate: none (Claude plugin, consumed by version).
@@ -182,7 +205,7 @@ health gate: none (Claude plugin, consumed by version).
 
 ## Dependency ordering
 
-(P1 ‖ P2) → P3 → P4.
+(P1 ‖ P2) → P3 → P5 → P4.
 
 ## Risks
 
