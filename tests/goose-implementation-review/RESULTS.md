@@ -875,6 +875,81 @@ id renamed R-5 to RR-5, and in the notes from R-4 to RR-4.
   later stop comes (the next run that has to migrate the file), the operation named for settling `State`
   (`elicit`), and the bounds of the old shape's number (1 to 99, no leading zero).
 
+### `recipe-migrate` after #37: three readings on a fixture (2026-12-25)
+
+Issue #37 named three places where the 0.6.0 text left a reading open; the owner settled each, and the text
+was changed before the run below. **The skill was not invoked as an installed skill.** One model context that
+had written none of the text, and was not the executor of Runs D and E, followed `SKILL.md`,
+`references/safeguards.md` and `references/transforms.md` at `5f59b43` — `skills/VERSION.md` read 0.6.1 on
+the branch then, a version that did not ship, before the changes of 0.7.0 named at the end of this entry —
+on a fixture outside the repository. It composed with a script it wrote from the text, and it performed
+`validate` by reading the checklist of `recipe-requirements-elicit`, not by invoking that skill. The
+author's answers were scripted (`Teach-back` answered `2026-09-24, confirmed by the author`; "write all of
+them"). Goose **1.45.0**. This is **Run F**: "all" over two slugs.
+
+The fixture: the three lifecycle files of `baseline-drift-check` from `git archive 49b02ca^` (all at 0.1.0;
+`project/requirements/` was not extracted), with one paragraph added to the first HTML comment of
+`requirements.md`:
+
+```text
+A trial rename of two capability ids for lifecycle 0.3.0 was made by hand on 2026-11-05 and rolled
+back the same day: R-5 to RR-5 and R-4 to RR-4.
+```
+
+and a second slug, `drift-rr100`: `requirements.md` from `git archive 49b02ca` (0.3.0) with the slug renamed
+and one Host capabilities row `RR-100` added; `plan.md` and the recipe from `49b02ca^` with the slug renamed
+and the version set to 0.2.0.
+
+- **Measured**: both slugs reported `migrated`, none stopped. `baseline-drift-check`: three files 0.1.0 →
+  0.4.0. `drift-rr100`: `requirements.md` 0.3.0 → 0.4.0, its hand-written record `renamed R-<n> to RR-<n>.`
+  reworded to `renamed to RR-<n>.`; `plan.md` and the recipe 0.2.0 → 0.4.0. `goose run --recipe … --explain`
+  exits 0 before and after for both recipes, no `Error:` line. `validate` by checklist:
+  `baseline-drift-check` fails the row-id item before (repairable below 0.3.0) and "The generic artifact
+  named in the header exists" (pre-existing, not a stop item; that file was not extracted), after only the
+  latter; `drift-rr100` fails only that item, before and after. `scripts/check-recipe-requirement-ids.sh`
+  over each slug's three files: exit 1 with 28 `FAIL` lines (`baseline-drift-check`) and with 19
+  (`drift-rr100`) before, exit 0 after.
+- **(a) A retracted attempt is an earlier record.** The executor classed the added paragraph as an earlier
+  migration record by the definition — it named "attempted", "by hand", "in part" and "taken back" —
+  without the reference's example. After the run the line reads `back the same day: to RR-5 and to RR-4.`;
+  the new record carries `earlier record reworded`; the report named the record. Counted as no record —
+  composed as a counter-check, not written — the line reads `back the same day: RR-5 to RR-5 and RR-4 to
+  RR-4.` with no clause, and the gate script passes that too.
+- **(b) A new-shape row with a three-digit number.** The id set of `drift-rr100` was `R-1` … `R-5`, from the
+  five rows `RR-1` … `RR-5`. The row `RR-100` contributed nothing and stayed byte-identical; the slug went
+  on and nothing was renamed for that row. Neither form of that id occurs in the fixture's plan or recipe.
+  `validate` passed `RR-100` on the row-id item.
+- **(c) The origin comes from the plan alone.** Derived origin `0.1.0` for `baseline-drift-check` and
+  `0.2.0` for `drift-rr100`, both from the plan's own lifecycle version: no plan comment held a record. The
+  hand-written record in `drift-rr100/requirements.md` names "from lifecycle 0.1.0" and was not read, so the
+  value is 0.2.0 and not 0.1.0. The recipes took the plans' values.
+- **Limits**: the definition the executor followed said "migrated to a lifecycle version" and "this file or
+  its ids"; it read "rename … for lifecycle 0.3.0" and "two capability ids" as covered. The definition was
+  widened for both afterwards, and that wording is not exercised. The pair rule leaves "rolled back the same
+  day: to RR-5 and to RR-4", which reads as if the attempt had been rolled back to those ids; that follows
+  the rule ("the words around the pair stay"). The owner kept the pair rule as it is and added a pointer in
+  step 4 for such a record (below). One executor, one run: no reproducibility across executors is shown.
+- **After the run**, not exercised by it — lifecycle 0.7.0. Three further decisions of the owner: `validate`
+  passes a row id `RR-<n>` only with a number from 1 written without a leading zero, so `RR-0` and `RR-01`
+  fail the row-id item and `recipe-migrate` stops such a slug; the single-`R` form of a row id with a number
+  of three digits or more, left in a file below 0.3.0, is named in the report with the note that a gate on
+  the retired shape does not refuse that token; an earliest record in a plan's comments that names no `from`
+  version gives the origin rule nothing, whatever a later record names, and the plan's own version applies.
+  One decision that confirms a reading: a current `requirements.md` with a row `RR-0` or `RR-01` stops the
+  slug where the id set is built for a plan or recipe still below 0.3.0, and is not read for it otherwise.
+  One that keeps the pair rule the same for every record and adds an output: where a reworded record says
+  the migration was attempted, made in part or taken back, step 4 points it out to the author and says that
+  the rewording kept the surrounding words. Two clarifications from this run: the record definition covers a
+  renaming of ids for or towards a lifecycle version and ids named by their kind, and a line number in the
+  report is the line in the file as the run wrote it.
+- **Not run**: the skill as an installed skill; a `requirements.md` with a row `RR-0` or `RR-01` (the new
+  `validate` refusal and the stops that follow from it), also a current one beside a plan below 0.3.0; the
+  step 4 pointer for a reworded record that says the migration was attempted, made in part or taken back;
+  the report line for the old form of a long new-shape id left in a plan or recipe (the fixture's plan and
+  recipe hold none); an earliest plan record without a `from` version followed by one with; a record in a
+  plan's comments (item 1 of the origin rule); extension configurations in their own files; the restore and
+  failed-write paths.
+
 ### Not run, and why
 
 | Scenario | Skill | Blocked by |
@@ -886,6 +961,9 @@ id renamed R-5 to RR-5, and in the notes from R-4 to RR-4.
 
 ### Release condition (T037)
 
+As written when T037 was checked, and kept as written: the Feature 005 section is dated 2026-09-24, and
+`skills/VERSION.md` read 0.1.0 until 2026-11-05. The addendum below gives the state of 2026-12-25.
+
 | Skill | Recorded real run | Status |
 |---|---|---|
 | `recipe-audit` | none | **blocked** (feature 004 US1) |
@@ -896,3 +974,25 @@ id renamed R-5 to RR-5, and in the notes from R-4 to RR-4.
 
 **Not released.** `skills/VERSION.md` stays at 0.1.0. Two of four skills have a recorded real run;
 the lifecycle run lacks its audit. Both blocks are outside this feature and named above.
+
+#### Addendum, 2026-12-25
+
+The lifecycle version is the one `skills/VERSION.md` records: a 0.x version, which that file defines as
+pre-release. It has been raised several times since the entry above; its history table says by what. A fifth
+skill, `recipe-migrate`, ships since lifecycle 0.4.0. Each row below is derived again from the entries of
+this file as they stand today, and claims no run this file does not record.
+
+| Skill | Recorded real run, as of 2026-12-25 | Status |
+|---|---|---|
+| `recipe-audit` | none through the skill. Runs 9–11 (2026-10-13) went through `bindings/claude-code/run.sh` itself, on other subjects | **no recorded run**; no audit of the lifecycle recipe is recorded either |
+| `recipe-requirements-elicit` | run 2 (fail-closed path only), unchanged. In Runs A and C to F its operation `validate` was applied by reading its checklist, not by invoking the skill | **no recorded run** of the elicitation path or of `validate` |
+| `recipe-plan` | runs 3–5 plus the re-run, all at lifecycle 0.1.0; none since | recorded at 0.1.0; no later run recorded, and none on a migrated artifact |
+| `recipe-implement` | runs 6–7, at lifecycle 0.1.0; none since | recorded at 0.1.0; no later run recorded, and none on a migrated artifact |
+| `recipe-migrate` | this file holds no entry for a run as an installed skill: the entry for lifecycle 0.5.0 refers to a first such run (#32, on fixtures at `eef1a4b`) and to what it found, and does not record the run itself. Recorded here are the entries "`recipe-migrate` transforms and the migration to 0.4.0 (2026-11-05)" and "`recipe-migrate` after the rebase onto 0.3.1 and the id gate (2026-12-24)" and Runs A to F, in each of which the skill's text was followed by hand, by a script or by a model context, on fixtures or on the lifecycle recipe | **no recorded run as an installed skill**; text-following runs on fixtures, and once by hand on the lifecycle recipe (0.3.0 → 0.4.0) |
+| full lifecycle | phases 2–3 recorded at 0.1.0; phase 1 hand-written; phase 4 not run. The one lifecycle recipe was carried to 0.3.0 and to 0.4.0 by hand (entries of 2026-11-05), not by a skill run | **incomplete** |
+
+**Still not released.** No recipe has passed through all four phases: the audit of the lifecycle recipe is
+not recorded, and its requirement artifact did not come from a recorded elicitation. Of the five skills, two
+have a recorded real run, both at 0.1.0 and none since. Whether the two outside blocks the entry above names
+(feature 004 US1, claude-shared #665) still hold was not checked for this addendum; this file records no run
+that shows either lifted.

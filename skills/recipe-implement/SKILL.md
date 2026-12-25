@@ -58,8 +58,8 @@ written in the language the plan's decided values use.
    moves it on a migration; it names the format the file conforms to); its
    `origin_lifecycle_version` is carried from the plan's `**Origin lifecycle version**:` header. A
    plan whose `lifecycle_version` is below 0.4.0, missing or unreadable lacks that header, and below
-   0.3.0 it traces to `R-<n>` ids as well; stop and say it needs migrating with `recipe-migrate`
-   first.
+   0.3.0 it traces to `R-<n>` ids as well; <!-- recipe-requirement-ids: allow -->
+   stop and say it needs migrating with `recipe-migrate` first.
 4. The plan is chosen unambiguously: the slug the user named, or the only
    `project/recipes/*/plan.md` there is. With several plans and no slug — whatever their states —
    list each with its state and ask; do not pick one. A `blocked` plan is never skipped silently,

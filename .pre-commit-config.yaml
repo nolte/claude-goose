@@ -82,16 +82,16 @@ repos:
       - id: recipe-requirement-ids
         name: recipe requirement id class
         # Refuses the old `R-<n>` shape of a recipe requirement id (now
-        # `RR-<n>`) in every lifecycle template, reference and artifact. The
-        # skill directories are matched by role, not by name, so a skill added
-        # later is covered without touching this file.
+        # `RR-<n>`) in every lifecycle skill body, template, reference and
+        # artifact. The skill directories are matched by role, not by name, so
+        # a skill added later is covered without touching this file.
         # Opt-out for a legitimate occurrence, narrowest first: the marker
         # `recipe-requirement-ids: allow` on the line itself, or -- only for a
         # file that must stay byte-faithful to the old scheme -- its exact path
         # in an `exclude:` here. Never a directory.
         entry: ./scripts/check-recipe-requirement-ids.sh
         language: system
-        files: ^(skills/[^/]+/(templates|references)/|project/recipes/|recipes/)
+        files: ^(skills/[^/]+/(SKILL\.md$|templates/|references/)|project/recipes/|recipes/)
 
       - id: binding-render
         name: binding render class

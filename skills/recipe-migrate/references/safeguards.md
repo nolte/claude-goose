@@ -7,7 +7,8 @@ losing a file: the `validate` pre-check of procedure step 2, and the rules of th
 
 **When.** For each slug whose `requirements.md` exists and is below the target, so that this run
 migrates it. A `requirements.md` that is current is not written and step 6 does not validate it;
-it gets no pre-check, and its slug goes on with the plan and the recipe. A slug without a
+it gets no pre-check, and its slug goes on with the plan and the recipe — unless the id set, built
+for a plan or recipe below 0.3.0, stops it (`transforms.md` §The id set). A slug without a
 `requirements.md` gets none either: below 0.3.0 the id set cannot be built and that step stops the
 slug, from 0.3.0 on the plan and the recipe are migrated and the report says that `validate` had
 nothing to check.
@@ -21,7 +22,7 @@ could not be told from a defect of the migration.
 | `validate` item | A pending step repairs | Stops the slug |
 |---|---|---|
 | "Both version fields are present" | Nothing | Any fail |
-| Row ids are `RR-<n>` | The fail of a file below 0.3.0: its ids are renamed, and a row id that cannot be renamed — any shape but the old one, with a number from 1 to 99, and the new one — is that step's own stop | A fail in a file at or above 0.3.0 |
+| Row ids are `RR-<n>`, `<n>` from 1 without a leading zero | The fail of a file below 0.3.0: its ids are renamed, and a row id no rename makes valid — any shape but the old one, with a number from 1 to 99, and the new one, so also a row already `RR-0` or `RR-01` beside old-shape rows — is that step's own stop | A fail in a file at or above 0.3.0, a row `RR-0` or `RR-01` included |
 | The `Teach-back` header is present, as a date or `none` | A missing header in a file below 0.2.0: the step adds it | A missing header in a file at or above 0.2.0; a header whose value is neither, at any version |
 | `State` is `confirmed` only with no open point and a `Teach-back` date | Nothing | `confirmed` with an open point, at any version; `confirmed` with a `Teach-back` header that carries no date, at any version |
 

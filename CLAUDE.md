@@ -119,8 +119,9 @@ tooled CI job; a hook with no `stages:` key runs in *every* stage and will silen
 
 Eleven check classes: format, YAML parse + lint, Markdown lint, prose, recipe schema, recipe parse
 (`goose run --explain`, the host's real parser at no LLM cost), internal links, recipe requirement
-ids (refuses the old `R-<n>` shape of a recipe requirement in lifecycle templates, references and
-artifacts; a legitimate mention carries `recipe-requirement-ids: allow` on its line), binding render
+ids (refuses the old `R-<n>` shape of a recipe requirement in lifecycle skill bodies, templates,
+references and artifacts; a legitimate mention carries `recipe-requirement-ids: allow` on its line),
+binding render
 (re-renders every host binding from `constraints.md`, the invocation contract and its template and
 compares, so a hand-edit to a generated `run.sh` fails; the repair is to run
 `tools/render-bindings.sh`, never to edit the binding), portability

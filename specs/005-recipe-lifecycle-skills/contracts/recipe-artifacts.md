@@ -17,6 +17,10 @@ Three id schemes meet in these artifacts and must not be confused. Since lifecyc
 Plan elements are `P-<n>`. An artifact written under 0.2.0 or earlier uses `R-<n>` for a recipe
 requirement and is no longer accepted by the next phase.
 
+In `RR-<n>` the number is from 1 and written without a leading zero, of any length: `RR-1` and
+`RR-100` are row ids, `RR-0` and `RR-01` are not, and `validate` fails a row that carries one
+(since lifecycle 0.7.0).
+
 ## `project/recipes/<slug>/requirements.md`
 
 ```markdown
@@ -162,7 +166,12 @@ block, before the first blank line:
 # Migrated by recipe-migrate from lifecycle <from> to <to> on <date>.
 ```
 
-An earlier migration record, by hand or by the skill, stays, and the new one goes after it. No
+An earlier migration record, by hand or by the skill, stays, and the new one goes after it. Such a
+record is any paragraph of a comment in `requirements.md` or `plan.md`, or line of the leading
+comment block of a recipe or extension configuration, that says the file or its ids — named as
+such or by their kind — were migrated to a lifecycle version or renamed for one, or that this was
+attempted, also in part and also when the attempt was taken back; one that only mentions a version
+or a migration in general, or only announces a rename still to come, is none. No
 step renames an id inside it, also not one the requirement artifact's rows declare. One thing in
 it is reworded: a mention of the retired recipe-requirement id shape. Where the record pairs it
 with the new shape as a renaming, as a placeholder or as a concrete id, only the new id is left,
@@ -171,4 +180,15 @@ spelling named alone becomes the words "the old id shape"; a concrete old id out
 is left as it is and named in the run's report, since a gate on old ids keeps failing there. The
 record is a comment, not a decided value; the rewording is shown in the diff the author approves
 and has its own clause, "earlier record reworded", in the new record — in a recipe or extension
-configuration, before the full stop of the line above.
+configuration, before the full stop of the line above. The pairing rule is the same for every
+record; where a reworded record says the migration was attempted, made in part or taken back, rather
+than made, the skill also points it out to the author with that diff and says that the surrounding
+words were kept, so the sentence may now read differently from what happened and the author can put
+it right after the run.
+
+One more kind of line is left and named in the report. A row id `RR-<n>` with a number of three
+digits or more has no old form the migration renames; where a file that was below 0.3.0 still
+spells that id with the single `R`, the content stays, and the report names the line and says that
+a gate on old ids does not refuse that token and that it is the single-`R` form of that row id, so
+the file there may refer to an id the requirement artifact spells differently — the author
+decides. A line number in the report is the line in the file as the run wrote it.

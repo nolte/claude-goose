@@ -153,12 +153,14 @@ precondition 4: from there on each artifact is copied into the run directory as 
    tier line — "Tier 2, recorded down from Tier 3: the transforms were settled when they were
    recorded; verification is the parser and `validate`." — and ask one question: write all of
    them, or none. Each diff is `before/<path>` against `after/<path>`, and it shows a reworded
-   earlier migration record like any other change. For each slug whose asked `Teach-back` is `none`
-   under `State: confirmed`, say in that message, before the question: the migrated artifact fails
-   `validate` on its `State` item; step 6 reports that and restores nothing; and the next run that
-   has to migrate this `requirements.md` — after a later format step — stops this slug at its
-   pre-check until the author has settled `State` through `recipe-requirements-elicit` operation
-   `elicit` — this skill never changes it. On "none", write nothing and stop.
+   earlier migration record like any other change; one that says the migration was attempted, made
+   in part or taken back is also pointed out, as `references/transforms.md` §Earlier migration
+   records says. For each slug whose asked `Teach-back` is `none` under `State: confirmed`, say in
+   that message, before the question: the migrated artifact fails `validate` on its `State` item;
+   step 6 reports that and restores nothing; and the next run that has to migrate this
+   `requirements.md` — after a later format step — stops this slug at its pre-check until the author
+   has settled `State` through `recipe-requirements-elicit` operation `elicit` — this skill never
+   changes it. On "none", write nothing and stop.
 5. **Write** every file exactly as shown: first compare each file with its `before/<path>` copy and
    stop the run, writing nothing, when one changed since it was first read; then copy each
    `after/<path>` left in the run directory to its path. Do not compose it again. When a copy
@@ -186,7 +188,9 @@ precondition 4: from there on each artifact is copied into the run directory as 
    When `validate` cannot run, as step 2 defines it, say "validate not run" and quote its reply.
 7. **Report** per slug: each file with its version before and after, the transforms applied, the
    asked fields with their answers and sources, each earlier migration record reworded with its
-   file and line, every line left holding an id of the retired shape, the parser's verdict, the
+   file and line as written, every line left holding an id of the retired shape or the old form of
+   a long row id (`references/transforms.md`, "What a run leaves" and the paragraph after it,
+   "The old form of a long row id …"), the parser's verdict, the
    `validate` result or why it did not run, the slugs reported "already at <version>" and the slugs
    stopped, each with its file and reason. For each slug the exception of step 6 applied to, repeat
    what step 4 announced: the next run that has to migrate its `requirements.md` — after a later
@@ -207,10 +211,12 @@ run ends, unless a write or a restore failed — then the reply names its path.
 
 ## Gotchas
 
-- **Two ids look alike.** A 0.2.0 recipe requirement `R-4` and a baseline criterion `R-004` share
+- **Two ids look alike.** A 0.2.0 recipe requirement `R-4` and a baseline criterion `R-004` share <!-- recipe-requirement-ids: allow -->
   the `R-` prefix. Rename only the ids the requirement artifact's own rows declare; never rename by
-  pattern alone. `references/transforms.md` says how the set is built, and that a declared row id
-  with a number of three digits stops the slug instead.
+  pattern alone. `references/transforms.md` says how the set is built, that a declared row id of
+  that prefix with a number of three digits stops the slug instead, that a row already
+  `RR-<n>` with such a number is no stop and has nothing renamed for it, and that a row `RR-0` or
+  `RR-01`, which `validate` refuses, stops the slug where the pre-check or the id set meets it.
 - **Goose ignores comments, so a passing parser proves little about the ids.** It proves the recipe
   still loads. Whether the `# P-<n> ← …` comments match the plan is checked by reading the diff in
   step 4, and later by `recipe-audit`.
@@ -224,10 +230,10 @@ run ends, unless a write or a restore failed — then the reply names its path.
   it through `recipe-requirements-elicit` operation `elicit`. Say so in step 4, before the author
   approves.
 - **An earlier migration record can fail the gate the migration exists to satisfy.** A hand-written
-  record that spells the retired id shape is exempt from every step's rename, also where it names
-  an id from the set; it is reworded as `references/transforms.md` §Earlier migration records
-  says, in every file the run changes — also one whose steps change nothing else. The opt-out
-  marker of a gate is never written instead.
+  record that spells the retired id shape — also one of an attempt made in part or taken back — is
+  exempt from every step's rename, also where it names an id from the set; it is reworded as
+  `references/transforms.md` §Earlier migration records says, in every file the run changes — also
+  one whose steps change nothing else. The opt-out marker of a gate is never written instead.
 - **`${CLAUDE_PLUGIN_ROOT}` is where the plugin is installed, whichever repository is worked in.**
   The version file and the references are read from under it; the artifacts are read and written
   in the working repository. The two can be one directory — the plugin's own repository — and are
