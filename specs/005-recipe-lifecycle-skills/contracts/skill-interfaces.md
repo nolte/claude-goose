@@ -109,15 +109,22 @@ stops at any version; a fail on another item is reported as pre-existing and doe
 or extension path in the plan that is absolute, has a `..` segment, holds a character other than
 letters, digits, `.`, `_`, `-` and `/`, or leaves the repository → stop that slug, before any file
 is read at that path. A row id in `requirements.md` that has neither the old nor the new
-recipe-requirement shape, or no `requirements.md` to build the id set from → stop that slug. A
-derived field whose source is missing or unreadable, such as the origin lifecycle version of a plan
-or recipe → stop that slug, name the file. A temporary directory that lies inside the working
-repository → stop. A file that changed between being read and the write → stop the run, write
-nothing. A write or a restore that fails → restore what can be restored, keep the temporary
-directory and name its path. Every stop of one slug happens before the first write and leaves the
-other slugs of the run to proceed; only a failed write, or a rejection by the parser or `validate`
-after the write, restores every file of the run. An author's "I don't know" for an asked field is
-the answer `none`, not a refusal.
+recipe-requirement shape — the old one carries a number from 1 to 99 written without a leading
+zero, so a declared row id with a three-digit number, a zero or a leading zero stops too — or no
+`requirements.md` to build the id set from → stop that slug. A derived field whose source is
+missing or unreadable, such as the origin
+lifecycle version of a plan or recipe → stop that slug, name the file. A temporary directory that
+lies inside the working repository → stop. A file that changed between being read and the write →
+stop the run, write nothing. A write or a restore that fails → restore what can be restored, keep
+the temporary directory and name its path. Every stop of one slug happens before the first write and
+leaves the other slugs of the run to proceed; only a failed write, or a rejection by the parser or
+`validate` after the write, restores every file of the run. An author's "I don't know" for an asked
+field is the answer `none`, not a refusal. Under `State: confirmed` that answer leaves an artifact
+that fails `validate` on its `State` item: the confirmation says so before the author approves, the
+fail is reported and restores nothing, and the next run that has to migrate the file stops the slug
+at its pre-check — intended, also for a file the skill itself produced — until the author has
+settled `State` through `recipe-requirements-elicit` operation `elicit`; the skill never changes
+it.
 
 ## `recipe-audit`
 

@@ -815,6 +815,66 @@ shorter rewording clause ("earlier record reworded") than the one Run B quotes. 
   shape; a stop a transform names while composing; an artifact above the installed version; several named slugs and an unknown slug name; and
   whether `recipe-plan` and `recipe-implement` accept the migrated artifacts.
 
+### `recipe-migrate` at lifecycle 0.6.0: the earlier record under the id rename (2026-12-25)
+
+The two decisions #33 left open (#35) were settled by the owner, and the note of #35 that had not been
+reproduced — an earlier migration record that pairs two concrete ids, in a file below 0.3.0 — was put to a
+fixture. The two runs below show it before and after the rule was changed. **The skill was not invoked as an
+installed skill.** One model context that had not written the text followed `SKILL.md`,
+`references/safeguards.md` and `references/transforms.md` on a fixture outside the repository; the author's
+answers were scripted (`Teach-back` answered `2026-09-24, confirmed by the author`; "write all of them"). It
+composed with a script it wrote from the text, and it performed `validate` by reading the checklist of
+`recipe-requirements-elicit`, not by invoking that skill. Goose **1.45.0**.
+
+The fixture for both runs: the three lifecycle files of `baseline-drift-check` from `git archive 49b02ca^`
+(all at 0.1.0; `project/requirements/baseline-drift-check.md` exists at that commit and was not extracted,
+unlike Run C), with one paragraph added to the first HTML comment of `requirements.md`:
+
+```text
+One capability id was migrated by hand towards lifecycle 0.3.0 on 2026-11-05 and then put back:
+id renamed R-5 to RR-5, and in the notes from R-4 to RR-4.
+```
+
+- **Run D, on the text at `654b3c6`** — before the rule was changed, lifecycle still 0.5.0. **Measured**: id
+  set `R-1` … `R-5`; three files 0.1.0 → 0.4.0. Applied literally, the 0.2.0 → 0.3.0 step renamed inside the
+  record, which then read `id renamed RR-5 to RR-5, and in the notes from RR-4 to RR-4.`; the pairing rule
+  found no pair, the new record carried no "earlier record reworded" clause and the report named no reworded
+  record. The executor named the passages for and against that order and also composed the other reading —
+  the record exempt, then the pairing rule — which gave `id renamed to RR-5, and in the notes to RR-4.` with
+  the clause; that variant was not written to the fixture. `goose run --recipe … --explain` exits 0 before
+  and after, no `Error:` line. `validate` by checklist: before, the row-id item fails (repairable below
+  0.3.0) and "The generic artifact named in the header exists" fails (pre-existing, not a stop item),
+  because that file was not extracted into the fixture; Run C, whose fixture from the same source held
+  it, passed the item; after, only the latter. `scripts/check-recipe-requirement-ids.sh` over the three files exits 1
+  with 28 `FAIL` lines before and exits 0 after: for the reading written to the fixture it ran on the
+  fixture, for the other reading on that reading's composed files in the run directory. So the gate does not
+  tell the self-rename from the rewording.
+- **Run E, on the text at `3a7d3ab`** — lifecycle 0.6.0; the same executor context, the fixture reset to
+  0.1.0, its script changed only where the text changed. **Measured**: the record reads `id renamed to RR-5,
+  and in the notes to RR-4.`; the new record ends its clauses with `earlier record reworded`; the report
+  names `requirements.md` line 19 as reworded. The executor found the order and the ownership stated by one
+  rule (`transforms.md` §The id set, the two "every other occurrence" bullets, §Earlier migration records,
+  `SKILL.md` step 2) and no second reading for it. `plan.md` and `recipe.yaml` are byte-identical to Run
+  D's; `requirements.md` differs from Run D's only in the record line and the new record's clause.
+  `--explain` exits 0 before and after; `validate` and the gate script as in Run D (exit 1 with 28 `FAIL`
+  lines before, exit 0 after).
+- **Limits**: `transforms.md` §Earlier migration records now quotes this very sentence as its example, so
+  Run E does not show that the rule yields the same without the example; the executor says it derived the
+  result from the pair table. The executor counted the added paragraph as an earlier record although it says
+  "towards … and then put back": the text does not decide whether a retracted attempt is one, and counted as
+  no record the self-rename returns (composed as a counter-check, not written). Both runs had the same
+  executor, which shows no reproducibility across executors.
+- **Not run**: the skill as an installed skill at 0.6.0; the step 4 announcement and its step 7 repetition
+  for a `confirmed` artifact answered `none` (new text, not exercised); a later run stopping such a slug (it
+  needs a format step beyond 0.4.0, and none exists); a declared row id with a three-digit number (new stop,
+  not exercised); an earlier record in `plan.md` or in a recipe's leading comment block that names a member
+  of the id set; a row already in the new shape with a three-digit number; the restore and failed-write
+  paths.
+- **After the runs**: a read-only review of the diff led to clarifications of the text that Run E does not
+  exercise: the item named in the step 6 exception (`State`, not `Teach-back`), the wording of when the
+  later stop comes (the next run that has to migrate the file), the operation named for settling `State`
+  (`elicit`), and the bounds of the old shape's number (1 to 99, no leading zero).
+
 ### Not run, and why
 
 | Scenario | Skill | Blocked by |
