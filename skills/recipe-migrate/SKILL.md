@@ -103,8 +103,8 @@ rejection in step 6 undoes the whole run.
 
 Preconditions 4 to 6 and steps 1 and 2 are worked slug by slug, one slug finished before the next;
 steps 3 to 7 take the slugs not stopped together. Read `references/safeguards.md` before
-precondition 4: from there on each artifact of a chosen slug is copied into the run directory by
-the read of precondition 4 or 6 that first takes it.
+precondition 4: from there on each artifact of a chosen slug is copied into the run directory when
+precondition 4 or 6 reads the file.
 
 ## Procedure
 
@@ -142,7 +142,7 @@ the read of precondition 4 or 6 that first takes it.
    Fill each field a step marks *derived* from the source it names; it is not asked. Compose the
    migrated content of every file as a file in the **run directory**; `references/safeguards.md`
    §The run directory says when and how it is created. Per file it holds `before/<path>`, the byte
-   copy taken when precondition 4 or 6 read the file, and `after/<path>`, the composed content,
+   copy taken when precondition 4 or 6 reads the file, and `after/<path>`, the composed content,
    begun here from that copy and complete only after step 4: step 3 fills the asked fields and
    step 4 adds the provenance record. Touch nothing in the working repository.
 3. **Ask for what a transform cannot fill.** For each field `references/transforms.md` marks

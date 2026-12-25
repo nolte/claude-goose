@@ -60,12 +60,12 @@ file — and still stops the slug.
   reads the first artifact of a chosen slug. It must lie outside the working repository; if it
   does not, stop the run. The listing of precondition 3 — several slugs and no choice — comes
   before it exists: a read for display only, which takes no copy and decides nothing.
-- **`before/<path>`** is a byte copy of an artifact of a chosen slug, taken by the read that first
-  uses the file: for `requirements.md` and `plan.md` the read of precondition 4, for the recipe and
-  each extension configuration that of precondition 6, after precondition 5 accepted the path.
-  Every later read by this skill — the versions, the id set, the composing — is of that copy. The
-  parser and `validate` read the file in the working repository; the comparison before the first
-  write of step 5 is what shows that it still held those bytes.
+- **`before/<path>`** is a byte copy of an artifact of a chosen slug, taken when precondition 4 or
+  6 reads the file: precondition 4 for `requirements.md` and `plan.md`, precondition 6 for the
+  recipe and each extension configuration, after precondition 5 accepted the path. Every later
+  read by this skill — the versions, the id set, the composing — is of that copy. The parser and
+  `validate` read the file in the working repository; the comparison before the first write of
+  step 5 is what shows that it still held those bytes.
 - **`after/<path>`** is the composed content, begun in step 2 from the `before/` copy and complete
   after step 4. A current file has none. Nothing in the working repository is touched before
   step 5.
@@ -77,10 +77,11 @@ file — and still stops the slug.
   since its copy was taken: stop the run without writing anything and name the file. That covers
   files this run does not write, and is intended: a current file of a migrated slug, which has no
   `after/`, and the files of a slug reported "already at <version>", whose copies stay because
-  that report is not a stop. A current file is an input of what is written — the id set for a plan
-  or recipe below 0.3.0 is built from `requirements.md`, and the recipe and extension
-  configuration paths are read from `plan.md` — and the "already at <version>" line names the
-  version this run read in those bytes. The stop writes nothing, so it costs one more run.
+  that report is not a stop. A current `requirements.md` or `plan.md` can be an input of what is
+  written — the id set for a plan or recipe below 0.3.0 is built from `requirements.md`, and the
+  recipe and extension configuration paths are read from `plan.md` — and the "already at
+  <version>" line names the version this run read in those bytes. Every copy left is compared,
+  whichever file it is of. The stop writes nothing, so it costs one more run.
 - **A copy that fails in step 5**: write no further file, restore from `before/` every file
   already written and the file whose copy failed — it may be half-written — and stop the run.
 - **A restore** — after such a failure, or after a rejection in step 6 — copies `before/<path>`
