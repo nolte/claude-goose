@@ -60,8 +60,8 @@ Respond in the user's language. The plan is written in English with ids verbatim
    moves it on a migration; it names the format the file conforms to); its
    `origin_lifecycle_version` is the requirement artifact's `lifecycle_version` at the time of this
    run, and no migration moves it. A requirement artifact whose `lifecycle_version` is below 0.3.0, missing or
-   unreadable names its recipe requirements `R-<n>`, the shape baseline criteria have; stop and say
-   it needs migrating to `RR-<n>` with `recipe-migrate` first.
+   unreadable names its recipe requirements `R-<n>`, the shape baseline criteria have; <!-- recipe-requirement-ids: allow -->
+   stop and say it needs migrating to `RR-<n>` with `recipe-migrate` first.
 
 ## Procedure
 

@@ -207,10 +207,11 @@ run ends, unless a write or a restore failed — then the reply names its path.
 
 ## Gotchas
 
-- **Two ids look alike.** A 0.2.0 recipe requirement `R-4` and a baseline criterion `R-004` share
+- **Two ids look alike.** A 0.2.0 recipe requirement `R-4` and a baseline criterion `R-004` share <!-- recipe-requirement-ids: allow -->
   the `R-` prefix. Rename only the ids the requirement artifact's own rows declare; never rename by
-  pattern alone. `references/transforms.md` says how the set is built, and that a declared row id
-  with a number of three digits stops the slug instead.
+  pattern alone. `references/transforms.md` says how the set is built, that a declared row id of
+  that prefix with a number of three digits stops the slug instead, and that a row already
+  `RR-<n>` with such a number is no stop and has nothing renamed for it.
 - **Goose ignores comments, so a passing parser proves little about the ids.** It proves the recipe
   still loads. Whether the `# P-<n> ← …` comments match the plan is checked by reading the diff in
   step 4, and later by `recipe-audit`.
@@ -224,10 +225,10 @@ run ends, unless a write or a restore failed — then the reply names its path.
   it through `recipe-requirements-elicit` operation `elicit`. Say so in step 4, before the author
   approves.
 - **An earlier migration record can fail the gate the migration exists to satisfy.** A hand-written
-  record that spells the retired id shape is exempt from every step's rename, also where it names
-  an id from the set; it is reworded as `references/transforms.md` §Earlier migration records
-  says, in every file the run changes — also one whose steps change nothing else. The opt-out
-  marker of a gate is never written instead.
+  record that spells the retired id shape — also one of an attempt made in part or taken back — is
+  exempt from every step's rename, also where it names an id from the set; it is reworded as
+  `references/transforms.md` §Earlier migration records says, in every file the run changes — also
+  one whose steps change nothing else. The opt-out marker of a gate is never written instead.
 - **`${CLAUDE_PLUGIN_ROOT}` is where the plugin is installed, whichever repository is worked in.**
   The version file and the references are read from under it; the artifacts are read and written
   in the working repository. The two can be one directory — the plugin's own repository — and are

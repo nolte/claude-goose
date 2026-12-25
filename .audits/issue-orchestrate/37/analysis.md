@@ -218,3 +218,5 @@ none
 |---|---|---|---|---|
 
 ## Dispatch log
+2026-12-25 P2 hook scope and `CLAUDE.md` — no matching specialised agent — generalist remediation. With the widened `files:` and before the markers, `pre-commit run recipe-requirement-ids --all-files` failed on exactly `skills/recipe-migrate/SKILL.md:210`, `skills/recipe-implement/SKILL.md:61`, `skills/recipe-plan/SKILL.md:63`; 14 tracked files are in scope.
+2026-12-25 P1 and the P2 markers dispatched to nolte-claude-dev:claude-plugin-developer — readings 1 and 2 confirmed; reading 3 partly refuted (the base text already said "in the plan's comments"; missing was what a record elsewhere does). Lifecycle 0.6.1. Hook passes after the markers. Fixed directly: the `recipe-migrate` gotcha and the "three digits whatever its first digit" sentence, both made false for `RR-100` by decision 1. Reported for the owner: validity of `RR-0`/`RR-01`; an unreported `R-100` left in a plan below 0.3.0; earliest record without `from` followed by one with.
