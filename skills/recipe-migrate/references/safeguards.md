@@ -21,7 +21,7 @@ could not be told from a defect of the migration.
 | `validate` item | A pending step repairs | Stops the slug |
 |---|---|---|
 | "Both version fields are present" | Nothing | Any fail |
-| Row ids are `RR-<n>` | The fail of a file below 0.3.0: its ids are renamed, and a row id that cannot be renamed — any shape but the old one, with a number from 1 to 99, and the new one — is that step's own stop | A fail in a file at or above 0.3.0 |
+| Row ids are `RR-<n>`, `<n>` from 1 without a leading zero | The fail of a file below 0.3.0: its ids are renamed, and a row id no rename makes valid — any shape but the old one, with a number from 1 to 99, and the new one, so also a row already `RR-0` or `RR-01` beside old-shape rows — is that step's own stop | A fail in a file at or above 0.3.0, a row `RR-0` or `RR-01` included |
 | The `Teach-back` header is present, as a date or `none` | A missing header in a file below 0.2.0: the step adds it | A missing header in a file at or above 0.2.0; a header whose value is neither, at any version |
 | `State` is `confirmed` only with no open point and a `Teach-back` date | Nothing | `confirmed` with an open point, at any version; `confirmed` with a `Teach-back` header that carries no date, at any version |
 

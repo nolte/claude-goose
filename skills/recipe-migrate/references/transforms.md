@@ -80,20 +80,36 @@ Recipe requirement ids `R-<n>` become `RR-<n>`. <!-- recipe-requirement-ids: all
 Built once per slug, from `requirements.md`: every id in the Id column of the Inputs and the Host
 capabilities tables. Each must have the old shape or already the new one, `RR-<n>`. The old shape
 is `R-<n>` with `<n>` a number from 1 to 99 written without a leading zero: `R-1`, `R-12`. <!-- recipe-requirement-ids: allow -->
-That is the number the retired shape has (§Rules for every step). The new shape is `RR-` and then
-digits only, however many: this step sets no bound on that number, as `validate` sets none. A row
-id of any other shape — `R-0`, `R-01`, `R-004`, `R-100`, `R4` — is a stop for the slug: it cannot
-be told apart from a baseline criterion or a generic requirement, and the author has to say what
-it is. After the single `R` a number of three digits is such a shape whatever its first digit.
+That is the number the retired shape has (§Rules for every step). The new shape is `RR-<n>` with
+`<n>` a number from 1 written without a leading zero, of any length — `RR-1`, `RR-100` — the bound
+`validate` of `recipe-requirements-elicit` sets on a row id. A row id of any other shape is a stop
+for the slug, wherever this set is built:
+
+- `R-0`, `R-01`, `R-004`, `R-100`, `R4`: it cannot be told apart from a baseline criterion or a
+  generic requirement, and the author has to say what it is. After the single `R` a number of
+  three digits is such a shape whatever its first digit.
+- `RR-0`, `RR-01`: `validate` refuses it as a row id and no rename makes it valid; the author has
+  to give the row an id.
+
 Without a `requirements.md` the set cannot be built; stop the slug.
+
+By its version, a `requirements.md` with a row `RR-0` or `RR-01` is stopped as follows. At or
+above 0.3.0 and below the target, the pre-check stops the slug first: `validate` fails the row-id
+item, and no pending step repairs that (`safeguards.md`). Below 0.3.0, where such a row can stand
+beside old-shape rows, `validate` fails the item for the version alone and the pre-check sorts it
+as repairable; the stop is then this one, while the files are composed and before any write — the
+rename would leave a file that fails the item once migrated. A current `requirements.md` gets no
+pre-check; the stop is this one whenever a plan or recipe of the slug is still below 0.3.0, so
+that the set has to be built.
 
 The set holds old-shape ids, and nothing else. A row whose id is already in the new shape — a
 `requirements.md` migrated before its plan or recipe — contributes the old form of that id, so that
 the files of the slug still below 0.3.0 are renamed: a row `RR-1` puts `R-1` into the set. <!-- recipe-requirement-ids: allow -->
-It does so only when that old form has the old shape, a number from 1 to 99 written without a
-leading zero. A new-shape row with any other number — `RR-100`, `RR-0`, `RR-01` — contributes
-nothing: the row is no stop, the slug goes on, and nothing is renamed for it in any file, its old
-form included. Whether such a row id is a valid one is `validate`'s to say, not this step's.
+It does so only when that old form has the old shape, a number from 1 to 99. A new-shape row
+with a longer number — `RR-100` — is valid and contributes nothing: the row is no stop, the slug
+goes on, and nothing is renamed for it in any file, its old form included. Where that old form
+stands in a file this step applies to, the report names the line (§Earlier migration records,
+"What a run leaves").
 
 A token is renamed only when it is a member of that set and stands alone: not preceded by a letter,
 digit or `-`, and not followed by a digit.
@@ -153,10 +169,12 @@ changes the format a file conforms to, not where its chain started.
    this skill — a plan migrated before was produced at that version. Only a record in `plan.md`
    itself is read: one in `requirements.md` or in the recipe says where that file started and gives
    the plan's origin nothing. A record of an attempt, made in part or taken back, is read like any
-   other: its `from` version is the one the plan recorded before anything moved it;
-2. otherwise — also when the slug's only records are in another file — the plan's own
-   `**Lifecycle version**:` as it stood when this run started — not the value an earlier step of
-   the same run moved it to.
+   other: its `from` version is the one the plan recorded before anything moved it. Only the
+   earliest record is read: when it names no `from` version it gives this rule nothing, whatever a
+   later record names — no later record is consulted, and item 2 applies;
+2. otherwise — also when the slug's only records are in another file, or the plan's earliest
+   record names no `from` version — the plan's own `**Lifecycle version**:` as it stood when this
+   run started — not the value an earlier step of the same run moved it to.
 
 Under 0.3.0 and earlier `recipe-plan` carried the requirement artifact's `lifecycle_version`
 unchanged, so the version a plan was produced at is the requirement version it was produced from.
@@ -238,8 +256,9 @@ the file crossed one step only. The wording is fixed; nothing is added to it.
 - A step that changed nothing in the file but its version field has the clause
   `content unchanged`, whatever the table says: the 0.1.0 → 0.2.0 step of a `requirements.md` that
   already had its `Teach-back` header, the 0.2.0 → 0.3.0 step of a file in which no id was renamed.
-- `<source>` is `the earliest migration record` — the plan's own, never another file's — or
-  `the plan's own lifecycle version`, by the rule of §0.3.0 → 0.4.0 that applied. When the step
+- `<source>` is `the earliest migration record` — the plan's own, never another file's, and only
+  when that record names a `from` version — or `the plan's own lifecycle version`, by the item of
+  §0.3.0 → 0.4.0 "The source" that applied. When the step
   also replaced the comment's sentence on carried header values, the clause continues
   `, sentence on carried header values replaced`.
 - When an earlier record was reworded (below), one more clause closes the list, without a range:
@@ -293,14 +312,18 @@ a line of the leading comment block of a recipe or extension configuration, that
 its ids were migrated to a lifecycle version, or that this was attempted — by hand or by this
 skill, in whole or in part, and also when the attempt was taken back — and whether or not it names
 the version migrated from: a recipe line ending "ids migrated by hand to 0.3.0 on 2026-11-05" is
-one. What makes a record is what the paragraph or line says of this file. One that only mentions
-the lifecycle, a version or a migration in general — what a later version changes, how another
-file was migrated — without saying that this file or its ids were migrated, or were to be, is not
-a record, and the steps rename in it as in any other prose. A record without a `from` version
-counts here and gives the origin rule of §0.3.0 → 0.4.0 nothing to read; so does one in a file
-other than the plan. The record stays where it is, and the new record goes where §Provenance puts
-it, which is after it. One thing in it changes: a mention of the retired shape (§Rules for every
-step).
+one. Migrated covers a renaming of ids made for or towards a lifecycle version, whatever verb the
+record uses. The ids of this file may be named as such or by their kind or number — "the input
+ids", "two capability ids", "the first row's id" — and the file need not be named when the
+paragraph or line stands in it and speaks of its content. What makes a record is what the
+paragraph or line says of this file. One that only mentions the lifecycle, a version or a
+migration in general — what a later version changes, how another file was migrated — without
+saying that this file or its ids were migrated or renamed so, or were to be, is not a record, and
+the steps rename in it as in any other prose. A record without a `from` version counts here and
+gives the origin rule of §0.3.0 → 0.4.0 nothing to read, also when a later record of the same
+plan names one; so does one in a file other than the plan. The record stays where it is, and the
+new record goes where §Provenance puts it, which is after it. One thing in it changes: a mention
+of the retired shape (§Rules for every step).
 No step renames anything in such a record, a concrete id the id set holds included: this section
 alone decides what changes in it. Left alone it fails a gate on that shape in a file this run
 reports as migrated. A migration record is a comment, not a decided value.
@@ -338,7 +361,8 @@ reports as migrated. A migration record is a comment, not a decided value.
   artifact in place of the rewording.
 - **Shown and named.** A record is reworded when a rule of this section changed it: a pair or a
   placeholder named alone. The rewording is then part of the diff the author approves, has its
-  clause in the new record, and is named in the report with its file and line. A record in which
+  clause in the new record, and is named in the report with its file and line. A line number in
+  the report, here and below, is the line in the file as this run wrote it. A record in which
   nothing changed — it holds only a concrete id outside a pair — has no clause; its line is
   reported as below.
 
@@ -347,3 +371,15 @@ the id set in other prose, a concrete id in an earlier record, one in a value th
 any in a file that is current and so not changed at all — an earlier record there included. Name
 every such line of the slug's artifacts in the report, and say that a gate on the retired shape
 keeps failing there.
+
+**The old form of a long row id stays too, and is named.** For each row of `requirements.md` whose
+id is `RR-<n>` with `<n>` of three digits or more — valid, and outside the id set (§The id set) —
+the token is the letter `R`, a hyphen and that same number, standing alone by the rule of §The id
+set: not preceded by a letter, digit or `-`, and not followed by a digit. For a row `RR-100` it is
+`R-100`; `RR-100` and `R-1000` do not hold it. Wherever that token stands in a file of the slug
+that was below 0.3.0 when the run started — in a comment, in prose or in a value the host loads —
+it is not renamed and the content stays as it is. Name each such line in the report, with the row
+id, and say two things: no gate on the retired shape reads that line, a number of three digits
+being outside that shape; and the file there refers to an id the requirement artifact spells
+differently, which only its author can put right. A slug none of whose rows has such an id has no
+such line.

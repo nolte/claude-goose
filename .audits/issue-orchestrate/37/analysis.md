@@ -173,14 +173,14 @@ created: "2026-12-25"
 
 Raised by P1's specialist as needing the owner; the operator asked to settle them in this run and decided:
 
-6. **`RR-0` and `RR-01` are not valid row ids.** `recipe-requirements-elicit` `validate` requires a number
-   from 1 written without a leading zero, of any length (`RR-100` stays valid). `recipe-migrate` then stops
-   such a file at the pre-check as a row-id fail. A new refusal in a second skill: the lifecycle version is
-   **0.7.0** (MINOR), replacing the 0.6.1 of P1.
-7. **The old form of a long new-shape row id, left in a file below 0.3.0, is named in the report.** Content
-   unchanged; the report lists each such line and says no gate reads it.
-8. **An earliest plan record without a `from` gives the origin rule nothing, whatever later records say**:
-   the plan's own version applies, as the text already has it for a single record without `from`.
+- **Decision 6. `RR-0` and `RR-01` are not valid row ids.** `recipe-requirements-elicit` `validate` requires a number
+  from 1 written without a leading zero, of any length (`RR-100` stays valid). `recipe-migrate` then stops
+  such a file at the pre-check as a row-id fail. A new refusal in a second skill: the lifecycle version is
+  **0.7.0** (MINOR), replacing the 0.6.1 of P1.
+- **Decision 7. The old form of a long new-shape row id, left in a file below 0.3.0, is named in the report.** Content
+  unchanged; the report lists each such line and says no gate reads it.
+- **Decision 8. An earliest plan record without a `from` gives the origin rule nothing, whatever later records say**:
+  the plan's own version applies, as the text already has it for a single record without `from`.
 
 - **Acceptance criteria**: the `validate` checklist item states the bound; `recipe-requirements-elicit`'s
   template and the contracts agree; `transforms.md` §The id set no longer leaves `RR-0`/`RR-01` to
@@ -241,5 +241,8 @@ none
 |---|---|---|---|---|
 
 ## Dispatch log
+
 2026-12-25 P2 hook scope and `CLAUDE.md` — no matching specialised agent — generalist remediation. With the widened `files:` and before the markers, `pre-commit run recipe-requirement-ids --all-files` failed on exactly `skills/recipe-migrate/SKILL.md:210`, `skills/recipe-implement/SKILL.md:61`, `skills/recipe-plan/SKILL.md:63`; 14 tracked files are in scope.
 2026-12-25 P1 and the P2 markers dispatched to nolte-claude-dev:claude-plugin-developer — readings 1 and 2 confirmed; reading 3 partly refuted (the base text already said "in the plan's comments"; missing was what a record elsewhere does). Lifecycle 0.6.1. Hook passes after the markers. Fixed directly: the `recipe-migrate` gotcha and the "three digits whatever its first digit" sentence, both made false for `RR-100` by decision 1. Reported for the owner: validity of `RR-0`/`RR-01`; an unreported `R-100` left in a plan below 0.3.0; earliest record without `from` followed by one with.
+2026-12-25 P3 dispatched to general-purpose (no matching specialised agent — generalist remediation), a fresh executor — (a), (b), (c) confirmed on the text at `5f59b43`; both slugs migrated, none stopped (Run F).
+2026-12-25 P5 and P4 dispatched to nolte-claude-dev:claude-plugin-developer — decisions 6 to 8 applied, lifecycle 0.7.0 (one history row, 0.6.1 never shipped), Run F and the release-condition addendum recorded, contracts and data model completed. Derived, for the owner to confirm: a current `requirements.md` with `RR-0`/`RR-01` stops the slug where the id set is built for a plan or recipe below 0.3.0.

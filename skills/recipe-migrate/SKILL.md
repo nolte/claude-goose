@@ -186,7 +186,8 @@ precondition 4: from there on each artifact is copied into the run directory as 
    When `validate` cannot run, as step 2 defines it, say "validate not run" and quote its reply.
 7. **Report** per slug: each file with its version before and after, the transforms applied, the
    asked fields with their answers and sources, each earlier migration record reworded with its
-   file and line, every line left holding an id of the retired shape, the parser's verdict, the
+   file and line as written, every line left holding an id of the retired shape or the old form of
+   a long row id (`references/transforms.md`, "What a run leaves"), the parser's verdict, the
    `validate` result or why it did not run, the slugs reported "already at <version>" and the slugs
    stopped, each with its file and reason. For each slug the exception of step 6 applied to, repeat
    what step 4 announced: the next run that has to migrate its `requirements.md` — after a later
@@ -210,8 +211,9 @@ run ends, unless a write or a restore failed — then the reply names its path.
 - **Two ids look alike.** A 0.2.0 recipe requirement `R-4` and a baseline criterion `R-004` share <!-- recipe-requirement-ids: allow -->
   the `R-` prefix. Rename only the ids the requirement artifact's own rows declare; never rename by
   pattern alone. `references/transforms.md` says how the set is built, that a declared row id of
-  that prefix with a number of three digits stops the slug instead, and that a row already
-  `RR-<n>` with such a number is no stop and has nothing renamed for it.
+  that prefix with a number of three digits stops the slug instead, that a row already
+  `RR-<n>` with such a number is no stop and has nothing renamed for it, and that a row `RR-0` or
+  `RR-01`, which `validate` refuses, stops the slug.
 - **Goose ignores comments, so a passing parser proves little about the ids.** It proves the recipe
   still loads. Whether the `# P-<n> ← …` comments match the plan is checked by reading the diff in
   step 4, and later by `recipe-audit`.

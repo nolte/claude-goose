@@ -94,7 +94,9 @@ from it.
 **Validation**: the generic artifact exists at the named path; `baseline_revision` names an
 existing directory under `baselines/goose/`; every input row carries required, default,
 imports-a-file and serves; from lifecycle
-0.3.0 every input and capability row id is a recipe requirement `RR-<n>`, distinct from baseline
+0.3.0 every input and capability row id is a recipe requirement `RR-<n>`, the number from 1 and
+written without a leading zero, of any length (`RR-0` and `RR-01` fail, since lifecycle 0.7.0),
+distinct from baseline
 criteria `R-0nn` and generic requirements `R<n>` (an artifact below 0.3.0 needs migrating before
 `recipe-plan` accepts it); the baseline check section is present even when empty ("none" is a claim,
 silence is not).
