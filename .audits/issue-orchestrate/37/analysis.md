@@ -182,6 +182,12 @@ Raised by P1's specialist as needing the owner; the operator asked to settle the
 - **Decision 8. An earliest plan record without a `from` gives the origin rule nothing, whatever later records say**:
   the plan's own version applies, as the text already has it for a single record without `from`.
 
+- **Decision 9 (operator, 2026-12-25). A current `requirements.md` with `RR-0` or `RR-01` stops the slug**
+  where the id set is built for a plan or recipe below 0.3.0. Confirms what P5's specialist derived.
+- **Decision 10 (operator, 2026-12-25). The pair rule stays the same for every record.** Step 4 additionally
+  points out a reworded record that describes an attempt or a retraction, so that the author can put the
+  sentence right afterwards.
+
 - **Acceptance criteria**: the `validate` checklist item states the bound; `recipe-requirements-elicit`'s
   template and the contracts agree; `transforms.md` §The id set no longer leaves `RR-0`/`RR-01` to
   `validate` undecided and the safeguards table still sorts the fail; §What a run leaves (and step 7) name
@@ -246,3 +252,4 @@ none
 2026-12-25 P1 and the P2 markers dispatched to nolte-claude-dev:claude-plugin-developer — readings 1 and 2 confirmed; reading 3 partly refuted (the base text already said "in the plan's comments"; missing was what a record elsewhere does). Lifecycle 0.6.1. Hook passes after the markers. Fixed directly: the `recipe-migrate` gotcha and the "three digits whatever its first digit" sentence, both made false for `RR-100` by decision 1. Reported for the owner: validity of `RR-0`/`RR-01`; an unreported `R-100` left in a plan below 0.3.0; earliest record without `from` followed by one with.
 2026-12-25 P3 dispatched to general-purpose (no matching specialised agent — generalist remediation), a fresh executor — (a), (b), (c) confirmed on the text at `5f59b43`; both slugs migrated, none stopped (Run F).
 2026-12-25 P5 and P4 dispatched to nolte-claude-dev:claude-plugin-developer — decisions 6 to 8 applied, lifecycle 0.7.0 (one history row, 0.6.1 never shipped), Run F and the release-condition addendum recorded, contracts and data model completed. Derived, for the owner to confirm: a current `requirements.md` with `RR-0`/`RR-01` stops the slug where the id set is built for a plan or recipe below 0.3.0.
+2026-12-25 Diff review round 1 at `f9d5de2` by general-purpose (read-only, did not produce the change) — 0 blocking, 8 non-blocking; hook regex verified (old scope 9 files, new 14, none dropped). Seven fixed by nolte-claude-dev:claude-plugin-developer together with decision 10; one (a `from`-less earliest plan record yields the plan's own version as a lasting origin) is a consequence of decisions 2 and 8 and is reported to the owner.

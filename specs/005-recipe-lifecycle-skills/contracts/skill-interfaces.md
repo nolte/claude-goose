@@ -113,8 +113,10 @@ recipe-requirement shape — the old one, with the single `R`, carries a number 
 without a leading zero, so after the single `R` a three-digit number, a zero or a leading zero
 stops too; the new one, `RR-<n>`, carries a number from 1 written without a leading zero, of any
 length, so `RR-0` and `RR-01` stop as well, at the `validate` pre-check when the file is at or
-above 0.3.0 and where the id set is built otherwise, while `RR-100` is valid, stops nothing and has
-nothing renamed for it — or no
+above 0.3.0 and below the target, and where the id set is built when the file is below 0.3.0 or
+is current beside a plan or recipe still below 0.3.0 (a current file whose plan and recipe are at
+or above 0.3.0 is not read for it), while `RR-100` is valid, stops nothing and has nothing renamed
+for it — or no
 `requirements.md` to build the id set from → stop that slug. A derived field whose source is
 missing or unreadable, such as the origin
 lifecycle version of a plan or recipe → stop that slug, name the file. A temporary directory that

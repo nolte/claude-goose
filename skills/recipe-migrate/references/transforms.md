@@ -94,13 +94,15 @@ for the slug, wherever this set is built:
 Without a `requirements.md` the set cannot be built; stop the slug.
 
 By its version, a `requirements.md` with a row `RR-0` or `RR-01` is stopped as follows. At or
-above 0.3.0 and below the target, the pre-check stops the slug first: `validate` fails the row-id
-item, and no pending step repairs that (`safeguards.md`). Below 0.3.0, where such a row can stand
-beside old-shape rows, `validate` fails the item for the version alone and the pre-check sorts it
-as repairable; the stop is then this one, while the files are composed and before any write — the
-rename would leave a file that fails the item once migrated. A current `requirements.md` gets no
-pre-check; the stop is this one whenever a plan or recipe of the slug is still below 0.3.0, so
-that the set has to be built.
+above 0.3.0 and below the target, the pre-check stops the slug first when `validate` runs: it
+fails the row-id item, and no pending step repairs that (`safeguards.md`); when `validate` cannot
+run (`safeguards.md`, "When `validate` cannot run"), the stop is this one where the set is built,
+and none where no set is built. Below 0.3.0, where such a row can stand beside old-shape rows,
+`validate` fails the item for the version alone and the pre-check sorts it as repairable; the stop
+is then this one, while the files are composed and before any write — the rename would leave a
+file that fails the item once migrated. A current `requirements.md` gets no pre-check; the stop is
+this one whenever a plan or recipe of the slug is still below 0.3.0, so that the set has to be
+built.
 
 The set holds old-shape ids, and nothing else. A row whose id is already in the new shape — a
 `requirements.md` migrated before its plan or recipe — contributes the old form of that id, so that
@@ -109,7 +111,7 @@ It does so only when that old form has the old shape, a number from 1 to 99. A n
 with a longer number — `RR-100` — is valid and contributes nothing: the row is no stop, the slug
 goes on, and nothing is renamed for it in any file, its old form included. Where that old form
 stands in a file this step applies to, the report names the line (§Earlier migration records,
-"What a run leaves").
+the paragraph "The old form of a long row id stays too, and is named").
 
 A token is renamed only when it is a member of that set and stands alone: not preceded by a letter,
 digit or `-`, and not followed by a digit.
@@ -318,12 +320,13 @@ ids", "two capability ids", "the first row's id" — and the file need not be na
 paragraph or line stands in it and speaks of its content. What makes a record is what the
 paragraph or line says of this file. One that only mentions the lifecycle, a version or a
 migration in general — what a later version changes, how another file was migrated — without
-saying that this file or its ids were migrated or renamed so, or were to be, is not a record, and
-the steps rename in it as in any other prose. A record without a `from` version counts here and
-gives the origin rule of §0.3.0 → 0.4.0 nothing to read, also when a later record of the same
-plan names one; so does one in a file other than the plan. The record stays where it is, and the
-new record goes where §Provenance puts it, which is after it. One thing in it changes: a mention
-of the retired shape (§Rules for every step).
+saying that this file or its ids were migrated or renamed so, or that this was attempted, is not a
+record, and the steps rename in it as in any other prose; so prose that only announces a rename
+still to come is no record and is renamed as ordinary content. A record without a `from` version
+counts here and gives the origin rule of §0.3.0 → 0.4.0 nothing to read, also when a later record
+of the same plan names one; so does one in a file other than the plan. The record stays where it
+is, and the new record goes where §Provenance puts it, which is after it. One thing in it changes:
+a mention of the retired shape (§Rules for every step).
 No step renames anything in such a record, a concrete id the id set holds included: this section
 alone decides what changes in it. Left alone it fails a gate on that shape in a file this run
 reports as migrated. A migration record is a comment, not a decided value.
@@ -362,9 +365,12 @@ reports as migrated. A migration record is a comment, not a decided value.
 - **Shown and named.** A record is reworded when a rule of this section changed it: a pair or a
   placeholder named alone. The rewording is then part of the diff the author approves, has its
   clause in the new record, and is named in the report with its file and line. A line number in
-  the report, here and below, is the line in the file as this run wrote it. A record in which
-  nothing changed — it holds only a concrete id outside a pair — has no clause; its line is
-  reported as below.
+  the report, here and below, is the line in the file as this run wrote it. The pair rule is the
+  same for every record. When a reworded record describes an attempt or a retraction, step 4
+  also points that record out to the author, beside its diff, and says that the rewording kept
+  the surrounding words, so the sentence may now read differently from what happened, and that
+  the author can put it right after the run. A record in which nothing changed — it holds only a
+  concrete id outside a pair — has no clause; its line is reported as below.
 
 **What a run leaves.** An id of the retired shape that no rule above changes stays: one outside
 the id set in other prose, a concrete id in an earlier record, one in a value the host loads, and
@@ -379,7 +385,7 @@ set: not preceded by a letter, digit or `-`, and not followed by a digit. For a 
 `R-100`; `RR-100` and `R-1000` do not hold it. Wherever that token stands in a file of the slug
 that was below 0.3.0 when the run started — in a comment, in prose or in a value the host loads —
 it is not renamed and the content stays as it is. Name each such line in the report, with the row
-id, and say two things: no gate on the retired shape reads that line, a number of three digits
-being outside that shape; and the file there refers to an id the requirement artifact spells
-differently, which only its author can put right. A slug none of whose rows has such an id has no
-such line.
+id, and say two things: a gate on the retired shape does not refuse that token, a number of three
+digits being outside that shape; and the token is the single-`R` form of row id `RR-<n>`, so the
+file there may refer to an id the requirement artifact spells differently — the author decides. A
+slug none of whose rows has such an id has no such line.

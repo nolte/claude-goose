@@ -925,24 +925,29 @@ and the version set to 0.2.0.
   value is 0.2.0 and not 0.1.0. The recipes took the plans' values.
 - **Limits**: the definition the executor followed said "migrated to a lifecycle version" and "this file or
   its ids"; it read "rename … for lifecycle 0.3.0" and "two capability ids" as covered. The definition was
-  widened for both afterwards, and that wording is not exercised. The pair rule leaves "rolled back the
-  same day: to RR-5 and to RR-4", which reads as if the attempt had been rolled back to those ids; that
-  follows the rule ("the words around the pair stay") and is left as it is. One executor, one run: no
-  reproducibility across executors is shown.
+  widened for both afterwards, and that wording is not exercised. The pair rule leaves "rolled back the same
+  day: to RR-5 and to RR-4", which reads as if the attempt had been rolled back to those ids; that follows
+  the rule ("the words around the pair stay"). The owner kept the pair rule as it is and added a pointer in
+  step 4 for such a record (below). One executor, one run: no reproducibility across executors is shown.
 - **After the run**, not exercised by it — lifecycle 0.7.0. Three further decisions of the owner: `validate`
   passes a row id `RR-<n>` only with a number from 1 written without a leading zero, so `RR-0` and `RR-01`
   fail the row-id item and `recipe-migrate` stops such a slug; the single-`R` form of a row id with a number
-  of three digits or more, left in a file below 0.3.0, is named in the report with the note that no gate on
-  the retired shape reads it; an earliest record in a plan's comments that names no `from` version gives
-  the origin rule nothing, whatever a later record names, and the plan's own version applies. Two
+  of three digits or more, left in a file below 0.3.0, is named in the report with the note that a gate on
+  the retired shape does not refuse that token; an earliest record in a plan's comments that names no `from`
+  version gives the origin rule nothing, whatever a later record names, and the plan's own version applies.
+  Two decisions that confirm a reading: a current `requirements.md` with a row `RR-0` or `RR-01` stops the
+  slug where the id set is built for a plan or recipe still below 0.3.0, and is not read for it otherwise;
+  the pair rule stays the same for every record, and where a reworded record describes an attempt or a
+  retraction, step 4 points it out to the author and says that the rewording kept the surrounding words. Two
   clarifications from this run: the record definition covers a renaming of ids for or towards a lifecycle
   version and ids named by their kind, and a line number in the report is the line in the file as the run
   wrote it.
 - **Not run**: the skill as an installed skill; a `requirements.md` with a row `RR-0` or `RR-01` (the new
-  `validate` refusal and the stops that follow from it); the report line for the old form of a long
-  new-shape id left in a plan or recipe (the fixture's plan and recipe hold none); an earliest plan record
-  without a `from` version followed by one with; a record in a plan's comments (item 1 of the origin rule);
-  extension configurations in their own files; the restore and failed-write paths.
+  `validate` refusal and the stops that follow from it), also a current one beside a plan below 0.3.0; the
+  step 4 pointer for a reworded record of an attempt; the report line for the old form of a long new-shape
+  id left in a plan or recipe (the fixture's plan and recipe hold none); an earliest plan record without a
+  `from` version followed by one with; a record in a plan's comments (item 1 of the origin rule); extension
+  configurations in their own files; the restore and failed-write paths.
 
 ### Not run, and why
 
@@ -982,7 +987,7 @@ this file as they stand today, and claims no run this file does not record.
 | `recipe-requirements-elicit` | run 2 (fail-closed path only), unchanged. In Runs A and C to F its operation `validate` was applied by reading its checklist, not by invoking the skill | **no recorded run** of the elicitation path or of `validate` |
 | `recipe-plan` | runs 3–5 plus the re-run, all at lifecycle 0.1.0; none since | recorded at 0.1.0; no later run recorded, and none on a migrated artifact |
 | `recipe-implement` | runs 6–7, at lifecycle 0.1.0; none since | recorded at 0.1.0; no later run recorded, and none on a migrated artifact |
-| `recipe-migrate` | this file holds no entry for a run as an installed skill: the entry for lifecycle 0.5.0 refers to a first such run (#32, on fixtures at `eef1a4b`) and to what it found, and does not record the run itself. Recorded here are the two entries of 2026-11-05 and 2026-12-24 and Runs A to F, in each of which the skill's text was followed by hand, by a script or by a model context, on fixtures or on the lifecycle recipe | **no recorded run as an installed skill**; text-following runs on fixtures only |
+| `recipe-migrate` | this file holds no entry for a run as an installed skill: the entry for lifecycle 0.5.0 refers to a first such run (#32, on fixtures at `eef1a4b`) and to what it found, and does not record the run itself. Recorded here are the entries "`recipe-migrate` transforms and the migration to 0.4.0 (2026-11-05)" and "`recipe-migrate` after the rebase onto 0.3.1 and the id gate (2026-12-24)" and Runs A to F, in each of which the skill's text was followed by hand, by a script or by a model context, on fixtures or on the lifecycle recipe | **no recorded run as an installed skill**; text-following runs on fixtures, and once by hand on the lifecycle recipe (0.3.0 → 0.4.0) |
 | full lifecycle | phases 2–3 recorded at 0.1.0; phase 1 hand-written; phase 4 not run. The one lifecycle recipe was carried to 0.3.0 and to 0.4.0 by hand (entries of 2026-11-05), not by a skill run | **incomplete** |
 
 **Still not released.** No recipe has passed through all four phases: the audit of the lifecycle recipe is

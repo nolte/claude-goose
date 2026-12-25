@@ -7,7 +7,8 @@ losing a file: the `validate` pre-check of procedure step 2, and the rules of th
 
 **When.** For each slug whose `requirements.md` exists and is below the target, so that this run
 migrates it. A `requirements.md` that is current is not written and step 6 does not validate it;
-it gets no pre-check, and its slug goes on with the plan and the recipe. A slug without a
+it gets no pre-check, and its slug goes on with the plan and the recipe — unless the id set, built
+for a plan or recipe below 0.3.0, stops it (`transforms.md` §The id set). A slug without a
 `requirements.md` gets none either: below 0.3.0 the id set cannot be built and that step stops the
 slug, from 0.3.0 on the plan and the recipe are migrated and the report says that `validate` had
 nothing to check.
