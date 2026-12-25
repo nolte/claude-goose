@@ -135,7 +135,8 @@ precondition 4: from there on each artifact is copied into the run directory as 
      shows that last cause; step 6 reports "validate not run".
 
    Then read `references/transforms.md`. For each artifact, apply in order every step from the one
-   whose range contains its version up to the target, then its rule for earlier migration records.
+   whose range contains its version up to the target, then its rule for earlier migration records;
+   no step renames inside such a record, that rule alone decides what changes in it.
    Fill each field a step marks *derived* from the source it names; it is not asked. Compose the
    migrated content of every file as a file in the **run directory**, created once per run with
    `mktemp -d` outside the working repository. Per file it holds `before/<path>`, the byte copy
@@ -219,9 +220,10 @@ run ends, unless a write or a restore failed — then the reply names its path.
   `State` is a decided value and this skill does not change it; the author settles it through
   `recipe-requirements-elicit`. Say so in step 4, before the author approves.
 - **An earlier migration record can fail the gate the migration exists to satisfy.** A hand-written
-  record that spells the retired id shape is no id from the set and is not renamed; it is reworded
-  as `references/transforms.md` §Earlier migration records says, in every file the run changes —
-  also one whose steps change nothing else. The opt-out marker of a gate is never written instead.
+  record that spells the retired id shape is exempt from every step's rename, also where it names
+  an id from the set; it is reworded as `references/transforms.md` §Earlier migration records
+  says, in every file the run changes — also one whose steps change nothing else. The opt-out
+  marker of a gate is never written instead.
 - **`${CLAUDE_PLUGIN_ROOT}` is where the plugin is installed, whichever repository is worked in.**
   The version file and the references are read from under it; the artifacts are read and written
   in the working repository. The two can be one directory — the plugin's own repository — and are

@@ -93,21 +93,24 @@ A token is renamed only when it is a member of that set and stands alone: not pr
 digit or `-`, and not followed by a digit.
 `R-1` is renamed; `RR-1`, `R-10` (when `R-10` is not in the set) and `R-001` are not. <!-- recipe-requirement-ids: allow -->
 
+An earlier migration record is exempt from this step's rename, a member of the set in it included:
+§Earlier migration records alone decides what changes in such a record.
+
 ### `requirements.md`
 
 - The Id column of the Inputs and Host capabilities tables.
 - The Requirement column of the Baseline check table.
-- Every other occurrence of an id from the set: any other table cell, prose and HTML comments.
-  Nothing in this file is loaded by the host.
+- Every other occurrence of an id from the set: any other table cell, prose and HTML comments —
+  outside an earlier migration record (§The id set). Nothing in this file is loaded by the host.
 
 ### `plan.md`
 
 - The Serves column of the Elements table, and its Decided value or shape column where it names an
   id from the set, for example a parenthesised id closing "Supplies file reading".
 - The Requirement column of the Coverage table.
-- Every other occurrence of an id from the set — any other table cell, prose and HTML comments —
-  for example the sentence that says which ids are the input and capability ids of
-  requirements.md. Nothing in this file is loaded by the host.
+- Every other occurrence of an id from the set — any other table cell, prose and HTML comments,
+  outside an earlier migration record (§The id set) — for example the sentence that says which ids
+  are the input and capability ids of requirements.md. Nothing in this file is loaded by the host.
 
 ### Recipe and extension configurations
 
@@ -117,6 +120,9 @@ digit or `-`, and not followed by a digit.
   loads — is not renamed. Leave it and name its line in the report: changing it changes what Goose
   loads, which is a plan decision. Say there too that a gate on the old id shape keeps failing on
   that line until the plan is changed.
+- A line of the leading comment block that is an earlier migration record is neither of the two:
+  no id in it is renamed here, and it is not reported as a value the host loads. §Earlier
+  migration records decides what changes in it.
 
 ### Left untouched in every file
 
@@ -276,14 +282,16 @@ the version migrated from: a recipe line ending "ids migrated by hand to 0.3.0 o
 one. A record without a `from` version counts here and gives the origin rule of §0.3.0 → 0.4.0
 nothing to read. The record stays where it is, and the new record goes where §Provenance puts it,
 which is after it. One thing in it changes: a mention of the retired shape (§Rules for every step).
-Such a record is no id from the set, so no step renames it, and left alone it fails a gate on that
-shape in a file this run reports as migrated. A migration record is a comment, not a decided value.
+No step renames anything in such a record, a concrete id the id set holds included: this section
+alone decides what changes in it. Left alone it fails a gate on that shape in a file this run
+reports as migrated. A migration record is a comment, not a decided value.
 
 - **Where it applies.** In every file this run changes, after the file's last step and whichever
   steps it crossed: also a file whose steps change no content, such as a `requirements.md` going
   from 0.3.0 to 0.4.0. A file that is current is not changed, and so not here either.
-- **Paired with the new shape.** With X a mention of the retired shape, every pair is replaced by
-  the two words "to `RR-<n>`", and the words around the pair stay:
+- **Paired with the new shape.** With X a mention of the retired shape — a placeholder or a
+  concrete id, in the id set or not — every pair is replaced by the two words "to `RR-<n>`", and
+  the words around the pair stay:
 
   | The record says | It becomes |
   |---|---|
@@ -291,14 +299,17 @@ shape in a file this run reports as migrated. A migration record is a comment, n
   | "from X to `RR-<n>`" | "to `RR-<n>`" — the "from" goes with X |
   | "X → `RR-<n>`" or "X -> `RR-<n>`" | "to `RR-<n>`" |
 
-  The backticks stand for this file's markup only; the record keeps its own spelling of the new
-  shape. Only these three forms are a pair. Any other wording between the two shapes — "X, not
-  `RR-<n>`" — is no renaming, and X there is a mention named alone.
+  The backticks stand for this file's markup only, and `RR-<n>` for the new shape as the record
+  spells it, a placeholder or a concrete id; the record keeps that spelling.
+  "id renamed R-5 to RR-5, and in the notes from R-4 to RR-4" becomes <!-- recipe-requirement-ids: allow -->
+  "id renamed to RR-5, and in the notes to RR-4". Only these three forms are a pair. Any other
+  wording between the two shapes — "X, not `RR-<n>`" — is no renaming, and X there is a mention
+  named alone.
 - **A placeholder named alone** — the retired shape spelled with a letter for the number: replace
   the mention with the words `the old id shape`.
-- **A concrete id** of the retired shape that is not part of a pair — a number after the hyphen —
-  is left unchanged: the record may be speaking of one requirement, and which one is not this
-  run's to decide. Name its line in the report as below.
+- **A concrete id** of the retired shape that is not part of a pair — a number after the hyphen,
+  in the id set or not — is left unchanged: the record may be speaking of one requirement, and
+  which one is not this run's to decide. Name its line in the report as below.
 - **Nothing else in the record changes**: its dates, versions, issue references and other sentences
   stay, and its lines keep their breaks. In `requirements.md` and `plan.md` a line the rewording
   made longer than 100 columns is broken once, at its last space at or before column 100. In a
@@ -306,8 +317,11 @@ shape in a file this run reports as migrated. A migration record is a comment, n
   its length: a continuation without its `#` would be content the host loads.
 - **Never the opt-out.** The `recipe-requirement-ids: allow` comment is not written into the
   artifact in place of the rewording.
-- **Shown and named.** The rewording is part of the diff the author approves, has its clause in
-  the new record, and is named in the report with its file and line.
+- **Shown and named.** A record is reworded when a rule of this section changed it: a pair or a
+  placeholder named alone. The rewording is then part of the diff the author approves, has its
+  clause in the new record, and is named in the report with its file and line. A record in which
+  nothing changed — it holds only a concrete id outside a pair — has no clause; its line is
+  reported as below.
 
 **What a run leaves.** An id of the retired shape that no rule above changes stays: one outside
 the id set in other prose, a concrete id in an earlier record, one in a value the host loads, and
