@@ -138,5 +138,16 @@ longer drift. Recorded in the PR's `## Class sweep`.
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| "first read" in step 2, step 5 and the comparison bullet repeated the P1 gap | specialist result | fixed directly | `grep -n "first read" skills/recipe-migrate/` at `cd92fbb` | none |
+| "the comparison before step 5" contradicted "before the first write of step 5" | specialist result | fixed directly | `safeguards.md:65` against `:73` at `cd92fbb` | none |
+| The stated reason covered files it does not hold for (a current recipe) | diff review @ `1cbad14` | fixed directly in `d088c4d` | `safeguards.md:80-82` at `1cbad14` against `transforms.md:80,103-105` | none |
+| Three wordings for the moment the copy is taken | diff review @ `1cbad14` | fixed directly in `d088c4d` | `SKILL.md:106-107`, `:144-145`, `safeguards.md:63-64` at `1cbad14` | none |
+| Step 5 could be read narrowly before; the change settles the wide reading | diff review @ `1cbad14` | accepted under the gate decision (item 2, variant A); stated in the PR | old `SKILL.md:164` "compare each file" after "every file exactly as shown" | none |
+| Whether the comparison runs when a run writes nothing is not said | diff review @ `1cbad14` | not fixed: fails (b), needs an owner decision; referenced in Risk / rollout notes | `safeguards.md:75` "Before the first write" against `SKILL.md:115-116` | to be filed by the operator |
+| `task ci:prose` alone fails on `.audits/skill-review/` while `task ci` is green | specialist result | not fixed: fails (a); referenced in Risk / rollout notes | `task ci:prose` → 1921 errors in 109 files; `task ci` → exit 0 | to be filed by the operator |
+| no findings | diff review @ `d088c4d` (delta and full diff) | — | — | none |
 
 ## Dispatch log
+
+2026-12-25 P1, P2, P3 dispatched to nolte-claude-dev:claude-plugin-developer — all three confirmed, none refuted; reworded in `1cbad14`
+2026-12-25 review findings 2 and 4 returned to nolte-claude-dev:claude-plugin-developer — fixed in `d088c4d`; `task ci` exit 0 at `d088c4d`
