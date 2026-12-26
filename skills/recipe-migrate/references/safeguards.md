@@ -64,24 +64,32 @@ file — and still stops the slug.
   6 reads the file: precondition 4 for `requirements.md` and `plan.md`, precondition 6 for the
   recipe and each extension configuration, after precondition 5 accepted the path. Every later
   read by this skill — the versions, the id set, the composing — is of that copy. The parser and
-  `validate` read the file in the working repository; the comparison before the first write of
-  step 5 is what shows that it still held those bytes.
+  `validate` read the file in the working repository; the comparison below is what shows that it
+  still held those bytes.
 - **`after/<path>`** is the composed content, begun in step 2 from the `before/` copy and complete
   after step 4. A current file has none. Nothing in the working repository is touched before
   step 5.
 - **A slug that stops** — at a precondition, at a pre-check, or at a stop a transform names while
   its files are composed — has whatever `before/` and `after/` files it has by then removed at
   once. The directory stays: it holds the other slugs. Steps 4 and 5 cover only what is left in it.
-- **Before the first write** of step 5, compare every file that has a `before/` copy left in the
-  run directory with that copy: `cmp <path> before/<path>`. A difference means the file changed
-  since its copy was taken: stop the run without writing anything and name the file. That covers
-  files this run does not write, and is intended: a current file of a migrated slug, which has no
-  `after/`, and the files of a slug reported "already at <version>", whose copies stay because
-  that report is not a stop. A current `requirements.md` or `plan.md` can be an input of what is
-  written — the id set for a plan or recipe below 0.3.0 is built from `requirements.md`, and the
-  recipe and extension configuration paths are read from `plan.md` — and the "already at
-  <version>" line names the version this run read in those bytes. Every copy left is compared,
-  whichever file it is of. The stop writes nothing, so it costs one more run.
+- **The comparison** is made once per run, of every file that has a `before/` copy left in the
+  run directory with that copy: `cmp <path> before/<path>`. Its moment depends on whether a file
+  has an `after/` copy left in the run directory when step 2 has ended for the last slug. When one
+  has, the run writes: compare before the first write of step 5, and not again before the report.
+  When none has — every slug not stopped has only current artifacts — the run has nothing to
+  write: compare before the report of step 7. A run in which every slug stopped has no copy left
+  and compares nothing. On "none" in step 4 there is no write, no report and no comparison.
+  A difference means the file changed since its copy was taken: stop the run without writing
+  anything and name the file. The report of step 7 is then not given, in either kind of run: the
+  reply names no slug as migrated or "already at <version>", and still names each slug stopped
+  before, with its file and reason. The comparison covers files this run does not write, and
+  that is intended: a current file of a migrated slug, which has no `after/`, and the files of a
+  slug whose artifacts are all current, whose copies stay because being current is not a stop. A
+  current `requirements.md` or `plan.md` can be an input of what is written — the id set for a
+  plan or recipe below 0.3.0 is built from `requirements.md`, and the recipe and extension
+  configuration paths are read from `plan.md` — and the "already at <version>" line names the
+  version this run read in those bytes, whether or not the run writes. Every copy left is
+  compared, whichever file it is of. The stop writes nothing, so it costs one more run.
 - **A copy that fails in step 5**: write no further file, restore from `before/` every file
   already written and the file whose copy failed — it may be half-written — and stop the run.
 - **A restore** — after such a failure, or after a rejection in step 6 — copies `before/<path>`
