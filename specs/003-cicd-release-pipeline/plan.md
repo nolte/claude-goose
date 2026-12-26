@@ -65,9 +65,10 @@ in flight (`FR-027`). Files hashed in `.specify/integrations/*.json` are never h
 | VI. Evidence-Backed Claims | Claims about the pipeline's guarantees are verified, and limits are stated rather than implied | **PASS** — see below |
 
 **On Principle VI, and the one claim this feature must not make.** `SC-013` asks for no floating
-references. This repository can pin its own; it cannot pin what the shared workflows call internally,
-and they call each other with `@develop` (research Finding 3). Asserting "fully pinned" would be an
-unsourced claim of exactly the kind this project forbids. The omissions record states the limit.
+references. This repository names the shared workflows by release tag, and a tag can be moved; at
+`v3.0.0` those workflows in turn reference only actions at full commit SHAs. Asserting "fully pinned"
+would be an unsourced claim of exactly the kind this project forbids. The omissions record states the
+limit.
 
 **Post-Phase-1 re-evaluation**: Re-checked after the design artifacts below. No gate changed status.
 The design adds no repository-specific value to any consumed workflow, so Principle I is unaffected.
@@ -106,13 +107,14 @@ specs/003-cicd-release-pipeline/
 │                              #   them empty by policy). Synced by the Probot Settings App
 └── release-drafter.yml        # drafting categories
 
-Taskfile.yml                   # FR-008: the single entry point the pipeline invokes
+Taskfile.yml                   # FR-008: the local entry point; CI runs the same hooks without it
 .pre-commit-config.yaml        # the static checks, runnable locally and in CI
 .vale.ini                      # FR-005: prose rules, consumed from nolte/vale-style
 .markdownlint.yaml             # FR-002: which structural rules apply, and which are disabled
 .yamllint.yml                  # FR-001: the YAML style ruleset
 requirements-ci.txt            # FR-012: pinned check-tool versions
-scripts/                       # FR-003, FR-004, FR-006, FR-033: the classes with no upstream hook
+scripts/                       # FR-003…FR-006, FR-033, portability, recipe requirement ids:
+                               #   classes with no upstream hook. Binding render's script is in process/
 .vale/config/vocabularies/
 └── project/accept.txt         # FR-005: the ONLY tracked file under .vale/ — everything else there
                                #   is synced from the pinned package. Copying .vale.ini without it
@@ -123,8 +125,9 @@ OMISSIONS.md                   # FR-030: every declared stage this repository do
 
 **Structure Decision**: Workflows are thin wrappers that call pinned shared workflows; the checks
 themselves live in `.pre-commit-config.yaml` so the identical set runs locally and in CI (`SC-004`).
-`Taskfile.yml` is the one entry point (`FR-008`), which is what makes "run the gate on a fresh
-workstation" a single command rather than a list.
+`Taskfile.yml` is the one local entry point (`FR-008`); CI runs the same hooks through pre-commit
+without calling it. One local entry point is what makes "run the gate on a fresh workstation" a
+single command rather than a list.
 
 `OMISSIONS.md` is a first-class artifact rather than a comment, because `FR-030` and `SC-012` require
 every omitted stage to be answerable — and because this feature has real omissions to declare, not
@@ -155,6 +158,6 @@ cost that must be accepted knowingly:
 
 | Tension | Why it exists | Resolution |
 |---|---|---|
-| Pin everything vs. pinning is not transitive | `SC-013` asks for no floating references; the shared workflows call each other with `@develop`, which a consumer cannot override | Pin this repository's own references to `v1.1.26`; record in `OMISSIONS.md` that the guarantee stops at the boundary. Claiming full pinning would be the unsourced assertion Principle VI forbids |
+| Pin everything vs. a tag can be moved | `SC-013` asks for no floating references; this repository names the shared workflows by tag, not by commit | Pin this repository's own references to a release tag (`v3.0.0`); record in `OMISSIONS.md` that the guarantee holds only while the tag is not moved. Claiming full pinning would be the unsourced assertion Principle VI forbids |
 | Reuse shared mechanics vs. the aggregate does not fit | `FR-028` says consume shared mechanics; `build-static-tests.yaml` runs mkdocs and chain-bench jobs against artifacts this repository does not have | Consume the individual `reusable-*` workflows. Reuse is satisfied without inventing a documentation site to keep a job happy |
 | Verify the review works vs. keep the gate fast and cheap | Feature `001`'s real value is its full review runs, but each consumes a subscription and takes minutes | The gate runs `goose run --explain` only — a real parser check at no LLM cost (`FR-006`). Full runs stay manual (`FR-031`), so the gate cannot prove the review's *findings* are still correct, only that its recipe still parses |

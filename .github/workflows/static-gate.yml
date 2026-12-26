@@ -36,7 +36,7 @@ jobs:
   # does not contradict FR-028 -- nothing about a Goose recipe check is
   # identical across repositories.
   #
-  # Produces the status context: `tooled / Tooled Checks`
+  # Produces the status context: `Tooled Checks`
   tooled:
     name: Tooled Checks
     runs-on: ubuntu-latest

@@ -7,24 +7,30 @@ means a declared key a reader or a check can locate.
 
 ## Check Class
 
-One named unit of static verification. Seven exist (`FR-001` … `FR-006`, plus link checking).
+One named unit of static verification. Eleven exist: the seven the gate started with (`FR-001` …
+`FR-007`), and four added since — recipe requirement ids, binding render, portability, and manifest
+integrity (`FR-033`).
 
 | Field | Required | Notes |
 |---|---|---|
 | `name` | yes | Reported separately so a failure names its cause (`FR-007`) |
-| `entry_point` | yes | Invoked through the task runner, never by an inline script (`FR-008`) |
+| `entry_point` | yes | A hook in `.pre-commit-config.yaml`, run locally as `task ci:<name>`. Never defined inline in a workflow |
 | `scope` | yes | Which files it examines |
 | `can_fail` | yes | Must be `true`. **A check configured so it cannot fail is not a check** (`FR-010`) |
 
 | Class | Scope | Fails when |
 |---|---|---|
-| YAML parse | every `*.yml`, `*.yaml` | A file does not parse |
-| Markdown lint | every `*.md` | A rule in the declared style is violated |
-| Recipe schema | `process/goose-implementation-review/recipe.yaml` | The recipe does not conform |
-| Link check | all internal relative links and anchors | A target does not exist |
-| Prose lint | Markdown prose | A Vale rule is violated |
-| Recipe parse | the review recipe, via `goose run --explain` | Goose's own parser rejects it |
-| Format | all files | Trailing whitespace, missing final newline, mixed line endings |
+| YAML parse and lint | every `*.yml`, `*.yaml`; the parse hook leaves out `process/` and the review fixtures, the lint hook leaves out `.specify/` | A file does not parse, or breaks the declared style |
+| Markdown lint | every `*.md` outside `.specify/`, `.claude/` and `baselines/goose/` | A rule in the declared style is violated |
+| Recipe schema | every tracked recipe: the review recipe and `recipes/<name>/recipe.yaml`, not the test fixtures | A recipe does not conform, or none is tracked |
+| Link check | relative links and same-document anchors in every `*.md` outside `.specify/` | A linked file or a same-document heading does not exist |
+| Prose lint | every tracked `*.md` outside `.specify/`, `.claude/` and `.audits/`; no style applies to `CLAUDE.md` | A Vale rule is violated, or `vale` is missing |
+| Recipe parse | the same recipes as the recipe schema class, via `goose run --explain` | Goose's own parser rejects one, none is tracked, or `goose` is missing |
+| Format | every tracked text file | Trailing whitespace, missing final newline, mixed line endings |
+| Recipe requirement ids | `SKILL.md`, `templates/` and `references/` of every skill, `project/recipes/`, `recipes/` | The old `R-<n>` id shape appears without the allow marker |
+| Binding render | every host binding of the review process | A binding differs from what its sources and template render to |
+| Portability | `process/`, `baselines/`, `skills/` | A tree is missing, or holds the repository name, an absolute path or a `specs/` reference |
+| Manifest integrity | the files hashed in `.specify/integrations/*.json` | A file is missing or differs from its hash |
 
 **Validation**: Every class is separately named in the run output. A class that only ever passes is
 suspect until a deliberately introduced defect makes it fail (`SC-002`).
@@ -42,7 +48,7 @@ A branch with a declared purpose, protection, and writer.
 
 | Branch | Role | Written by | Protection |
 |---|---|---|---|
-| `develop` | integration | Pull requests only | All seven check classes required (`FR-015`) |
+| `develop` | integration | Pull requests only | All eleven check classes required, through two contexts: `shared / Static CI Tests` and `Tooled Checks` (`FR-015`) |
 | `main` | release-presentation | Release propagation only | **Direct human push rejected** (`SC-008`) |
 | `<prefix>/*` | feature | The contributor | None; targets `develop` (`FR-017`) |
 
@@ -87,14 +93,14 @@ Every external thing the pipeline consumes (`FR-012`).
 
 | Input | Pinned to | Guarantee |
 |---|---|---|
-| `nolte/gh-plumbing` | `v1.1.26` | **This repository's references only.** The shared workflows call each other with `@develop`, which a consumer cannot override |
+| `nolte/gh-plumbing` | `v3.0.0` | **As long as the tag is not moved.** It is a tag, not a commit. Behind it, the shared workflows reference only actions at full commit SHAs |
 | `nolte/vale-style` | `v0.1.17` | Full — a package version |
 | Goose | `1.45.0` | Full — an installed version |
-| Check toolchain | exact versions in `requirements-ci.txt` | Full |
+| Check toolchain | exact versions in `requirements-ci.txt` | The tooled job and `task ci:install`. The shared job installs the `pre-commit` version its workflow pins |
 
 **Validation**: No definition in this repository contains a floating reference (`SC-013`). The
-`scope_of_guarantee` field exists because one input's pin genuinely does not extend transitively, and
-recording that is more honest than a table implying otherwise.
+`scope_of_guarantee` field exists because not every pin is unconditional, and recording that is more
+honest than a table implying otherwise.
 
 ## Omission Record
 
@@ -111,7 +117,7 @@ A stage the governing design names that this repository does not run (`FR-030`).
 | Package | No build artifact and no dependency manifest for deliverables | The repository ships something installable |
 | Documentation delivery | No documentation site | A site is added |
 | Full review runs in the gate | Each consumes a subscription and takes minutes (`FR-031`) | A non-interactive provider makes them cheap |
-| Transitive pinning | Not controllable by a consumer | `gh-plumbing` pins its internal references |
+| Pinning the shared workflows by commit | They are named by tag, and a tag can be moved | The `uses:` lines name a commit SHA, or `gh-plumbing` guarantees that release tags are immutable |
 | Release propagation completing | No portfolio App identity; the default token does not start the run | An App identity becomes available |
 
 **Validation**: For every stage the governing design names, this repository can answer "runs" or
@@ -129,5 +135,6 @@ Pinned Input ──> consumed by ──> Check Class and workflow
 Omission Record ──> explains absence of ──> Check Class or stage
 ```
 
-A Check Class never runs outside the task entry point. A Release never reaches `published` without
-the integration branch being green. `main` never receives a write except from propagation.
+A Check Class is never defined outside `.pre-commit-config.yaml`; the task entry point and both CI
+jobs invoke that one definition. A Release never reaches `published` without the integration branch
+being green. `main` never receives a write except from propagation.

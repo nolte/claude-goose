@@ -75,9 +75,10 @@ recur often enough to state up front:
 
 ## Repository state
 
-Feature 002 (`qa-documentation-base`) is specified but not implemented — it is what grows the
-baseline beyond its current ten criteria. Beyond the three trees above there is no other product
-code: no README, no dependency manifest, no compiled language. The Spec Kit scaffold
+Feature 002 (`qa-documentation-base`) is implemented except for `T024` and `T026`, which need a reader
+who did not write the material. Beyond the three trees above there are the lifecycle plugin
+(`skills/`), its recipes (`recipes/`) and the gate's `scripts/`; there is no dependency manifest and
+no compiled language. The Spec Kit scaffold
 (`.claude/skills/`, `.specify/`) drives the workflow described below.
 
 Consequences for any work here:
@@ -108,11 +109,13 @@ holds the delimitation record and the upstream dependencies. Runs are recorded i
 task ci
 ```
 
-That is the entire contract. CI runs `task ci` and nothing else, so a green run locally and a green
-run in CI mean the same thing (`SC-004`).
+That is the entire local contract; `task ci:<class>` runs one class. CI does not call `task`. It runs
+the same hook definitions through pre-commit: the shared job runs the default-stage hooks, the tooled
+job runs `recipe-parse` and `prose` by id. That shared definition is why a green run locally and a
+green run in CI mean the same thing (`SC-004`).
 
 **Never define a check inline in a workflow.** The checks live in `.pre-commit-config.yaml`; the
-Taskfile invokes them and the workflow invokes the Taskfile. A check written directly into a workflow
+Taskfile and both CI jobs invoke them from there. A check written directly into a workflow
 cannot be run before pushing, which is precisely what the gate exists to prevent. Two hooks — `prose`
 and `recipe-parse` — need Vale and Goose and are pinned to the `manual` stage, so they run in the
 tooled CI job; a hook with no `stages:` key runs in *every* stage and will silently duplicate work.
@@ -181,7 +184,7 @@ Supporting commands: `/speckit-checklist` (domain-specific quality checklist), `
 
 `.specify/workflows/speckit/workflow.yml` bundles specify → plan → tasks → implement with `type: gate` approval steps after spec and after plan; rejecting a gate aborts the run.
 
-Feature artifacts live in `specs/<NNN>-<short-name>/` (three-digit sequential prefix, per `init-options.json: feature_numbering: sequential`). Two exist: `001-goose-implementation-review` (built) and `002-qa-documentation-base` (specified only).
+Feature artifacts live in `specs/<NNN>-<short-name>/` (three-digit sequential prefix, per `init-options.json: feature_numbering: sequential`). Five exist, `001` to `005`; each one's `tasks.md` says what is still open.
 
 ## Feature state is not derived from the git branch
 

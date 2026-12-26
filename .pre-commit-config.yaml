@@ -55,8 +55,8 @@ repos:
         exclude: ^(\.specify|\.claude|baselines/goose)/
 
 
-  # Classes with no upstream hook: defined locally, invoked through the task
-  # runner so they behave identically here and in CI (FR-008).
+  # Classes with no upstream hook, defined locally. The Taskfile and both CI jobs
+  # run these same definitions, so they behave identically here and in CI.
   - repo: local
     hooks:
       - id: recipe-schema
@@ -141,9 +141,9 @@ repos:
 
       - id: manifest-integrity
         name: manifest integrity class (FR-033)
-        # `always_run`, unlike every class above. The others react to a changed
-        # file; this one must notice an edit to any of the 20 vendored files,
-        # and naming them here would duplicate the manifest it exists to read.
+        # `always_run` rather than a `files:` key: this class must notice an edit
+        # to any of the 20 vendored files, and naming them here would duplicate
+        # the manifest it exists to read.
         entry: ./scripts/check-manifest-integrity.sh
         language: system
         pass_filenames: false
