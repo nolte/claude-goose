@@ -85,5 +85,16 @@ P1 → merge → P2
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| propagation run 51968675142 refused: App lacks `workflows` permission; `main` unchanged | workflow-health-triage (class `infra`) | recorded in `OMISSIONS.md`; operator action outside the repository | run log, `REJECTION:` line | #30 stays open |
+| "It has not run at that version" false after the propagation run | diff review @ 2bbc63f4ac2bec1cde81045a26f893f25d405879 (blocking) | fixed directly | `OMISSIONS.md` | none |
+| N1 warning understated, N2 cascade gate omitted, N4 stale citation | diff review @ 2bbc63f | fixed directly | reviewer's `file:line` list | none |
+| N3 `specs/003-cicd-release-pipeline/tasks.md:127,173` | diff review @ 2bbc63f | dismissed: dated task records | - | none |
+| scope of the grant unstated; run dates; "same six files" inferred | diff review @ b0f74b59fd25ae55ca6d9845e241362b6ab7fa77 | fixed directly | `OMISSIONS.md` | none |
+| no findings | diff review @ f2f087a1a6eee1f99667f3fe3871d7434d548d36 | none | stat: 9 files, 268 insertions, 30 deletions | none |
+| shared workflow's refusal message blames the `pull_request` rule although the remote names the `workflows` permission | specialist result | not filed: upstream (`nolte/gh-plumbing`), reported to the operator | `reusable-release-cd-refresh-master.yml@v3.0.0:659-660` | none |
 
 ## Dispatch log
+
+2026-12-26 P1 dispatched to nolte-engineering:fullstack-developer — three rounds, task ci exit 0
+2026-12-26 P2 propagation dispatched by the orchestrator (run 51968675142) — refused, classified infra
+2026-12-26 security-briefed diff review by general-purpose (read-only) @ f2f087a — no blocking finding
