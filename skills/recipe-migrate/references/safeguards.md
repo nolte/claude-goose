@@ -84,7 +84,7 @@ file — and still stops the slug.
   reply names no slug as migrated or "already at <version>", and still names each slug stopped
   before, with its file and reason. The comparison covers files this run does not write, and
   that is intended: a current file of a migrated slug, which has no `after/`, and the files of a
-  slug reported "already at <version>", whose copies stay because that report is not a stop. A
+  slug whose artifacts are all current, whose copies stay because being current is not a stop. A
   current `requirements.md` or `plan.md` can be an input of what is written — the id set for a
   plan or recipe below 0.3.0 is built from `requirements.md`, and the recipe and extension
   configuration paths are read from `plan.md` — and the "already at <version>" line names the

@@ -157,15 +157,16 @@ step 7.
    answers. Write the answer verbatim in the permitted shape, and record in the artifact's comment
    that the author gave it during this migration and the basis the author names for it. "I don't
    know" is the answer `none`, not a reason to fill the field from another date in the file.
-4. **Confirm.** Add the provenance record to every changed file as `references/transforms.md`
-   §Provenance describes. Then show every diff, for every slug not stopped, in one message, with the
-   tier line — "Tier 2, recorded down from Tier 3: the transforms were settled when they were
-   recorded; verification is the parser and `validate`." — and ask one question: write all of
-   them, or none. Each diff is `before/<path>` against `after/<path>`, and it shows a reworded
-   earlier migration record like any other change; one that says the migration was attempted, made
-   in part or taken back is also pointed out, as `references/transforms.md` §Earlier migration
-   records says. For each slug whose asked `Teach-back` is `none` under `State: confirmed`, say in
-   that message, before the question: the migrated artifact fails `validate` on its `State` item;
+4. **Confirm** — only in a run that has something to write. Add the provenance record to every
+   changed file as `references/transforms.md` §Provenance describes. Then show every diff, for
+   every slug not stopped, in one message, with the tier line — "Tier 2, recorded down from
+   Tier 3: the transforms were settled when they were recorded; verification is the parser and
+   `validate`." — and ask one question: write all of them, or none. Each diff is `before/<path>`
+   against `after/<path>`, and it shows a reworded earlier migration record like any other change;
+   one that says the migration was attempted, made in part or taken back is also pointed out, as
+   `references/transforms.md` §Earlier migration records says. For each slug whose asked
+   `Teach-back` is `none` under `State: confirmed`, say in that message, before the question: the
+   migrated artifact fails `validate` on its `State` item;
    step 6 reports that and restores nothing; and the next run that has to migrate this
    `requirements.md` — after a later format step — stops this slug at its pre-check until the author
    has settled `State` through `recipe-requirements-elicit` operation `elicit` — this skill never
