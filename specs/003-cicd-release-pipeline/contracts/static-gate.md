@@ -27,7 +27,7 @@ workflow file cannot be run by a contributor before pushing, which is what `SC-0
 | Recipe schema | `task ci:recipe-schema` | A recipe violates its schema |
 | Link check | `task ci:links` | An internal relative link or anchor has no target |
 | Prose lint | `task ci:prose` | A Vale rule is violated |
-| Recipe parse | `task ci:recipe-parse` | `goose run --recipe … --explain` rejects the recipe |
+| Recipe parse | `task ci:recipe-parse` | `goose run --recipe … --explain` rejects a recipe |
 | Format | `task ci:format` | Trailing whitespace, missing final newline, mixed line endings |
 
 **Each is reported as a separately named unit** (`FR-007`). A single aggregate "checks failed" tells

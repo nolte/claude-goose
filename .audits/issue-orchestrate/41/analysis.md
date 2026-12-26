@@ -87,5 +87,11 @@ P1 → P2 → P3
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
 | `ci:recipe-schema` / `ci:recipe-parse` skip `recipes/baseline-drift-check/recipe.yaml`, which their hooks check | class sweep | planned as P2 | `git ls-tree -r --name-only origin/develop \| grep -E '<hook files regex>'` lists two files; the targets pass one | #41 |
+| No blocking finding; stage flags, `files:` matches, removed var, Taskfile structure confirmed | diff review @ 6abbbfb (nolte-shared:cicd-pipeline-reviewer) | no action | read of the six named files | — |
+| Recipe targets pass vacuously when the hook pattern matches nothing | diff review @ 6abbbfb | filed | pre-commit reports Skipped, exit 0, on an empty match | #42 |
+| `specs/004-portable-process-logic/tasks.md:100`, `plan.md:161` name the removed `RECIPE` var | diff review @ 6abbbfb | fixed directly | `git grep RECIPE` | #41 |
+| `static-gate.md:30` still singular | diff review @ 6abbbfb | fixed directly | read | #41 |
 
 ## Dispatch log
+2026-12-26 P1, P2 generalist remediation — three targets delegate to their hooks; task ci green, task ci:prose Passed (pre-fix: 1922 errors)
+2026-12-26 P3 no guard (operator, single gate) — note posted to #41
