@@ -121,12 +121,12 @@ for it — or no
 missing or unreadable, such as the origin
 lifecycle version of a plan or recipe → stop that slug, name the file. A temporary directory that
 lies inside the working repository → stop. A file that changed since the run read it, or is missing
-or unreadable by then → stop the run, write nothing and give no report: the reply names every such
-file and each slug stopped before, and no slug as migrated or already current. Each file of a slug
-not stopped is compared once with the copy taken when it was read, all of them before the stop is
-given: before the first write, or before the report in a run that has nothing to write; a declined
-run compares nothing. A write or a restore that fails → restore what can be restored, keep the
-temporary directory and name its path.
+or unreadable when it is compared → stop the run, write nothing and give no report: the reply names
+every such file and each slug stopped before, and no slug as migrated or already current. Each file
+of a slug not stopped is compared once with the copy taken when it was read, all of them before the
+stop is given: before the first write, or before the report in a run that has nothing to write; a
+declined run compares nothing. A write or a restore that fails → restore what can be restored, keep
+the temporary directory and name its path.
 Every stop of one slug happens before any write and leaves the other slugs of the run to proceed;
 only a failed write, or a rejection by the parser or `validate` after the write, restores every file
 of the run. An author's "I don't know" for an asked

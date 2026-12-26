@@ -80,19 +80,19 @@ file — and still stops the slug.
   write: compare before the report of step 7. A run in which every slug stopped has no copy left
   and compares nothing. On "none" in step 4 there is no write, no report and no comparison.
   Every copy left is compared, whichever file it is of, before any stop is given: the comparison
-  does not end at the first file that changed. A file changed since its copy was taken when its
-  `cmp` exits non-zero — the bytes differ, or the file is missing or unreadable at its path, which
-  does not show that it still holds them. When at least one file changed, stop the run without
-  writing anything and name every changed file. The report of step 7 is then not given, in either
-  kind of run: the reply names no slug as migrated or "already at <version>", and still names
-  each slug stopped before, with its file and reason. The comparison covers files this run does
-  not write, and that is intended: a current file of a migrated slug, which has no `after/`, and
-  the files of a slug whose artifacts are all current, whose copies stay because being current is
-  not a stop. A current `requirements.md` or `plan.md` can be an input of what is written — the
-  id set for a plan or recipe below 0.3.0 is built from `requirements.md`, and the recipe and
-  extension configuration paths are read from `plan.md` — and the "already at <version>" line
-  names the version this run read in those bytes, whether or not the run writes. The stop writes
-  nothing, so it costs one more run.
+  does not end at the first file that changed. A file counts as changed since its copy was taken
+  when its `cmp` exits non-zero — the bytes differ, or `cmp` could not read the file at its path
+  or its copy, which does not show that the file still holds them. When at least one file changed,
+  stop the run without writing anything and name every changed file. The report of step 7 is then
+  not given, in either kind of run: the reply names no slug as migrated or "already at
+  <version>", and still names each slug stopped before, with its file and reason. The comparison
+  covers files this run does not write, and that is intended: a current file of a migrated slug,
+  which has no `after/`, and the files of a slug whose artifacts are all current, whose copies
+  stay because being current is not a stop. A current `requirements.md` or `plan.md` can be an
+  input of what is written — the id set for a plan or recipe below 0.3.0 is built from
+  `requirements.md`, and the recipe and extension configuration paths are read from `plan.md` —
+  and the "already at <version>" line names the version this run read in those bytes, whether or
+  not the run writes. The stop writes nothing, so it costs one more run.
 - **A copy that fails in step 5**: write no further file, restore from `before/` every file
   already written and the file whose copy failed — it may be half-written — and stop the run.
 - **A restore** — after such a failure, or after a rejection in step 6 — copies `before/<path>`
