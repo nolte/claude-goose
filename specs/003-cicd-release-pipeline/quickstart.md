@@ -112,18 +112,19 @@ Approve a pull request with all required checks green.
 
 **Expected**: It merges into `develop` without a manual click.
 
-## Scenario 8 — Publication refuses in all three cases (US3, SC-010)
+## Scenario 8 — Publication refuses without a drafter-produced draft (US3, SC-010)
 
-Run the publish workflow three times, provoking each refusal:
+Run the publish workflow twice, provoking each refusal:
 
 1. A tag with no drafter-produced draft.
 2. A hand-crafted tag.
-3. A tag while required checks on `develop` are red.
 
 **Expected**: Each refuses with an actionable message.
 
-**Fails if**: any succeeds. Publishing over a red gate makes the gate advisory; publishing a
-hand-crafted tag makes provenance unattributable.
+**Fails if**: any succeeds. Publishing a hand-crafted tag makes provenance unattributable.
+
+Red required checks on `develop` do not cause a refusal: the shared workflow reads no CI status. See
+`OMISSIONS.md` § "The publish does not read CI status".
 
 ## Scenario 9 — Dry run validates without publishing (FR-022)
 

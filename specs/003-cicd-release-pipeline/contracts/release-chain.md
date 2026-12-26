@@ -39,7 +39,7 @@ tag**. The tag's provenance is the drafter and only the drafter.
 **Deliberate by construction.** `workflow_dispatch` means a release cannot happen as a side effect of
 a merge (`FR-019`).
 
-### The three refusals
+### The refusals
 
 The operation refuses, with an actionable message, when (`SC-010`):
 
@@ -47,7 +47,9 @@ The operation refuses, with an actionable message, when (`SC-010`):
 |---|---|---|
 | 1 | No open draft produced by the drafter exists for the tag (`FR-020`) | Publishing something the drafter did not produce means publishing notes nobody accumulated |
 | 2 | The tag was hand-crafted (`FR-021`) | The publish operation must **never** create or rewrite a tag. A tag that appears without the drafter has unattributable provenance |
-| 3 | Required checks on the integration branch are not green | Publishing over a red gate makes the gate advisory |
+
+A third refusal, on required checks that are not green, was planned and **does not exist**: the shared
+workflow reads no CI status (`OMISSIONS.md` § "The publish does not read CI status").
 
 **No operator ever runs a release-editing command against the release directly** (`SC-009`). The
 existence of `dry_run` removes the last excuse for doing so.
@@ -75,6 +77,10 @@ remedy is a portfolio-level change outside this feature.
 The repository declares that it has **no version-bearing files** (`FR-025`). Nothing in the working
 tree states a release version, so nothing needs bumping and no file may be treated as authoritative
 for one. The tag is the version.
+
+The declaration is `.github/release-automation.yml` with an empty `version_bearing_files` list. The
+shared publish workflow reads it; without it, the workflow infers two files from the plugin manifest
+and fails (`OMISSIONS.md` § "Version-bearing files").
 
 ## Concurrency
 

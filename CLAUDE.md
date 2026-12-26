@@ -97,7 +97,10 @@ owns one phase and carries only what is Goose-specific; generic work is delegate
 skill fails closed when that plugin is absent. `recipe-audit` invokes
 `process/goose-implementation-review/bindings/claude-code/run.sh` and adds nothing normative — a skill
 that performed the review from `process.md` would be an authored third binding. `plugin.json`
-deliberately has no `version`; the lifecycle's own semver is `skills/VERSION.md`. `skills/README.md`
+deliberately has no `version`; the lifecycle's own semver is `skills/VERSION.md`.
+`.github/release-automation.yml` declares that to the release workflow as an empty list, and the two
+must stay in step: without the file a publish fails on the missing key, and a version added without an
+entry there is never aligned to the release tag. `skills/README.md`
 holds the delimitation record and the upstream dependencies. Runs are recorded in
 `tests/goose-implementation-review/RESULTS.md` under "Feature 005".
 

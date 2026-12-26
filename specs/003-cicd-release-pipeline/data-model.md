@@ -70,13 +70,15 @@ than a silent permanent loss.
 | `triggered_by` | yes | Surfaced in the run (`FR-023`) |
 
 **State transitions**: `absent → draft → published`. The publish operation performs exactly the
-second transition and **refuses** in three cases (`SC-010`):
+second transition and **refuses** in these cases (`SC-010`):
 
 | Refusal | Condition |
 |---|---|
 | No draft | No draft produced by the drafting mechanism exists for the tag (`FR-020`) |
 | Hand-crafted tag | The tag was not produced by the drafter (`FR-021`) |
-| Failing checks | Required checks on the integration branch are not green |
+
+It does not refuse on failing checks: the shared workflow reads no CI status (`OMISSIONS.md`
+§ "The publish does not read CI status").
 
 **Validation**: A published release is never rewritten. The publish operation does not create tags,
 which is what keeps the tag's provenance attributable to the drafter alone.
@@ -136,5 +138,5 @@ Omission Record ──> explains absence of ──> Check Class or stage
 ```
 
 A Check Class is never defined outside `.pre-commit-config.yaml`; the task entry point and both CI
-jobs invoke that one definition. A Release never reaches `published` without the integration branch
-being green. `main` never receives a write except from propagation.
+jobs invoke that one definition. Required checks guard the merge into the integration branch, not the
+step to `published`, which reads no CI status. `main` never receives a write except from propagation.

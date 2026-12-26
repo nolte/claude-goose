@@ -400,6 +400,43 @@ The repository declares that it has **none** (`FR-025`). No file in the working 
 version, nothing needs bumping, and no file may be treated as authoritative for one. The tag is the
 version.
 
+**Since 2026-12-26 the release workflow reads that declaration.** `.github/release-automation.yml`
+carries `version_bearing_files: []`. The shared publish workflow looks there first and infers the files
+from the project type only when that file is absent. Until then the declaration was only this
+paragraph, which no workflow reads.
+
+**Measured on 2026-12-26: without the file, the publish fails.** Run `51965651097`, a dry run for
+`v0.1.1` on `develop` at `5ffb984` with the shared workflow at `v3.0.0`, detected two files and then
+stopped in the step `Align version-bearing files (primary path)`:
+
+```text
+Detected project type: claude-plugin (2 version-bearing file(s))
+KeyError: 'version'
+```
+
+The shared workflow found `.claude-plugin/plugin.json`, and from that expected `version` there and
+`metadata.version` in `.claude-plugin/marketplace.json`. Neither key exists, on purpose. The plugin
+manifest arrived with feature `005` on 2026-11-04 (`7c72960`), after the previous publish run of
+2026-08-01, so no earlier run could have shown this. The dry run wrote nothing: it failed before the
+step's commit and push, `develop` still pointed at `5ffb984` afterwards, and `v0.1.1` was still a draft.
+
+**What an empty list does**, read from the shared workflow at `v3.0.0` and confirmed by running its
+detection script locally against this repository's plugin manifests: the count is `0`, and the three
+steps that prepare, align and verify are skipped on that value. No later step needs an entry.
+
+**Not yet established:**
+
+- Whether the steps after the alignment pass, because no run at `v3.0.0` has reached them. They check
+  the release notes with Vale and the documentation for freshness. The second exits early in a
+  repository without a `docs/` directory, which is the case here; that is read from the source, not
+  observed. The publish checks out `develop`, so this is measurable only once the declaration is on
+  that branch.
+- Whether the propagation to `main` succeeds at `v3.0.0`. It has not run at that version. It does not
+  read this declaration, so its result is a separate measurement.
+
+**Revisit when**: a file starts to state a release version. It then needs an entry in
+`.github/release-automation.yml`; adding only the version leaves the release workflow unaware of it.
+
 ### Skill frontmatter validation
 
 **Omitted as a gate class, run as a recorded manual step.** The five skills under `skills/` are checked
