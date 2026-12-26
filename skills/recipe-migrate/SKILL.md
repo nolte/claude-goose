@@ -93,7 +93,7 @@ A missing or unreadable version field in 4 or 6 is a stop for that slug, naming 
 field — never a guess from the file's shape or date. An artifact above the installed version is a
 stop too: there is no downgrade.
 
-**A stop for a slug ends that slug alone.** It happens before the first write — at a precondition,
+**A stop for a slug ends that slug alone.** It happens before any write — at a precondition,
 at a pre-check of step 2, or where a transform names a stop: nothing of the slug is shown for
 approval or written, the reply names the file and the reason, and the other slugs of the run go on.
 The first reason found, in the order of this section and of step 2, ends the checking of that slug;
@@ -106,16 +106,23 @@ steps 3 to 7 take the slugs not stopped together. Read `references/safeguards.md
 precondition 4: from there on each artifact of a chosen slug is copied into the run directory when
 precondition 4 or 6 reads the file.
 
+**A run with nothing to write** is one in which no file has an `after/` copy left in the run
+directory when step 2 has ended for the last slug: every slug not stopped has only current
+artifacts. Steps 3 to 6 then do nothing — step 3 asks nothing, step 4 shows no diff and asks no
+question, step 5 writes nothing, step 6 validates nothing. The run makes the comparison of
+`references/safeguards.md` §The run directory, which can stop it, and then gives the report of
+step 7.
+
 ## Procedure
 
 1. **Detect.** Per slug, read `requirements.md` and `plan.md`, the recipe path from the plan header,
    and the extension configurations the plan names. The **target** is the `to` version of the last
    step in `references/transforms.md`, which can lie below the installed version: a version step
    that changed no artifact format has no transform. An artifact at or above the target is current
-   and is left alone, its version unchanged; when all of a slug's artifacts are current, report
-   "already at <version>" with the recorded version, write nothing, and go to the next slug. A slug
-   with a plan but no recipe yet is migrated without one, and the report says the parser had nothing
-   to check.
+   and is left alone, its version unchanged; when all of a slug's artifacts are current, compose
+   and write nothing for it and go to the next slug: step 7 reports it "already at <version>" with
+   the recorded version, and only when the run reaches that report. A slug with a plan but no
+   recipe yet is migrated without one, and the report says the parser had nothing to check.
 2. **Pre-check, then chain the transforms.** Before composing anything for a slug, check its
    artifacts as they are; either check can stop the slug. `references/safeguards.md` holds the
    sorting of the `validate` pre-check.
@@ -163,11 +170,11 @@ precondition 4 or 6 reads the file.
    `requirements.md` — after a later format step — stops this slug at its pre-check until the author
    has settled `State` through `recipe-requirements-elicit` operation `elicit` — this skill never
    changes it. On "none", write nothing and stop.
-5. **Write** every file exactly as shown: first compare every file that has a `before/<path>` copy
-   left in the run directory with that copy, also one this run does not write, and stop the run,
-   writing nothing, when one changed since its copy was taken; then copy each `after/<path>` left
-   in the run directory to its path. Do not compose it again. When a copy fails, restore what was
-   written and keep the run directory, as `references/safeguards.md` says.
+5. **Write** every file exactly as shown: first make the comparison of
+   `references/safeguards.md` §The run directory, which stops the run, writing nothing, when a file
+   changed since its `before/<path>` copy was taken; then copy each `after/<path>` left in the run
+   directory to its path. Do not compose it again. When a copy fails, restore what was written and
+   keep the run directory, as `references/safeguards.md` says.
 6. **Validate** with the host, once per migrated recipe:
 
    ```sh
@@ -200,7 +207,9 @@ precondition 4 or 6 reads the file.
    format step — stops it at the pre-check until the author has settled `State` through
    `recipe-requirements-elicit` operation `elicit`. Say that `recipe-plan` and `recipe-implement`
    accept the migrated artifacts again, and that the run is recorded wherever the working
-   repository keeps its run log — this skill writes no log.
+   repository keeps its run log — this skill writes no log. A run the comparison stopped gives no
+   report: its reply names the changed file and each slug stopped before, with its file and reason,
+   and names no slug as migrated or "already at <version>".
 
 ## Output
 
@@ -208,9 +217,12 @@ Per slug either `migrated`: the changed files on disk, the recipe accepted by th
 `already at <version>`: nothing written. Or `stopped`: a precondition, a pre-check of step 2 or a
 stop a transform names ended this slug, named with its file in the reply; nothing of it written. Or
 `rejected`: the parser or `validate` output in the reply, and every file of the run as it was
-before. Or nothing, when the author declined. Inside the working repository no file other than the
-artifacts of the chosen slugs is written; the run directory lies outside it and is gone when the
-run ends, unless a write or a restore failed — then the reply names its path.
+before. Or nothing, when the author declined. Or, for the whole run, the file the comparison found
+changed since this run read it, named in the reply: nothing written, no report, and no slug named
+`migrated` or `already at <version>` — also when the run had nothing to write. Inside the working
+repository no file other than the artifacts of the chosen slugs is written; the run directory lies
+outside it and is gone when the run ends, unless a write or a restore failed — then the reply names
+its path.
 
 ## Gotchas
 
