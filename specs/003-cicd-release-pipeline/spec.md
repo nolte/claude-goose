@@ -287,11 +287,13 @@ commit.
 
 ### Key Entities
 
-- **Static check class**: A named, independently reported unit of verification (YAML syntax, YAML
-  style, Markdown structure, schema conformance, link resolution, prose style, recipe parse). Carries
+- **Static check class**: A named, independently reported unit of verification. Eleven exist: format,
+  YAML syntax and style, Markdown structure, prose style, recipe schema, recipe parse, link
+  resolution, recipe requirement ids, binding render, portability, and manifest integrity. Carries
   a pinned tool version and a committed configuration.
-- **Gate entry point**: The single declared invocation that runs the static check classes. Consumed
-  identically by a contributor locally and by the pipeline.
+- **Gate entry point**: The single declared invocation that runs the static check classes for a
+  contributor locally. The pipeline runs the same check definitions without it (`OMISSIONS.md`
+  § "The pipeline does not call the task entry point").
 - **Branch role declaration**: The committed statement of which branch integrates work, which branch
   presents releases, what protects each, and which checks are required.
 - **Draft release**: The accumulating, unpublished release on the integration branch, whose notes are
@@ -306,10 +308,10 @@ commit.
 
 ### Measurable Outcomes
 
-- **SC-001**: Every pull request receives a pass/fail verdict on all eight static check classes, and
+- **SC-001**: Every pull request receives a pass/fail verdict on all eleven static check classes, and
   a contributor can name the failing class from the check names alone without opening a log.
 - **SC-002**: A contributor who introduces one defect per check class sees exactly the corresponding
-  check fail and every other check pass — eight of eight classes are individually falsifiable.
+  check fail and every other check pass — eleven of eleven classes are individually falsifiable.
 - **SC-003**: The same commit produces the same verdict on two consecutive runs, including one run
   with caching disabled.
 - **SC-004**: A contributor running the repository's gate entry point on a fresh workstation obtains

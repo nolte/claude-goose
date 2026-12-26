@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Portability class.
 #
-# Verifies Constitution Principle I: process/ and baselines/ must be usable in a
-# foreign repository without editing them. Anything subject- or
+# Verifies Constitution Principle I: process/, baselines/ and skills/ must be
+# usable in a foreign repository without editing them. Anything subject- or
 # repository-specific must arrive as a declared input.
 #
 # The three checks are specified in tests/goose-implementation-review/PORTABILITY.md
@@ -11,7 +11,7 @@
 # reusable tree, and a shell script is precisely where an absolute path gets
 # hard-coded during debugging.
 #
-# Check 3 scans BOTH trees. An earlier version scanned only process/ and passed
+# Every check scans all three trees. An earlier version scanned only process/ and passed
 # while baselines/ held a real violation; PORTABILITY.md records that under
 # "Guard history". A passing check with the wrong scope is more dangerous than
 # no check, since it is reported as evidence.

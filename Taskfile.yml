@@ -1,9 +1,12 @@
 ---
-# The single entry point the pipeline invokes (FR-008).
+# The local entry point to the static gate (FR-008).
 #
-# CI runs `task ci` and nothing else. No check is defined inline in a workflow,
-# because a check that exists only in CI cannot be run before pushing — which
-# is what SC-004 forbids.
+# CI does not call `task`. It runs the same hook definitions, from
+# .pre-commit-config.yaml, through pre-commit. Every target here delegates to
+# those hooks, so there is one definition of each check.
+#
+# No check is defined inline in a workflow, because a check that exists only in
+# CI cannot be run before pushing — which is what SC-004 forbids.
 
 version: "3"
 
@@ -15,7 +18,7 @@ tasks:
     silent: true
 
   ci:
-    desc: Run the full static gate, exactly as CI does
+    desc: Run the full static gate — the same hooks CI runs
     cmds:
       # Two stages: the default hooks run on any runner; the manual-stage ones
       # need vale and goose and run in the tooled CI job. Locally both run, so
@@ -50,7 +53,7 @@ tasks:
       - pre-commit run prose --hook-stage manual --all-files
 
   ci:format:
-    desc: "Format class (FR-007)"
+    desc: "Format class"
     cmds:
       - pre-commit run trailing-whitespace --all-files
       - pre-commit run end-of-file-fixer --all-files
@@ -70,4 +73,24 @@ tasks:
   ci:links:
     desc: "Internal link class (FR-004) — relative paths and anchors, offline"
     cmds:
-      - ./scripts/check-internal-links.sh
+      - pre-commit run internal-links --all-files
+
+  ci:recipe-requirement-ids:
+    desc: "Recipe requirement id class — refuses the old R-<n> shape"
+    cmds:
+      - pre-commit run recipe-requirement-ids --all-files
+
+  ci:binding-render:
+    desc: "Binding render class — host bindings match their sources"
+    cmds:
+      - pre-commit run binding-render --all-files
+
+  ci:portability:
+    desc: "Portability class — no repository-specific value in the reusable trees"
+    cmds:
+      - pre-commit run portability --all-files
+
+  ci:manifest-integrity:
+    desc: "Manifest integrity class (FR-033) — vendored files match their hashes"
+    cmds:
+      - pre-commit run manifest-integrity --all-files

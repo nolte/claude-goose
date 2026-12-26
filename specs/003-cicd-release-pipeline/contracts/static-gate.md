@@ -7,28 +7,37 @@ request targeting the integration branch.
 
 ## Invocation
 
-**One entry point.** Every check runs through the task runner, in CI and locally, with the same
-definitions:
+**One set of definitions.** Every check is defined once, in `.pre-commit-config.yaml`. Locally they
+run through the task runner:
 
 ```sh
 task ci          # everything the gate runs
 task ci:yaml     # a single class, for iteration
 ```
 
-CI calls `task ci`. It does **not** re-implement checks inline. A check that exists only in a
-workflow file cannot be run by a contributor before pushing, which is what `SC-004` forbids.
+CI does not call `task`. Its two jobs run the same hooks through pre-commit: `shared / Static CI Tests`
+runs the nine default-stage classes, and `Tooled Checks` runs `recipe-parse` and `prose` by id. CI
+does **not** re-implement checks inline. A check that exists only in a workflow file cannot be run by
+a contributor before pushing, which is what `SC-004` forbids.
 
-## The seven classes
+## The eleven classes
 
 | Class | Entry point | Fails when |
 |---|---|---|
-| YAML parse | `task ci:yaml` | Any `*.yml`/`*.yaml` does not parse |
+| YAML parse and lint | `task ci:yaml` | Any `*.yml`/`*.yaml` does not parse, or breaks a declared style rule |
 | Markdown lint | `task ci:markdown` | A declared style rule is violated |
-| Recipe schema | `task ci:recipe-schema` | A recipe violates its schema |
-| Link check | `task ci:links` | An internal relative link or anchor has no target |
-| Prose lint | `task ci:prose` | A Vale rule is violated |
-| Recipe parse | `task ci:recipe-parse` | `goose run --recipe … --explain` rejects a recipe |
+| Recipe schema | `task ci:recipe-schema` | A recipe violates a documented field or parameter rule, or no recipe is tracked |
+| Link check | `task ci:links` | A relative link names a missing file, or a same-document anchor has no heading |
+| Prose lint | `task ci:prose` | A Vale rule is violated, or `vale` is not installed |
+| Recipe parse | `task ci:recipe-parse` | `goose run --recipe … --explain` rejects a recipe, no recipe is tracked, or `goose` is not installed |
 | Format | `task ci:format` | Trailing whitespace, missing final newline, mixed line endings |
+| Recipe requirement ids | `task ci:recipe-requirement-ids` | A lifecycle skill or recipe artifact uses the old `R-<n>` id shape without the allow marker |
+| Binding render | `task ci:binding-render` | A host binding differs from what its sources and template render to |
+| Portability | `task ci:portability` | A reusable tree is missing, or holds the repository name, an absolute path or a `specs/` reference |
+| Manifest integrity | `task ci:manifest-integrity` | A file vendored by the `specify` CLI is missing or differs from its recorded hash |
+
+`check-hooks-apply` also runs in the gate, but it is a guard and not a class: it fails when a hook's
+file pattern matches nothing, which would otherwise skip that hook and exit 0.
 
 **Each is reported as a separately named unit** (`FR-007`). A single aggregate "checks failed" tells
 a contributor nothing about where to look.
@@ -51,7 +60,7 @@ a contributor nothing about where to look.
 
 `goose run --recipe <file> --explain` loads and validates a recipe without any model call. It is the
 only check here that exercises the *host's own* parser rather than a schema this project wrote, which
-makes it the strongest of the seven — and it costs nothing.
+makes it the strongest of the eleven — and it costs nothing.
 
 Feature `001` measured that five of its ten baseline criteria are enforced by exactly this parser. A
 recipe that fails this check would fail at run time for every consumer.
@@ -61,9 +70,10 @@ recipe that fails this check would fail at run time for every consumer.
 The same commit must produce the same verdict on two consecutive runs, including one with a cold
 cache (`FR-011`, `SC-003`).
 
-**Stated limit**: this holds against a fixed state of the shared workflow repository. Those workflows
-call each other with `@develop`, which a consumer cannot pin (research Finding 3). The guarantee is
-therefore conditional, and `OMISSIONS.md` says so rather than the gate implying otherwise.
+**Stated limit**: this holds as long as the `v3.0.0` tag of the shared workflow repository is not
+moved, because this repository names the workflows by tag. The guarantee is therefore conditional.
+`OMISSIONS.md` § "Transitive pinning" says so, and lists what the workflows reference at that tag,
+rather than the gate implying otherwise.
 
 ## What the gate deliberately does not verify
 

@@ -110,8 +110,8 @@ task ci
 ```
 
 That is the entire static gate: format, YAML, Markdown, prose, recipe schema, recipe parse,
-internal links, portability of the reusable trees, and manifest integrity. CI runs the same
-command. A change to the process is released only after the process has reviewed its own directory
+internal links, recipe requirement ids, binding render, portability of the reusable trees, and
+manifest integrity. CI runs the same hook definitions through pre-commit. A change to the process is released only after the process has reviewed its own directory
 and produced no findings; the runs that happened are recorded in
 [`tests/goose-implementation-review/RESULTS.md`](tests/goose-implementation-review/RESULTS.md),
 and a scenario absent from that file has not been run.

@@ -15,7 +15,9 @@ This is a validation guide, not a setup guide.
 
 Open a pull request against `develop` changing one Markdown file.
 
-**Expected**: All seven check classes report, each separately named, with a pass/fail verdict.
+**Expected**: All eleven check classes report a pass/fail verdict, each separately named in the run
+output of two contexts: `shared / Static CI Tests` (nine classes) and `Tooled Checks` (prose and
+recipe parse).
 
 **Fails if**: any class is missing, or the run was skipped by a path filter. A path filter is a
 decision that some changes need no verification.
@@ -26,13 +28,17 @@ Introduce exactly one defect per class, one at a time:
 
 | Class | Defect to introduce |
 |---|---|
-| YAML parse | Unbalanced quote in any `*.yml` |
+| YAML parse and lint | Unbalanced quote in a `*.yml` that is not a recipe, such as `.github/release-drafter.yml` |
 | Markdown lint | A violation of the declared style |
-| Recipe schema | Remove a required field from the review recipe |
+| Recipe schema | Set `title: ""` in the review recipe. Removing the field fails recipe parse as well |
 | Link check | A relative link to a file that does not exist |
 | Prose lint | A word the Vale style rejects |
-| Recipe parse | Break the recipe so `goose run --explain` rejects it |
+| Recipe parse | Declare a required parameter that the recipe never uses |
 | Format | Trailing whitespace |
+| Recipe requirement ids | The id `R-3` in a skill's `SKILL.md` |
+| Binding render | A hand-edited line in `bindings/claude-code/run.sh` |
+| Portability | An absolute home directory path in `skills/README.md` |
+| Manifest integrity | A comment added to `.specify/scripts/bash/common.sh` |
 
 **Expected**: Exactly the corresponding check fails, and the others pass.
 
@@ -45,8 +51,8 @@ Re-run the gate on the same commit, once with a cold cache.
 
 **Expected**: Identical verdict.
 
-**Note the stated limit**: this holds against a fixed state of the shared workflow repository, whose
-workflows call each other with `@develop`. See `OMISSIONS.md`.
+**Note the stated limit**: this holds as long as the `v3.0.0` tag of the shared workflow repository is
+not moved. This repository names those workflows by tag, not by commit. See `OMISSIONS.md`.
 
 ## Scenario 4 — Same checks locally (SC-004)
 
@@ -56,7 +62,7 @@ On a fresh workstation:
 task ci
 ```
 
-**Expected**: The same seven classes, the same verdict as CI.
+**Expected**: The same eleven classes, the same verdict as CI.
 
 **Fails if**: a check exists only in a workflow file. A contributor cannot then verify before
 pushing, which turns CI into the first place defects surface.
@@ -151,16 +157,21 @@ grep -rn 'uses:.*@\(develop\|main\|master\)$' .github/
 
 **Expected**: No matches.
 
-**Note**: this checks **this repository's** definitions. The shared workflows' internal references
-are outside a consumer's control and are recorded as a stated limit, not claimed as pinned.
+**Note**: this checks **this repository's** definitions, and only for branch names. The shared
+workflows are referenced by tag, and a tag can be moved. `OMISSIONS.md` records that as a stated
+limit.
 
 ## Scenario 13 — Portability (FR-032, SC-014)
 
 Copy the added artifacts into a second repository and run `task ci`.
 
-**Expected**: It runs without editing any of them.
+**Expected**: Every class whose subject exists there runs without editing its artifacts. A class whose
+subject is absent fails rather than skips, and the consumer removes its hook. `OMISSIONS.md`
+§ "Portability: measured in a second repository" records, with dates, which classes that affects and
+what to remove.
 
-**Fails if**: anything must be changed. That is a Principle I violation, not a configuration step.
+**Fails if**: a class whose subject exists needs an edit other than those `OMISSIONS.md` records. That
+is a Principle I violation, not a configuration step.
 
 ## Release gate
 

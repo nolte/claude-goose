@@ -317,6 +317,35 @@ the file cannot fire.
 on merge-time protection alone. The fix belongs upstream — a consumer cannot add a guard to a
 workflow it only calls.
 
+### The pipeline does not call the task entry point
+
+**Recorded 2026-12-26: `FR-008` is not met literally.** It requires the pipeline to invoke each check
+through the repository's declared task entry point. No CI job calls `task`. Several documents said
+that CI runs `task ci` and nothing else; they were wrong and are corrected.
+
+| CI job | What it runs |
+|---|---|
+| `shared / Static CI Tests` | `pre-commit run --all-files` over this repository's `.pre-commit-config.yaml`, from the pinned upstream workflow |
+| `Tooled Checks` | `pre-commit run recipe-parse` and `pre-commit run prose`, by hook id |
+
+**Why**: the shared job is the upstream workflow `reusable-pre-commit.yaml`, consumed by pinned
+reference, as `FR-028` requires; here that reference is a tag. It cannot call this repository's
+Taskfile. Only the tooled job could, at the price of installing `task` on the runner, and the two
+jobs would then differ for no gain.
+
+**What does hold**: each check has one definition, in `.pre-commit-config.yaml`. `task ci` and both
+CI jobs invoke that definition, and no workflow defines a check inline. That is what `FR-008` is for
+and what `SC-004` rests on. The definitions are shared, the tools that run them are not in every case:
+the shared job installs the `pre-commit` version its workflow pins (`4.7.0` at `v3.0.0`), while
+`requirements-ci.txt` pins `4.5.0`, and `task ci` uses whichever Vale and Goose the workstation has.
+
+**Also not met literally**: `FR-007` and `SC-001` ask that the failing class be named without opening
+the log. Two contexts carry the eleven classes, so the check names show only which job failed; each
+class is named separately in the run output, which is the log.
+
+**Revisit when**: `FR-008` is reworded to require one shared definition, or `gh-plumbing` offers a
+shared workflow that calls a consumer's task entry point.
+
 ### Branch-prefix conformance
 
 The five prefixes the governing branching model requires — `feat/`, `fix/`, `docs/`, `chore/`,

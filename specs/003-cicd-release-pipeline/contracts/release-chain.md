@@ -3,7 +3,7 @@
 **Feature**: `003-cicd-release-pipeline` | **Date**: 2026-07-31
 
 Fixes how a release is accumulated, published, and propagated. Every mechanism is consumed from
-`nolte/gh-plumbing@v1.1.26`; none is implemented here.
+`nolte/gh-plumbing@v3.0.0`; none is implemented here.
 
 ## The chain
 
@@ -20,14 +20,16 @@ merged PR ──> release-drafter ──> draft release (tag created here)
 
 ## Stage 1 — Drafting
 
-**Mechanism**: `release-drafter.yml@v1.1.26`, triggered by merges to the integration branch.
+**Mechanism**: `.github/workflows/release-drafter.yml`, triggered by a push to the integration branch
+(every merge is one) or by hand; it calls `reusable-release-drafter.yml@v3.0.0`.
 
 **Produces**: A draft release accumulating notes from merged pull requests (`FR-018`), **and the
 tag**. The tag's provenance is the drafter and only the drafter.
 
 ## Stage 2 — Publishing
 
-**Mechanism**: `release-publish.yml@v1.1.26`, `workflow_dispatch` only.
+**Mechanism**: `.github/workflows/release-publish.yml`, `workflow_dispatch` only; it calls
+`reusable-release-publish.yml@v3.0.0`.
 
 | Input | Required | Purpose |
 |---|---|---|
@@ -52,7 +54,8 @@ existence of `dry_run` removes the last excuse for doing so.
 
 ## Stage 3 — Propagation
 
-**Mechanism**: `release-cd-refresh-master.yml@v1.1.26`, triggered by the release event.
+**Mechanism**: `.github/workflows/release-cd-refresh-master.yml`, triggered by the `release: published`
+event or by hand; it calls `reusable-release-cd-refresh-master.yml@v3.0.0`.
 
 **Effect**: The release-presentation branch is brought in line with the published release (`FR-024`).
 It is written by this mechanism and by nothing else; a direct human push is rejected (`SC-008`).
