@@ -489,13 +489,22 @@ step's commit and push, `develop` still pointed at `5ffb984` afterwards, and `v0
 detection script locally against this repository's plugin manifests: the count is `0`, and the three
 steps that prepare, align and verify are skipped on that value. No later step needs an entry.
 
+**Measured on 2026-12-26 with the file: the dry run passes.** Run `51970470291`, again for `v0.1.1`, on
+`develop` at `3a2846f` with the shared workflow at `v3.0.0`, completed `success`:
+
+```text
+Detected project type: override (0 version-bearing file(s))
+Release notes pass Vale at error level.
+No 'docs/' directory; nothing to audit for freshness.
+```
+
+The prepare, align and verify steps were skipped. The freshness step passes because it has nothing to
+check, not because it checked something. `v0.1.1` is still a draft, and `develop` did not move.
+
 **Not yet established:**
 
-- Whether the steps after the alignment pass, because no run at `v3.0.0` has reached them. Two check
-  the release notes with Vale and the documentation for freshness. The second exits early in a
-  repository without a `docs/` directory, which is the case here; that is read from the source, not
-  observed. The publish checks out `develop`, so this is measurable only once the declaration is on
-  that branch.
+- Whether a real publish passes at `v3.0.0`. The dry run skips the step that publishes the draft and
+  the checks after it, and no real publish has been run at that version.
 - Whether the cascade gate passes. A real publish stops unless `release-cd-refresh-master.yml` exists
   and is active. The step is skipped on a dry run, so no dry run can establish it. The API reported
   the workflow as `active` on 2026-12-26.
