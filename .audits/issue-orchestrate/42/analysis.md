@@ -139,5 +139,15 @@ none
 | `goose` exit code discarded at `scripts/check-recipe-parse.sh:22` | issue #42 side note | fix directly (P1) | fake `goose` exiting 101 without `Error:` → `recipe parse: ok`, exit 0 | none |
 | CI calls `pre-commit run`, contract says `task ci` | issue #42 side note | to file | `.github/workflows/static-gate.yml:85-86` vs `static-gate.md:18` | pending |
 | "seven classes" against eleven configured | issue #42 side note | to file | `static-gate.md:21`, `CLAUDE.md:120` | pending |
+| `check-prose.sh` passes with nothing linted (vale reads empty stdin) | specialist result | fixed directly | clone with Markdown only under excluded trees: `0 errors ... in stdin`, Passed; after: Failed | none |
+| `check_internal_links.py` passes with no file read | specialist result | fixed directly | `internal links: ok (0 checked)`, exit 0; after: exit 1 | none |
+| no blocking finding | diff review @ 075a9ea555d4f45c9326d9e23fb34e4cfdf692ce | none | stat: 8 files, 251 insertions, 14 deletions | none |
+| pattern branch `(bindings/goose/)?` matches no tracked file; the check asks for one match, not one per branch | diff review @ 075a9ea | dismissed: beyond the acceptance (zero matches); noted in the PR | `git ls-files process/goose-implementation-review/bindings` lists no recipe.yaml | none |
+| `check-every-recipe.sh` run from a subdirectory reports "no tracked file matches" | diff review @ 075a9ea | dismissed: fails closed, pre-commit always runs it from the root | `cd scripts && ./check-every-recipe.sh ./check-recipe-schema.sh` exits 1 | none |
+| `mapfile -d ''` needs bash 4.4 | diff review @ 075a9ea | dismissed: not reproduced, `check-prose.sh` already uses mapfile | none | none |
+| every commit now checks every recipe | diff review @ 075a9ea | dismissed: intended | none | none |
 
 ## Dispatch log
+
+2026-12-26 P1+P2 dispatched to nolte-engineering:fullstack-developer — implemented, `task ci` exit 0, two sibling scripts fixed
+2026-12-26 diff review by general-purpose (read-only) @ 075a9ea — no blocking finding
