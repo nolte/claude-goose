@@ -115,5 +115,16 @@ none
 |---|---|---|---|---|
 | four classes without a `ci:<class>` target; `ci:links` bypasses its hook | acquire | fix directly (P2) | `grep -n "^  ci" Taskfile.yml` lists nine targets; `Taskfile.yml:73` | none |
 | `Taskfile.yml:4` repeats the `task ci` claim | acquire | fix directly (P2) | `Taskfile.yml:4` | none |
+| further stale statements in `specs/003-*`: `v1.1.26`, `@develop`, incomplete class tables, scenario 13 | P1 `speckit-artifact-sync-reviewer` | fixed directly (P2) | its `file:line` list, each against `.github/workflows/*.yml` and `OMISSIONS.md` | none |
+| `README.md:111-113` repeated the claim and listed nine classes; `CLAUDE.md` said "no README", "Two exist", 002 "not implemented" | specialist result | fixed directly | `ls README.md specs/`; 42 done and 2 open tasks in 002 | none |
+| six inaccuracies in the first commit (file names in `release-chain.md`, FR-007 label, FR-028 wording, SHA short form, "two whole trees") | diff review @ 037139736c1490b2441efe52827064a575f6e144 | fixed directly | reviewer's `file:line` list | none |
+| trigger attributed to the reusable workflow | diff review @ 14a5c1a0d6b6efce71741eaffb0b7756c7d67775 | fixed directly | `on:` blocks of the three wrappers | none |
+| no findings | diff review @ 2e10a4d978b683e108df16da816cc339c864b6f8 | none | stat: 14 files, 299 insertions, 90 deletions | none |
+| `plan.md:26,61` still say `v1.1.26` | diff review | dismissed: dated lines (2026-07-31) | none | none |
+| `actions/setup-python@v6` is a moving tag; pre-commit 4.5.0 vs 4.7.0; FR-003 criterion-file check absent; third publish refusal still listed | specialist result / diff review | not changed: version and requirement decisions, reported to the operator | `static-gate.yml:46`, `requirements-ci.txt` | none |
 
 ## Dispatch log
+
+2026-12-26 P1 dispatched to speckit-artifact-sync-reviewer — 19 findings with replacements
+2026-12-26 P2 dispatched to nolte-engineering:fullstack-developer — implemented in three rounds, task ci exit 0
+2026-12-26 diff review by general-purpose (read-only) @ 2e10a4d — no blocking finding
