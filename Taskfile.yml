@@ -53,7 +53,7 @@ tasks:
       - pre-commit run prose --hook-stage manual --all-files
 
   ci:format:
-    desc: "Format class (FR-007)"
+    desc: "Format class"
     cmds:
       - pre-commit run trailing-whitespace --all-files
       - pre-commit run end-of-file-fixer --all-files

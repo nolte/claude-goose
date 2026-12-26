@@ -20,14 +20,14 @@ merged PR ──> release-drafter ──> draft release (tag created here)
 
 ## Stage 1 — Drafting
 
-**Mechanism**: `release-drafter.yml@v3.0.0`, triggered by merges to the integration branch.
+**Mechanism**: `reusable-release-drafter.yml@v3.0.0`, triggered by merges to the integration branch.
 
 **Produces**: A draft release accumulating notes from merged pull requests (`FR-018`), **and the
 tag**. The tag's provenance is the drafter and only the drafter.
 
 ## Stage 2 — Publishing
 
-**Mechanism**: `release-publish.yml@v3.0.0`, `workflow_dispatch` only.
+**Mechanism**: `reusable-release-publish.yml@v3.0.0`, `workflow_dispatch` only.
 
 | Input | Required | Purpose |
 |---|---|---|
@@ -52,7 +52,7 @@ existence of `dry_run` removes the last excuse for doing so.
 
 ## Stage 3 — Propagation
 
-**Mechanism**: `release-cd-refresh-master.yml@v3.0.0`, triggered by the release event.
+**Mechanism**: `reusable-release-cd-refresh-master.yml@v3.0.0`, triggered by the release event.
 
 **Effect**: The release-presentation branch is brought in line with the published release (`FR-024`).
 It is written by this mechanism and by nothing else; a direct human push is rejected (`SC-008`).

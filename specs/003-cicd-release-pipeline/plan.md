@@ -65,10 +65,9 @@ in flight (`FR-027`). Files hashed in `.specify/integrations/*.json` are never h
 | VI. Evidence-Backed Claims | Claims about the pipeline's guarantees are verified, and limits are stated rather than implied | **PASS** — see below |
 
 **On Principle VI, and the one claim this feature must not make.** `SC-013` asks for no floating
-references. This repository names the shared workflows by release tag, and a tag can be moved; at
-`v3.0.0` those workflows in turn reference only actions at full commit SHAs. Asserting "fully pinned"
-would be an unsourced claim of exactly the kind this project forbids. The omissions record states the
-limit.
+references. This repository names the shared workflows by release tag, and a tag can be moved.
+Asserting "fully pinned" would be an unsourced claim of exactly the kind this project forbids. The
+omissions record states the limit and lists what those workflows reference at `v3.0.0`.
 
 **Post-Phase-1 re-evaluation**: Re-checked after the design artifacts below. No gate changed status.
 The design adds no repository-specific value to any consumed workflow, so Principle I is unaffected.

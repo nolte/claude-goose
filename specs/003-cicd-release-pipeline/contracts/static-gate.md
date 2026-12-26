@@ -71,9 +71,9 @@ The same commit must produce the same verdict on two consecutive runs, including
 cache (`FR-011`, `SC-003`).
 
 **Stated limit**: this holds as long as the `v3.0.0` tag of the shared workflow repository is not
-moved. At that tag the shared workflows reference only actions at full commit SHAs, but this
-repository names the workflows by tag. The guarantee is therefore conditional, and `OMISSIONS.md`
-says so rather than the gate implying otherwise.
+moved, because this repository names the workflows by tag. The guarantee is therefore conditional.
+`OMISSIONS.md` § "Transitive pinning" says so, and lists what the workflows reference at that tag,
+rather than the gate implying otherwise.
 
 ## What the gate deliberately does not verify
 

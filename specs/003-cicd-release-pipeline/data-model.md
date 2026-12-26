@@ -8,8 +8,8 @@ means a declared key a reader or a check can locate.
 ## Check Class
 
 One named unit of static verification. Eleven exist: the seven the gate started with (`FR-001` …
-`FR-007`), and four added since — recipe requirement ids, binding render, portability, and manifest
-integrity (`FR-033`).
+`FR-006`, plus format), and four added since — recipe requirement ids, binding render, portability,
+and manifest integrity (`FR-033`).
 
 | Field | Required | Notes |
 |---|---|---|
@@ -93,7 +93,7 @@ Every external thing the pipeline consumes (`FR-012`).
 
 | Input | Pinned to | Guarantee |
 |---|---|---|
-| `nolte/gh-plumbing` | `v3.0.0` | **As long as the tag is not moved.** It is a tag, not a commit. Behind it, the shared workflows reference only actions at full commit SHAs |
+| `nolte/gh-plumbing` | `v3.0.0` | **As long as the tag is not moved.** It is a tag, not a commit. `OMISSIONS.md` § "Transitive pinning" lists what the shared workflows reference behind it |
 | `nolte/vale-style` | `v0.1.17` | Full — a package version |
 | Goose | `1.45.0` | Full — an installed version |
 | Check toolchain | exact versions in `requirements-ci.txt` | The tooled job and `task ci:install`. The shared job installs the `pre-commit` version its workflow pins |

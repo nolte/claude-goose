@@ -19,7 +19,7 @@ repos:
       - id: check-hooks-apply
         always_run: true
 
-  # Format class (FR-007) and YAML parse class (FR-001)
+  # Format class and YAML parse class (FR-001)
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -129,7 +129,7 @@ repos:
       - id: portability
         name: portability class
         # `always_run` for the same reason as manifest-integrity below: it scans
-        # two whole trees rather than reacting to one file type, and the thing
+        # three whole trees rather than reacting to one file type, and the thing
         # most likely to leak an absolute path is a shell script, not a document.
         # Default stage, so it fails on a workstation before a push — this guard
         # spent its first release as a procedure someone had to remember, and
