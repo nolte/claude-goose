@@ -209,8 +209,8 @@ step 7.
    `recipe-requirements-elicit` operation `elicit`. Say that `recipe-plan` and `recipe-implement`
    accept the migrated artifacts again, and that the run is recorded wherever the working
    repository keeps its run log — this skill writes no log. A run the comparison stopped gives no
-   report: its reply names the changed file and each slug stopped before, with its file and reason,
-   and names no slug as migrated or "already at <version>".
+   report: its reply names every changed file and each slug stopped before, with its file and
+   reason, and names no slug as migrated or "already at <version>".
 
 ## Output
 
@@ -218,12 +218,12 @@ Per slug either `migrated`: the changed files on disk, the recipe accepted by th
 `already at <version>`: nothing written. Or `stopped`: a precondition, a pre-check of step 2 or a
 stop a transform names ended this slug, named with its file in the reply; nothing of it written. Or
 `rejected`: the parser or `validate` output in the reply, and every file of the run as it was
-before. Or nothing, when the author declined. Or, for the whole run, the file the comparison found
-changed since this run read it, named in the reply: nothing written, no report, and no slug named
-`migrated` or `already at <version>` — also when the run had nothing to write. Inside the working
-repository no file other than the artifacts of the chosen slugs is written; the run directory lies
-outside it and is gone when the run ends, unless a write or a restore failed — then the reply names
-its path.
+before. Or nothing, when the author declined. Or, for the whole run, every file the comparison
+found changed since this run read it, named in the reply: nothing written, no report, and no slug
+named `migrated` or `already at <version>` — also when the run had nothing to write. Inside the
+working repository no file other than the artifacts of the chosen slugs is written; the run
+directory lies outside it and is gone when the run ends, unless a write or a restore failed — then
+the reply names its path.
 
 ## Gotchas
 

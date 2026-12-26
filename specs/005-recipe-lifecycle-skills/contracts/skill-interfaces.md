@@ -87,7 +87,7 @@ list each with its state and ask; never pick one.
 | Input | Existing `project/recipes/<slug>/requirements.md`, `plan.md` and the recipe at the plan's target path, at a lifecycle version below the newest artifact format its transforms record — for one slug, several named slugs or all of them |
 | Delegates to | The host's parser for validation: `goose run --recipe <file> --explain`; `recipe-requirements-elicit` operation `validate` for each `requirements.md` the run migrates, once as it is before anything is composed and once migrated. Nothing generic; no shared capability migrates these artifacts |
 | Adds | The per-version transforms, the fields the author supplies when a transform cannot fill them, a migration note in every migrated file, the rewording of an earlier migration note that names the retired id shape, the parser check |
-| Output | Per slug: the artifacts at the newest artifact format version, each marked as migrated; or the artifacts unchanged when they are already current, a precondition, a pre-check or a stop a transform names ends that slug, the author declines the confirmation, or the parser or `validate` rejects the result — a rejection, like a failed write, undoes every slug of the run. Or, for the whole run, nothing written and no report when a file changed since the run read it, also in a run that had nothing to write: the reply names that file and no slug as migrated or already current. Inside the working repository nothing but those artifacts is written; composed and kept content live in a temporary directory outside it, removed when the run ends unless a write or a restore failed |
+| Output | Per slug: the artifacts at the newest artifact format version, each marked as migrated; or the artifacts unchanged when they are already current, a precondition, a pre-check or a stop a transform names ends that slug, the author declines the confirmation, or the parser or `validate` rejects the result — a rejection, like a failed write, undoes every slug of the run. Or, for the whole run, nothing written and no report when a file changed since the run read it, also in a run that had nothing to write: the reply names every such file and no slug as migrated or already current. Inside the working repository nothing but those artifacts is written; composed and kept content live in a temporary directory outside it, removed when the run ends unless a write or a restore failed |
 | Resumable | No; one approval span — every diff is confirmed in a single question before the first write |
 
 **Boundary sentence**: "Brings existing Goose recipe lifecycle artifacts — requirements, plan, recipe and its extension configurations — from the lifecycle version they were written under to the current format, by applying the recorded per-version transforms, marking each file as migrated rather than regenerated, and validating the recipe with Goose's own parser. Changes no decided value; use recipe-plan or recipe-implement to regenerate."
@@ -120,12 +120,13 @@ for it — or no
 `requirements.md` to build the id set from → stop that slug. A derived field whose source is
 missing or unreadable, such as the origin
 lifecycle version of a plan or recipe → stop that slug, name the file. A temporary directory that
-lies inside the working repository → stop. A file that changed since the run read it → stop the
-run, write nothing and give no report: the reply names the file and each slug stopped before, and no
-slug as migrated or already current. Each file of a slug not stopped is compared once with the copy
-taken when it was read: before the first write, or before the report in a run that has nothing to
-write; a declined run compares nothing. A write or a restore that fails → restore what can be
-restored, keep the temporary directory and name its path.
+lies inside the working repository → stop. A file that changed since the run read it, or is missing
+or unreadable when it is compared → stop the run, write nothing and give no report: the reply names
+every such file and each slug stopped before, and no slug as migrated or already current. Each file
+of a slug not stopped is compared once with the copy taken when it was read, all of them before the
+stop is given: before the first write, or before the report in a run that has nothing to write; a
+declined run compares nothing. A write or a restore that fails → restore what can be restored, keep
+the temporary directory and name its path.
 Every stop of one slug happens before any write and leaves the other slugs of the run to proceed;
 only a failed write, or a rejection by the parser or `validate` after the write, restores every file
 of the run. An author's "I don't know" for an asked
