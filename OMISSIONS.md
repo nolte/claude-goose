@@ -316,7 +316,10 @@ the end of the same message, names the permission. The wording belongs to `nolte
 
 1. Grant the portfolio App *Workflows: Read and write*, and accept the new permission on the
    installation. The shared workflow requests its token without narrowing the permissions, so no file
-   here changes.
+   here changes. For the same reason the grant is wider than this workflow: it covers every repository
+   the App is installed on and every job that mints such a token. Here those are the propagation,
+   `release-drafter`, `automerge` and `release-publish`, whose checkout of `develop` keeps the token
+   as its push credential.
 2. Dispatch `release-cd-refresh-master.yml` again with `tag=v0.1.0`. A repeat is safe: a target that
    already has the release is not moved.
 
@@ -324,9 +327,10 @@ the end of the same message, names the permission. The wording belongs to `nolte
 
 - **Whether the ruleset bypass then suffices.** The remote named no `pull_request` violation, but it
   may not list every reason in one answer.
-- **Whether the failures of 2026-08-01 and 2026-08-02 had the same cause.** They were
-  `POST /merges: 403 - Resource not accessible by integration` at `v1.1.26`, and their logs are gone.
-  The same six files were in the way, and the table above checked only `contents: write`. One
+- **Whether the failures of 2026-08-01 (UTC) had the same cause.** Runs `30699545343`, `30717688010`
+  and `30718092939` were recorded as `POST /merges: 403 - Resource not accessible by integration` at
+  `v1.1.26`, and their logs are gone. By today's refs the same six files were in the way, and the
+  table above checked only `contents: write`. One
   observation points the other way: on 2026-07-14 the propagation of `claude-shared` changed seven
   workflow files on its `main` through the same merge call, under a default token that cannot hold
   the `workflows` permission either. That branch has no ruleset, so the comparison does not decide
