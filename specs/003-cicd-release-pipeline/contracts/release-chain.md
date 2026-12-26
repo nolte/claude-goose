@@ -64,13 +64,14 @@ It is written by this mechanism and by nothing else; a direct human push is reje
 
 ### A known incompleteness, stated rather than hidden
 
-**Propagation will not start.** The release event is emitted under the workflow's default token,
-which by platform design does not trigger further workflow runs. Starting it requires a portfolio App
-identity, which is not available.
+**Propagation starts but does not reach `main`.** The release event has started it since 2026-08-01,
+because the publish runs under the portfolio App; it can also be dispatched by hand. Measured on
+2026-12-26, it stops at the push: the release adds files under `.github/workflows/`, and the App lacks
+the `workflows` permission that GitHub requires for writing them.
 
 `FR-024` requires this incompleteness to be **visible**. It is therefore recorded in `OMISSIONS.md`
 with its revisit condition, not left for someone to discover when `main` silently fails to move. The
-remedy is a portfolio-level change outside this feature.
+remedy, granting the App that permission, is an operator action outside this feature.
 
 ## Versioning
 

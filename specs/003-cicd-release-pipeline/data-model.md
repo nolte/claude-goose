@@ -120,7 +120,7 @@ A stage the governing design names that this repository does not run (`FR-030`).
 | Documentation delivery | No documentation site | A site is added |
 | Full review runs in the gate | Each consumes a subscription and takes minutes (`FR-031`) | A non-interactive provider makes them cheap |
 | Pinning the shared workflows by commit | They are named by tag, and a tag can be moved | The `uses:` lines name a commit SHA, or `gh-plumbing` guarantees that release tags are immutable |
-| Release propagation completing | No portfolio App identity; the default token does not start the run | An App identity becomes available |
+| Release propagation completing | It starts, but the push to `main` is refused: the portfolio App lacks the `workflows` permission | The App installation holds that permission |
 
 **Validation**: For every stage the governing design names, this repository can answer "runs" or
 "omitted, because" (`SC-012`). **Silence is not an answer** — an unlisted stage is indistinguishable

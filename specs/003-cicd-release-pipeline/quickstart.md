@@ -181,5 +181,6 @@ Scenarios 1–4 and 8–13 must pass before the pipeline is relied upon.
 **Scenario 2 is non-negotiable.** Everything else assumes the checks can fail; if they cannot, every
 other green result is meaningless.
 
-Scenarios 5–7 depend on platform permissions and may trail. Propagation completing is **expected to
-fail** for a known, recorded reason — see `OMISSIONS.md`.
+Scenarios 5–7 depend on platform permissions and may trail. Propagation starts, but is
+**expected to fail** at the push to `main` until the portfolio App holds the `workflows` permission —
+see `OMISSIONS.md` § "The propagation stops at a missing permission".

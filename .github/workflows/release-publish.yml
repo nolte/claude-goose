@@ -21,6 +21,8 @@ run-name: >-
 #
 # After that it also stops on a version-bearing file that does not match the
 # tag, on Vale errors in the release notes and on critical findings in `docs/`.
+# A real publish, but not a dry run, also stops unless
+# release-cd-refresh-master.yml exists and is active.
 # This repository declares no version-bearing file, in
 # .github/release-automation.yml.
 #

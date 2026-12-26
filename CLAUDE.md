@@ -163,7 +163,8 @@ types are deliberately the same tokens, so no translation is needed):
 All of them target `develop`. **`main` is written only by release propagation** — a direct push is
 rejected by a repository ruleset, not by `.github/settings.yml`. A check for "is `main` protected?"
 must query rulesets *and* classic protection, or it reports 404 and concludes "unprotected" while
-pushes are actively being refused.
+pushes are actively being refused. The propagation itself cannot write `main` at present: the portfolio
+App lacks the `workflows` permission (`OMISSIONS.md`, "The propagation stops at a missing permission").
 
 **`OMISSIONS.md` is not optional reading.** It records every stage this pipeline does *not* run and
 why, plus several measured corrections to claims that turned out to be wrong. Before concluding that
