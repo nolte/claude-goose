@@ -6,6 +6,19 @@
 # Every rev is an exact tag. No branches, no ranges (FR-012, SC-013).
 
 repos:
+  # Guards the hooks below rather than any content: a hook whose `files:` or
+  # `types:` match no tracked file is skipped with exit 0, so its class would
+  # pass without checking anything. This fails instead and names the hook.
+  # It covers every hook that selects files, in every stage, and exempts those
+  # with `always_run`; recipe-schema, recipe-parse, portability and
+  # manifest-integrity therefore fail from their own scripts.
+  # `always_run` here because the default is to run only when this file changes,
+  # and deleting or renaming the last matching file does not change it.
+  - repo: meta
+    hooks:
+      - id: check-hooks-apply
+        always_run: true
+
   # Format class (FR-007) and YAML parse class (FR-001)
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -48,20 +61,23 @@ repos:
     hooks:
       - id: recipe-schema
         name: recipe schema class
-        # Every Goose recipe in the repository: the process's own and any recipe
-        # the lifecycle plugin produces under recipes/. The scripts take one
-        # path each, so the loop feeds them one file at a time.
-        entry: bash -c 'for f in "$@"; do ./scripts/check-recipe-schema.sh "$f" || exit 1; done' --
+        # `always_run`, with the recipes selected in the script: a `files:` key
+        # that matches nothing skips with exit 0, and this class must fail when
+        # the repository has no recipe to check. The pattern lives there too.
+        entry: ./scripts/check-every-recipe.sh ./scripts/check-recipe-schema.sh
         language: system
-        files: ^(process/goose-implementation-review/(bindings/goose/)?recipe|recipes/[^/]+/recipe)\.yaml$
+        pass_filenames: false
+        always_run: true
 
       - id: recipe-parse
         name: recipe parse class (goose --explain)
         # Needs the goose binary; runs in the tooled CI job, not the shared one.
         stages: [manual]
-        entry: bash -c 'for f in "$@"; do ./scripts/check-recipe-parse.sh "$f" || exit 1; done' --
+        # Selects its recipes the same way as recipe-schema above.
+        entry: ./scripts/check-every-recipe.sh ./scripts/check-recipe-parse.sh
         language: system
-        files: ^(process/goose-implementation-review/(bindings/goose/)?recipe|recipes/[^/]+/recipe)\.yaml$
+        pass_filenames: false
+        always_run: true
 
       - id: prose
         name: prose lint class (vale)

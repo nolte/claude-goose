@@ -24,11 +24,13 @@ def anchors(text: str) -> set[str]:
 def main() -> int:
     root = Path(".")
     failures: list[str] = []
+    files = 0
     checked = 0
 
     for md in sorted(root.rglob("*.md")):
         if any(part in SKIP_DIRS for part in md.parts):
             continue
+        files += 1
         text = md.read_text(encoding="utf-8", errors="replace")
         own_anchors = anchors(text)
 
@@ -46,6 +48,11 @@ def main() -> int:
             resolved = (md.parent / path_part).resolve()
             if not resolved.exists():
                 failures.append(f"{md}: '{path_part}' does not exist")
+
+    # No link is a clean result; no file means the class looked at nothing.
+    if not files:
+        print("internal links: no Markdown file found, nothing was checked", file=sys.stderr)
+        return 1
 
     for f in failures:
         print(f"  FAIL  {f}", file=sys.stderr)
