@@ -130,6 +130,13 @@ integrity (recomputes SHA256 over the 20 files the `specify` CLI vendored, so a 
 them fails the gate rather than being noticed later). Two contexts are declared as required on
 `develop`: `shared / Static CI Tests` and `Tooled Checks`.
 
+**A class that has nothing to check fails; it does not skip.** pre-commit skips a hook whose `files:`
+match nothing and exits 0, so a stale pattern would switch a class off unnoticed. The meta hook
+`check-hooks-apply` fails and names any such hook. It guards the hooks and is not a check class
+itself. It exempts `always_run` hooks, so those must fail from their own script: `recipe-schema` and
+`recipe-parse` do so through `scripts/check-every-recipe.sh`, which holds the one recipe pattern and
+selects from the tracked tree. When a recipe moves, change the pattern there.
+
 **Everything under `.github/workflows/` is a thin wrapper** around a shared workflow from
 `nolte/gh-plumbing`, pinned at **`@v3.0.0`**. Do not copy shared logic here to patch it — the fix
 belongs upstream. Note the pinning limit: at `v3.0.0` those workflows reference only actions at full

@@ -424,6 +424,23 @@ no Goose recipe), and the artifact set copied in unedited.
 no-op instead of an error. Worth recording because reading the config suggests otherwise: a
 hard-coded path looks like a portability defect and measurement showed it is not.
 
+**Correction (2026-12-26): the skip is now a failure.** The table and the paragraph above stay as
+measured on 2026-08-01, but two things have changed since. A skip exits 0, so the same behaviour let
+both recipe classes pass here without checking anything whenever their pattern went stale. Both
+hooks now run `scripts/check-every-recipe.sh`, which fails and prints the pattern when no tracked
+file matches it. The hooks' `entry:` also names no recipe any more: one pattern in that script
+selects every recipe.
+
+Measured again on 2026-12-26 in a fresh repository with `docs/` and `config/` and no recipe, both
+recipe classes fail. A consumer without recipes removes the `recipe-schema` and `recipe-parse` hooks
+from `.pre-commit-config.yaml` and the matching two `ci:` targets and the `recipe-parse` line of
+`ci` from `Taskfile.yml`. A consumer whose recipes live elsewhere changes the pattern in the script.
+
+The other classes added since 2026-08-01 need the same decision, so for the artifact set as it stands
+today `SC-014` holds only after such removals. In that repository `check-hooks-apply` named
+`recipe-requirement-ids` and `binding-render` as not applying, and `portability` and
+`manifest-integrity` failed because the trees they check are absent.
+
 ### The one thing that does break
 
 Copying `.vale.ini` without `.vale/config/vocabularies/project/accept.txt` fails with:
