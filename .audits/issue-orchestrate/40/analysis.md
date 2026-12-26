@@ -120,5 +120,15 @@ P1 → P2
 
 | Finding | Source | Outcome | Reproduction | Issue |
 |---|---|---|---|---|
+| three derivations beyond decision B: no comparison on "none"; slugs stopped before stay named on a comparison stop; `## Output` lists that stop also for writing runs | specialist result | kept, reported to the owner in the PR | `safeguards.md` §The run directory, `SKILL.md` §Output | none |
+| `skill-interfaces.md:90,123-125` tie the stop to the write and omit the run's end | P2 `speckit-artifact-sync-reviewer` | fixed directly | its `file:line` list | none |
+| `safeguards.md` "a slug reported already at"; step 4 unconditional; doubled clause in the 0.8.0 row | diff review @ 61cf99e6aa8ec440317516e1ca84d9c5e566875c | fixed directly | reviewer's `file:line` list | none |
+| "Each file is compared" too wide in the contract | diff review @ a271f32257bceaba60e3fcd472ff62748e45bf16 | fixed directly | `safeguards.md` "copy left" | none |
+| no findings | diff review @ 2e66de8fda2eed7819ffd017ae772cca60b4aa1d | none | stat: 5 files, 192 insertions, 42 deletions | none |
+| open: whether every changed file is named or the first difference ends the comparison | specialist result | not decided: owner decision, reported in the PR | `safeguards.md` "name the file" | none |
 
 ## Dispatch log
+
+2026-12-26 P1 dispatched to nolte-claude-dev:claude-plugin-developer — implemented in three rounds, task ci exit 0, skill not run
+2026-12-26 P2 dispatched to speckit-artifact-sync-reviewer — three findings in skill-interfaces.md, applied
+2026-12-26 diff review by general-purpose (read-only) @ 2e66de8 — eight runs walked, no blocking finding
