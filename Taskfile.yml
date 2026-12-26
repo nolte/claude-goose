@@ -7,9 +7,6 @@
 
 version: "3"
 
-vars:
-  RECIPE: process/goose-implementation-review/recipe.yaml
-
 tasks:
   default:
     desc: List available tasks
@@ -47,14 +44,10 @@ tasks:
   ci:prose:
     desc: "Prose lint class (FR-005)"
     cmds:
-      # sync first: the styles are a downloaded package, not committed content.
-      # Without it Vale exits 2 on a missing StylesPath, which looks like a
-      # prose failure but is a configuration error.
-      - vale --config=.vale.ini sync
-      # .specify/ and .claude/ are vendored by the specify CLI and hashed in
-      # its manifests; editing them is forbidden (FR-033), so linting them
-      # would report defects nobody may fix.
-      - vale --config=.vale.ini $(git ls-files '*.md' | grep -vE '^(\.specify|\.claude)/')
+      # The hook owns the file set and the style sync (scripts/check-prose.sh).
+      # A second copy of the filter here once diverged from it, so this target
+      # and `task ci` disagreed on the same tree.
+      - pre-commit run prose --hook-stage manual --all-files
 
   ci:format:
     desc: "Format class (FR-007)"
@@ -66,12 +59,13 @@ tasks:
   ci:recipe-schema:
     desc: "Recipe schema class (FR-003) — required fields and parameter rules"
     cmds:
-      - ./scripts/check-recipe-schema.sh {{.RECIPE}}
+      # The hook selects every recipe, not one named file.
+      - pre-commit run recipe-schema --all-files
 
   ci:recipe-parse:
     desc: "Recipe parse class (FR-006) — the host's own parser, no LLM call"
     cmds:
-      - ./scripts/check-recipe-parse.sh {{.RECIPE}}
+      - pre-commit run recipe-parse --hook-stage manual --all-files
 
   ci:links:
     desc: "Internal link class (FR-004) — relative paths and anchors, offline"

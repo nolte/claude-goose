@@ -158,7 +158,7 @@ baselines/
 └── SOURCE-FORMAT.md              # CHANGED  — drops the specs/ reference the guard rejects
 
 .pre-commit-config.yaml           # CHANGED  — binding-render and portability classes; recipe paths
-Taskfile.yml                      # CHANGED  — RECIPE var follows the move
+Taskfile.yml                      # UNCHANGED — targets delegate to the hooks, whose files: pattern follows the move
 CLAUDE.md                         # CHANGED  — documented invocation path
 OMISSIONS.md                      # CHANGED  — the two limits of the region checks
 tests/goose-implementation-review/
