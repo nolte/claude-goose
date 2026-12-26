@@ -360,8 +360,10 @@ commit.
   `PORTFOLIO_APP_PRIVATE_KEY` are both present on this repository, and PR #1 was merged under
   `app/nolte-portfolio-app`. The struck-through text is retained rather than deleted because FR-024's
   rationale was built on it. The `GITHUB_TOKEN` cascade constraint it invoked is real, but does not
-  apply here. What actually stops the propagation is the `main` ruleset, recorded in `OMISSIONS.md`
-  § "The propagation cannot reach `main`, by design". FR-024 still requires the resulting
+  apply here. ~~What actually stops the propagation is the `main` ruleset, recorded in `OMISSIONS.md`
+  § "The propagation cannot reach `main`, by design".~~ **Superseded 2026-12-26 by measurement**: what
+  stops it is the App's missing `workflows` permission, recorded in `OMISSIONS.md` § "The propagation
+  stops at a missing permission". FR-024 still requires the resulting
   incompleteness to be visible.
 - **The repository ships no build artifact and has no dependency manifest for its deliverables.** The
   package stage is therefore omitted (FR-030) and the supply-chain obligations are discharged by

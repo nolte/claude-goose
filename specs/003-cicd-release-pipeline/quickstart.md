@@ -112,18 +112,19 @@ Approve a pull request with all required checks green.
 
 **Expected**: It merges into `develop` without a manual click.
 
-## Scenario 8 — Publication refuses in all three cases (US3, SC-010)
+## Scenario 8 — Publication refuses without a drafter-produced draft (US3, SC-010)
 
-Run the publish workflow three times, provoking each refusal:
+Run the publish workflow twice, provoking each refusal:
 
 1. A tag with no drafter-produced draft.
 2. A hand-crafted tag.
-3. A tag while required checks on `develop` are red.
 
 **Expected**: Each refuses with an actionable message.
 
-**Fails if**: any succeeds. Publishing over a red gate makes the gate advisory; publishing a
-hand-crafted tag makes provenance unattributable.
+**Fails if**: any succeeds. Publishing a hand-crafted tag makes provenance unattributable.
+
+Red required checks on `develop` do not cause a refusal: the shared workflow reads no CI status. See
+`OMISSIONS.md` § "The publish does not read CI status".
 
 ## Scenario 9 — Dry run validates without publishing (FR-022)
 
@@ -180,5 +181,6 @@ Scenarios 1–4 and 8–13 must pass before the pipeline is relied upon.
 **Scenario 2 is non-negotiable.** Everything else assumes the checks can fail; if they cannot, every
 other green result is meaningless.
 
-Scenarios 5–7 depend on platform permissions and may trail. Propagation completing is **expected to
-fail** for a known, recorded reason — see `OMISSIONS.md`.
+Scenarios 5–7 depend on platform permissions and may trail. Propagation starts, but is
+**expected to fail** at the push to `main` until the portfolio App holds the `workflows` permission —
+see `OMISSIONS.md` § "The propagation stops at a missing permission".

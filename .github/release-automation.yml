@@ -1,0 +1,19 @@
+---
+# Read by the shared workflow that release-publish.yml calls. It looks here
+# first for the files to align to the release tag, and infers them from the
+# project type only when this file is absent.
+#
+# This repository has no version-bearing file (FR-025): the tag is the version.
+# Without this declaration the shared workflow finds
+# `.claude-plugin/plugin.json`, assumes a `version` in it and a
+# `metadata.version` in `marketplace.json`, and fails on the missing key. See
+# OMISSIONS.md, "Version-bearing files".
+#
+# Keep the explicit empty list. A key with no value is read as null, and the
+# shared workflow fails on that too.
+#
+# An entry here is a write permission. With `auto-align` on, as it is in
+# release-publish.yml, a publish sets the named key of any JSON or TOML file
+# listed here to the tag, commits that and pushes it to develop directly,
+# without a pull request. Add one only if a file ever states a release version.
+version_bearing_files: []

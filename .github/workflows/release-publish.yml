@@ -12,12 +12,19 @@ run-name: >-
 # Draft → Published, and nothing else (FR-019). workflow_dispatch only: a
 # release must never happen as a side effect of a merge.
 #
-# The shared workflow refuses on the draft's state, and on nothing else. Its
-# four guards, all in the `Resolve draft` step (SC-010):
+# The shared workflow refuses first on the draft's state. The guards that
+# matter here, all in its `Resolve draft` step (SC-010):
 #   1. no open draft exists at all                        (FR-020)
 #   2. no open draft carries the requested tag            (FR-021)
 #   3. several drafts carry it — the state is corrupt
 #   4. the draft's target SHA is unreachable from develop
+#
+# After that it also stops on a version-bearing file that does not match the
+# tag, on Vale errors in the release notes and on critical findings in `docs/`.
+# A real publish, but not a dry run, also stops unless
+# release-cd-refresh-master.yml exists and is active.
+# This repository declares no version-bearing file, in
+# .github/release-automation.yml.
 #
 # It does NOT check whether required status checks are green. An earlier
 # version of this comment claimed it did; that was an unsourced assertion and

@@ -25,7 +25,7 @@ The pre-merge sequence the governing design names is checkout → provision → 
 | Dependency review | **runs**, by record | No dependency manifest for shipped deliverables; the check toolchain is a pipeline input, not a product dependency (`FR-029`) | The repository ships something installable |
 | License policy | **omitted**, by record | See "Supply-chain obligations" below | The repository ships something installable |
 | Code-security review | **out-of-pipeline practice** | See "Supply-chain obligations" below | — |
-| Release propagation | **runs**, cascade measured 2026-08-01 | The App identity landed, so `release: published` now triggers it; see below | — |
+| Release propagation | **runs and fails**: `main` does not receive the release | It starts, but the portfolio App lacks the `workflows` permission; see "The propagation stops at a missing permission" | The App installation holds that permission |
 | Package / build | **omitted** | Nothing is compiled or packaged. The deliverables are Markdown and YAML | The repository ships a build artifact |
 | Provenance / attestation | **omitted** | No artifact is produced, so there is nothing to attest. See "Delivery guarantees that do not apply" | The repository ships a build artifact |
 | Documentation delivery | **omitted** | No documentation site exists | A site is added |
@@ -183,6 +183,10 @@ call rather than the wrong branch and so reads like a permissions failure. Fixed
 
 ### The propagation cannot reach `main`, by design
 
+**Superseded 2026-12-26 for the shared workflow at `v3.0.0`**: it is stopped by a missing App permission,
+not by a design conflict. See §"The propagation stops at a missing permission". The text below records
+what was measured and concluded at `v1.1.26`.
+
 With `target_branch: main` corrected, the propagation gets one step further and stops again:
 
 ```text
@@ -222,7 +226,7 @@ options, and per the correction above they are **not** equally good:
 | Option | Assessment |
 |---|---|
 | Add the portfolio App as a bypass actor on the ruleset | ~~**Preferred.**~~ **Tried 2026-08-02, and it does not work.** Still correct in principle — it satisfies `FR-024` and `SC-008` as written — but it is not sufficient on its own. Left configured; see below |
-| Have the propagation open a pull request instead of merging | Needs an upstream change — the shared workflow merges through the API and has no pull-request mode — and sits awkwardly with `branching-model`, under which `main` is written only by release automation |
+| Have the propagation open a pull request instead of merging | Needs an upstream change — the shared workflow has no pull-request mode, at `v3.0.0` either — and sits awkwardly with `branching-model`, under which `main` is written only by release automation |
 | Accept that `main` lags | Contradicts the `branching-model` MUST that `main` reflects the most recently published release. Acceptable only as an interim state, which is what it currently is |
 
 **Left open deliberately**; `main` currently sits at an older commit than `v0.1.0`.
@@ -263,20 +267,77 @@ despite a correct bypass and the finding belongs upstream; if it still returns 4
 uninvolved and the bypass is merely harmless. **Work on the release process was paused by operator
 decision before this was run.**
 
+**Superseded 2026-12-26: this experiment is no longer the next step.** The shared workflow changed how
+it writes, and the remote now names a reason of its own. See
+§"The propagation stops at a missing permission".
+
 **The bypass stays configured.** Removing it would discard a change that is correct in principle and
 would have to be redone. It is recorded here because it is otherwise undeclared repository state that
 no committed artifact reproduces — the same gap as the dependency graph, and `FR-014` now names that
 class of gap explicitly.
 
-**Revisit when**: work on the release process resumes. Start with the disabled-enforcement
-experiment; every cheaper hypothesis is already spent.
+~~**Revisit when**: work on the release process resumes. Start with the disabled-enforcement
+experiment; every cheaper hypothesis is already spent.~~ **Superseded 2026-12-26**: it resumed. The
+condition that applies now is in §"The propagation stops at a missing permission".
 
-**Revisit when**: that decision is made. Note that the shared workflow merges through the API and has
-no pull-request mode, so two of the three options need an upstream change.
+~~**Revisit when**: that decision is made. Note that the shared workflow merges through the API and has
+no pull-request mode, so two of the three options need an upstream change.~~ **Superseded
+2026-12-26**: the bypass was chosen, and at `v3.0.0` the shared workflow pushes a fast-forward where
+the target allows one.
 
 **Revisit when**: `gh-plumbing` derives the presentation branch from the repository's own default
 instead of assuming `master`, or probes for the propagation workflow by the reusable it calls rather
 than by filename.
+
+### The propagation stops at a missing permission (2026-12-26)
+
+**`main` does not receive the release until the portfolio App holds the `workflows` permission.** It
+stands at `784c1e1`; `v0.1.0` is `cb4cf07`.
+
+Measured with run `51968675142`, a dispatch of `release-cd-refresh-master.yml` for `v0.1.0` with the
+shared workflow at `v3.0.0`. That version no longer starts with `POST /merges`. It found `main` to be
+an ancestor of the release commit and pushed a fast-forward with the App token. The remote refused:
+
+```text
+GH013: Repository rule violations found for refs/heads/main.
+- refusing to allow a GitHub App to create or update workflow
+  `.github/workflows/automerge.yml` without `workflows` permission
+```
+
+Between `main` and `v0.1.0` lie six added files under `.github/workflows/`, so every propagation of
+this release meets that refusal. The `permissions:` block of a workflow has no such scope; only the
+App installation can grant it.
+
+**Do not follow the workflow's own error message here.** It names the `pull_request` ruleset rule as
+the likely cause and suggests a bypass entry, which exists already. The remote's response, quoted at
+the end of the same message, names the permission. The wording belongs to `nolte/gh-plumbing`.
+
+**What an operator does**, outside this repository:
+
+1. Grant the portfolio App *Workflows: Read and write*, and accept the new permission on the
+   installation. The shared workflow requests its token without narrowing the permissions, so no file
+   here changes. For the same reason the grant is wider than this workflow: it covers every repository
+   the App is installed on and every job that mints such a token. Here those are the propagation,
+   `release-drafter`, `automerge` and `release-publish`, whose checkout of `develop` keeps the token
+   as its push credential.
+2. Dispatch `release-cd-refresh-master.yml` again with `tag=v0.1.0`. A repeat is safe: a target that
+   already has the release is not moved.
+
+**Not established:**
+
+- **Whether the ruleset bypass then suffices.** The remote named no `pull_request` violation, but it
+  may not list every reason in one answer.
+- **Whether the failures of 2026-08-01 (UTC) had the same cause.** Runs `30699545343`, `30717688010`
+  and `30718092939` were recorded as `POST /merges: 403 - Resource not accessible by integration` at
+  `v1.1.26`, and their logs are gone. By today's refs the same six files were in the way, and the
+  table above checked only `contents: write`. One
+  observation points the other way: on 2026-07-14 the propagation of `claude-shared` changed seven
+  workflow files on its `main` through the same merge call, under a default token that cannot hold
+  the `workflows` permission either. That branch has no ruleset, so the comparison does not decide
+  it.
+
+**Revisit when**: the App installation holds the `workflows` permission. The next dispatch then
+settles the first open point.
 
 ### The publish does not read CI status
 
@@ -307,6 +368,10 @@ remote as `Bypassed rule violations for refs/heads/develop`.
 
 Note also that the draft targets `refs/heads/develop`, a moving ref, not a fixed SHA. What gets
 published is whatever the branch points at when the publish runs.
+
+**Checked again on 2026-12-26 at `v3.0.0`: the conclusion holds.** The line numbers and guard counts
+above describe `v1.1.26`, but the newer file contains no read of `check-runs`, of a commit status or
+of any equivalent either.
 
 **Not verified experimentally.** Doing so requires making a required check red on `develop` on
 purpose. The attempt was made and stopped, correctly, as an action that should be agreed rather than
@@ -399,6 +464,47 @@ same moment.
 The repository declares that it has **none** (`FR-025`). No file in the working tree states a release
 version, nothing needs bumping, and no file may be treated as authoritative for one. The tag is the
 version.
+
+**Since 2026-12-26 the release workflow reads that declaration.** `.github/release-automation.yml`
+carries `version_bearing_files: []`. The shared publish workflow looks there first and infers the files
+from the project type only when that file is absent. Until then the declaration was only this
+paragraph, which no workflow reads.
+
+**Measured on 2026-12-26: without the file, the publish fails.** Run `51965651097`, a dry run for
+`v0.1.1` on `develop` at `5ffb984` with the shared workflow at `v3.0.0`, detected two files and then
+stopped in the step `Align version-bearing files (primary path)`:
+
+```text
+Detected project type: claude-plugin (2 version-bearing file(s))
+KeyError: 'version'
+```
+
+The shared workflow found `.claude-plugin/plugin.json`, and from that expected `version` there and
+`metadata.version` in `.claude-plugin/marketplace.json`. Neither key exists, on purpose. The plugin
+manifest arrived with feature `005` on 2026-11-04 (`7c72960`), after the previous publish run of
+2026-08-01, so no earlier run could have shown this. The dry run wrote nothing: it failed before the
+step's commit and push, `develop` still pointed at `5ffb984` afterwards, and `v0.1.1` was still a draft.
+
+**What an empty list does**, read from the shared workflow at `v3.0.0` and confirmed by running its
+detection script locally against this repository's plugin manifests: the count is `0`, and the three
+steps that prepare, align and verify are skipped on that value. No later step needs an entry.
+
+**Not yet established:**
+
+- Whether the steps after the alignment pass, because no run at `v3.0.0` has reached them. Two check
+  the release notes with Vale and the documentation for freshness. The second exits early in a
+  repository without a `docs/` directory, which is the case here; that is read from the source, not
+  observed. The publish checks out `develop`, so this is measurable only once the declaration is on
+  that branch.
+- Whether the cascade gate passes. A real publish stops unless `release-cd-refresh-master.yml` exists
+  and is active. The step is skipped on a dry run, so no dry run can establish it. The API reported
+  the workflow as `active` on 2026-12-26.
+
+The propagation to `main` does not read this declaration. It was measured separately on the same day
+and fails for another reason: see §"The propagation stops at a missing permission".
+
+**Revisit when**: a file starts to state a release version. It then needs an entry in
+`.github/release-automation.yml`; adding only the version leaves the release workflow unaware of it.
 
 ### Skill frontmatter validation
 

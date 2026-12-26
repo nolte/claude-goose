@@ -70,13 +70,15 @@ than a silent permanent loss.
 | `triggered_by` | yes | Surfaced in the run (`FR-023`) |
 
 **State transitions**: `absent → draft → published`. The publish operation performs exactly the
-second transition and **refuses** in three cases (`SC-010`):
+second transition and **refuses** in these cases (`SC-010`):
 
 | Refusal | Condition |
 |---|---|
 | No draft | No draft produced by the drafting mechanism exists for the tag (`FR-020`) |
 | Hand-crafted tag | The tag was not produced by the drafter (`FR-021`) |
-| Failing checks | Required checks on the integration branch are not green |
+
+It does not refuse on failing checks: the shared workflow reads no CI status (`OMISSIONS.md`
+§ "The publish does not read CI status").
 
 **Validation**: A published release is never rewritten. The publish operation does not create tags,
 which is what keeps the tag's provenance attributable to the drafter alone.
@@ -118,7 +120,7 @@ A stage the governing design names that this repository does not run (`FR-030`).
 | Documentation delivery | No documentation site | A site is added |
 | Full review runs in the gate | Each consumes a subscription and takes minutes (`FR-031`) | A non-interactive provider makes them cheap |
 | Pinning the shared workflows by commit | They are named by tag, and a tag can be moved | The `uses:` lines name a commit SHA, or `gh-plumbing` guarantees that release tags are immutable |
-| Release propagation completing | No portfolio App identity; the default token does not start the run | An App identity becomes available |
+| Release propagation completing | It starts, but the push to `main` is refused: the portfolio App lacks the `workflows` permission | The App installation holds that permission |
 
 **Validation**: For every stage the governing design names, this repository can answer "runs" or
 "omitted, because" (`SC-012`). **Silence is not an answer** — an unlisted stage is indistinguishable
@@ -136,5 +138,5 @@ Omission Record ──> explains absence of ──> Check Class or stage
 ```
 
 A Check Class is never defined outside `.pre-commit-config.yaml`; the task entry point and both CI
-jobs invoke that one definition. A Release never reaches `published` without the integration branch
-being green. `main` never receives a write except from propagation.
+jobs invoke that one definition. Required checks guard the merge into the integration branch, not the
+step to `published`, which reads no CI status. `main` never receives a write except from propagation.
