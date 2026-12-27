@@ -310,9 +310,22 @@ App installation can grant it.
 
 **Do not follow the workflow's own error message here.** It names the `pull_request` ruleset rule as
 the likely cause and suggests a bypass entry, which exists already. The remote's response, quoted at
-the end of the same message, names the permission. The wording belongs to `nolte/gh-plumbing`.
+the end of the same message, names the permission. The wording belongs to `nolte/gh-plumbing` and is
+reported there as `nolte/gh-plumbing#671`.
 
-**What an operator does**, outside this repository:
+**The missing permission is a recorded upstream decision, not an oversight.** The App's setup guide,
+`docs/en/portfolio-app/setup.md:71` in `nolte/gh-plumbing` at `v3.0.0`, sets `Workflows` to
+`No access`: "Would let the App rewrite `.github/workflows/*.yaml`. [...] Add later only if a future
+reusable needs it." The propagation is such a reusable whenever a release carries workflow files.
+Whether the permission is granted or the propagation gets another write path is decided there;
+`nolte/gh-plumbing#671` holds the measurement and both options.
+
+No `terraform apply` can make the grant either. `nolte/terraform-github-bootstrap` manages the App's
+footprint in a repository: the `PORTFOLIO_APP_ID` variable, the `PORTFOLIO_APP_PRIVATE_KEY` secret
+and the ruleset bypass. Its `docs/en/portfolio-app.md` lists the App's permissions as a manual step
+in the App settings.
+
+**What an operator does** if the decision is to grant it, outside this repository:
 
 1. Grant the portfolio App *Workflows: Read and write*, and accept the new permission on the
    installation. The shared workflow requests its token without narrowing the permissions, so no file
@@ -336,7 +349,8 @@ the end of the same message, names the permission. The wording belongs to `nolte
   the `workflows` permission either. That branch has no ruleset, so the comparison does not decide
   it.
 
-**Revisit when**: the App installation holds the `workflows` permission. The next dispatch then
+**Revisit when**: `nolte/gh-plumbing#671` is decided. If the App installation then holds the
+`workflows` permission, the next dispatch
 settles the first open point.
 
 ### The publish does not read CI status
