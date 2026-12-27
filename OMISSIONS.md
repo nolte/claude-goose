@@ -25,7 +25,7 @@ The pre-merge sequence the governing design names is checkout → provision → 
 | Dependency review | **runs**, by record | No dependency manifest for shipped deliverables; the check toolchain is a pipeline input, not a product dependency (`FR-029`) | The repository ships something installable |
 | License policy | **omitted**, by record | See "Supply-chain obligations" below | The repository ships something installable |
 | Code-security review | **out-of-pipeline practice** | See "Supply-chain obligations" below | — |
-| Release propagation | **runs and fails**: `main` does not receive the release | It starts, but the portfolio App lacks the `workflows` permission; see "The propagation stops at a missing permission" | The App installation holds that permission |
+| Release propagation | **runs and fails**: `main` does not receive the release | It starts, but its push is refused: the portfolio App lacks the `workflows` permission; see "The propagation stops at a missing permission" | `nolte/gh-plumbing#671` is decided |
 | Package / build | **omitted** | Nothing is compiled or packaged. The deliverables are Markdown and YAML | The repository ships a build artifact |
 | Provenance / attestation | **omitted** | No artifact is produced, so there is nothing to attest. See "Delivery guarantees that do not apply" | The repository ships a build artifact |
 | Documentation delivery | **omitted** | No documentation site exists | A site is added |
@@ -291,8 +291,8 @@ than by filename.
 
 ### The propagation stops at a missing permission (2026-12-26)
 
-**`main` does not receive the release until the portfolio App holds the `workflows` permission.** It
-stands at `784c1e1`; `v0.1.0` is `cb4cf07`.
+**`main` does not receive the release while the propagation writes it by `git push` without the
+`workflows` permission.** It stands at `784c1e1`; `v0.1.0` is `cb4cf07`.
 
 Measured with run `51968675142`, a dispatch of `release-cd-refresh-master.yml` for `v0.1.0` with the
 shared workflow at `v3.0.0`. That version no longer starts with `POST /merges`. It found `main` to be
@@ -308,6 +308,20 @@ Between `main` and `v0.1.0` lie six added files under `.github/workflows/`, so e
 this release meets that refusal. The `permissions:` block of a workflow has no such scope; only the
 App installation can grant it.
 
+**The refusal belongs to the push, not to the App alone.** The shared workflow has a second write
+path, `POST /merges`, and that path moved workflow files with the same App: run `51946184067` in
+`nolte/gh-plumbing` propagated `v3.1.0`, six workflow files among its changes, and is green. Its
+`master` allows merge commits and carries some of its own, so it is never an ancestor of a tag and
+the workflow never pushes there. Two things keep this repository off that path:
+
+- The ruleset on `main` holds `required_linear_history`, which forbids the merge commit.
+- The workflow pushes whenever the target is an ancestor of the release, and a refused push does not
+  fall back to the merge (`reusable-release-cd-refresh-master.yml` at `v3.0.0`, around `:503-510`).
+  `main` is such an ancestor, so dropping the rule alone changes nothing for `v0.1.0`.
+
+That the merge call is exempt in general is not established; it rests on that run and on the
+`claude-shared` observation below.
+
 **Do not follow the workflow's own error message here.** It names the `pull_request` ruleset rule as
 the likely cause and suggests a bypass entry, which exists already. The remote's response, quoted at
 the end of the same message, names the permission. The wording belongs to `nolte/gh-plumbing` and is
@@ -318,7 +332,9 @@ reported there as `nolte/gh-plumbing#671`.
 `No access`: "Would let the App rewrite `.github/workflows/*.yaml`. [...] Add later only if a future
 reusable needs it." The propagation is such a reusable whenever a release carries workflow files.
 Whether the permission is granted or the propagation gets another write path is decided there;
-`nolte/gh-plumbing#671` holds the measurement and both options.
+`nolte/gh-plumbing#671` holds the measurement and the options, among them a fallback to the merge
+call when the push is refused. That one would also need merge commits allowed on `main`, which gives
+up its linear history.
 
 No `terraform apply` can make the grant either. `nolte/terraform-github-bootstrap` manages the App's
 footprint in a repository: the `PORTFOLIO_APP_ID` variable, the `PORTFOLIO_APP_PRIVATE_KEY` secret
