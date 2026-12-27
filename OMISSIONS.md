@@ -25,7 +25,7 @@ The pre-merge sequence the governing design names is checkout → provision → 
 | Dependency review | **runs**, by record | No dependency manifest for shipped deliverables; the check toolchain is a pipeline input, not a product dependency (`FR-029`) | The repository ships something installable |
 | License policy | **omitted**, by record | See "Supply-chain obligations" below | The repository ships something installable |
 | Code-security review | **out-of-pipeline practice** | See "Supply-chain obligations" below | — |
-| Release propagation | **runs and fails**: `main` does not receive the release | It starts, but the portfolio App lacks the `workflows` permission; see "The propagation stops at a missing permission" | The App installation holds that permission |
+| Release propagation | **runs and fails**: `main` does not receive the release | It starts, but its push is refused: the portfolio App lacks the `workflows` permission; see "The propagation stops at a missing permission" | `nolte/gh-plumbing#671` is decided |
 | Package / build | **omitted** | Nothing is compiled or packaged. The deliverables are Markdown and YAML | The repository ships a build artifact |
 | Provenance / attestation | **omitted** | No artifact is produced, so there is nothing to attest. See "Delivery guarantees that do not apply" | The repository ships a build artifact |
 | Documentation delivery | **omitted** | No documentation site exists | A site is added |
@@ -184,7 +184,7 @@ call rather than the wrong branch and so reads like a permissions failure. Fixed
 ### The propagation cannot reach `main`, by design
 
 **Superseded 2026-12-26 for the shared workflow at `v3.0.0`**: it is stopped by a missing App permission,
-not by a design conflict. See §"The propagation stops at a missing permission". The text below records
+not by the `FR-024`/`SC-008` conflict discussed below. See §"The propagation stops at a missing permission". The text below records
 what was measured and concluded at `v1.1.26`.
 
 With `target_branch: main` corrected, the propagation gets one step further and stops again:
@@ -291,8 +291,8 @@ than by filename.
 
 ### The propagation stops at a missing permission (2026-12-26)
 
-**`main` does not receive the release until the portfolio App holds the `workflows` permission.** It
-stands at `784c1e1`; `v0.1.0` is `cb4cf07`.
+**`main` does not receive the release while the propagation writes it by `git push` without the
+`workflows` permission.** It stands at `784c1e1`; `v0.1.0` is `cb4cf07`.
 
 Measured with run `51968675142`, a dispatch of `release-cd-refresh-master.yml` for `v0.1.0` with the
 shared workflow at `v3.0.0`. That version no longer starts with `POST /merges`. It found `main` to be
@@ -308,6 +308,25 @@ Between `main` and `v0.1.0` lie six added files under `.github/workflows/`, so e
 this release meets that refusal. The `permissions:` block of a workflow has no such scope; only the
 App installation can grant it.
 
+**The refusal belongs to the push, not to the App alone.** The shared workflow has a second write
+path, `POST /merges`, and that path moved workflow files with the same App: run `51946184067` in
+`nolte/gh-plumbing` propagated `v3.1.0`, six workflow files among its changes, and is green. Its
+`master` has no linear-history requirement and carries history of its own, the earlier refresh
+merges among it, so it is not an ancestor of a tag cut from `develop` and the workflow takes the
+merge instead of the push. Two things keep this repository off that path:
+
+- The ruleset on `main` holds `required_linear_history`. The workflow reads that rule and does not
+  attempt the merge; it cannot see that the App is a bypass actor. Whether GitHub itself would refuse
+  the App's merge commit is not measured.
+- The workflow pushes whenever the target is an ancestor of the release, and a refused push does not
+  fall back to the merge (`reusable-release-cd-refresh-master.yml` at `v3.0.0`, around `:503-510`).
+  `main` is such an ancestor, so dropping the rule alone changes nothing for `v0.1.0`.
+
+That the merge call is exempt in general is not established; it rests on that run and on the
+`claude-shared` observation below. Nor is it established that the merge call would succeed here once
+reached: at `v1.1.26` it was refused on this `main` with the same App (`403`, cause never determined,
+see "Not established").
+
 **Do not follow the workflow's own error message here.** It names the `pull_request` ruleset rule as
 the likely cause and suggests a bypass entry, which exists already. The remote's response, quoted at
 the end of the same message, names the permission. The wording belongs to `nolte/gh-plumbing` and is
@@ -318,7 +337,9 @@ reported there as `nolte/gh-plumbing#671`.
 `No access`: "Would let the App rewrite `.github/workflows/*.yaml`. [...] Add later only if a future
 reusable needs it." The propagation is such a reusable whenever a release carries workflow files.
 Whether the permission is granted or the propagation gets another write path is decided there;
-`nolte/gh-plumbing#671` holds the measurement and both options.
+`nolte/gh-plumbing#671` holds the measurement and the options, among them a fallback to the merge
+call when the push is refused. By the workflow's own logic that one
+would also need the linear-history rule gone from `main`.
 
 No `terraform apply` can make the grant either. `nolte/terraform-github-bootstrap` manages the App's
 footprint in a repository: the `PORTFOLIO_APP_ID` variable, the `PORTFOLIO_APP_PRIVATE_KEY` secret
@@ -343,11 +364,12 @@ in the App settings.
 - **Whether the failures of 2026-08-01 (UTC) had the same cause.** Runs `30699545343`, `30717688010`
   and `30718092939` were recorded as `POST /merges: 403 - Resource not accessible by integration` at
   `v1.1.26`, and their logs are gone. By today's refs the same six files were in the way, and the
-  table above checked only `contents: write`. One
-  observation points the other way: on 2026-07-14 the propagation of `claude-shared` changed seven
-  workflow files on its `main` through the same merge call, under a default token that cannot hold
-  the `workflows` permission either. That branch has no ruleset, so the comparison does not decide
-  it.
+  table above checked only `contents: write`. Two
+  observations point the other way: run `51946184067` in `nolte/gh-plumbing` moved six workflow files
+  through the same merge call with the same App, and on 2026-07-14 the propagation of `claude-shared`
+  changed seven workflow files on its `main` through that call, under a default token that cannot
+  hold the `workflows` permission either. Neither target has a ruleset rule, so the comparison does
+  not decide it.
 
 **Revisit when**: `nolte/gh-plumbing#671` is decided. If the App installation then holds the
 `workflows` permission, the next dispatch
