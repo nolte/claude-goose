@@ -8,13 +8,13 @@ tag-template: 'v$RESOLVED_VERSION'
 
 categories:
   - title: 'Features'
-    labels: [feature, enhancement]
+    labels: [feat, enhancement]
   - title: 'Fixes'
-    labels: [fix, bugfix, bug]
+    labels: [fix, bug]
   - title: 'Documentation and specifications'
     labels: [documentation, docs]
   - title: 'Pipeline and tooling'
-    labels: [ci, build, chore]
+    labels: [chore]
   - title: 'Tests and verification'
     labels: [test]
 
@@ -23,21 +23,23 @@ change-title-escapes: '\<*_&'
 
 version-resolver:
   major:
-    labels: [major, breaking]
+    labels: [breaking-change]
   minor:
-    labels: [minor, feature, enhancement]
+    labels: [feat, enhancement]
   patch:
-    labels: [patch, fix, bugfix, chore, documentation]
+    labels: [fix, bug, chore, docs, documentation]
   default: patch
 
 # Conventional Commits prefixes map onto the labels above, so a squash-merged
 # pull request is categorised by its title even when nobody applied a label.
 autolabeler:
-  - label: feature
+  - label: breaking-change
+    title: ['/^[a-z]+(\(.+\))?!:/']
+  - label: feat
     title: ['/^feat(\(.+\))?!?:/']
   - label: fix
     title: ['/^fix(\(.+\))?!?:/']
-  - label: documentation
+  - label: docs
     title: ['/^docs(\(.+\))?!?:/']
   - label: test
     title: ['/^test(\(.+\))?!?:/']
