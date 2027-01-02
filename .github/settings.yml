@@ -1,4 +1,7 @@
 ---
+# Renovate raises this version with each gh-plumbing release. The change makes
+# the Settings App apply the shared settings again.
+# gh-plumbing-commons: v4.1.0
 # Synced to GitHub by https://probot.github.io/apps/settings/
 #
 # The App reacts to pushes that touch THIS file. A change to the upstream
